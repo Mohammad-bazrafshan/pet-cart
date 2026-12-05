@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -66,7 +65,10 @@ export default function ServiceProviderDetails() {
 
   if (loading) {
     return (
-      <div dir="rtl" className="p-8 text-center text-gray-600">
+      <div
+        dir="rtl"
+        className="mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-[#141F35] p-8 text-center text-sm text-slate-400 shadow-lg shadow-slate-950/40"
+      >
         در حال دریافت اطلاعات ارائه‌دهنده...
       </div>
     );
@@ -75,13 +77,13 @@ export default function ServiceProviderDetails() {
   if (error || !provider) {
     return (
       <div dir="rtl" className="mx-auto max-w-3xl p-6">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-700">
+        <div className="rounded-2xl border border-red-500/35 bg-red-500/12 p-5 text-sm text-red-300">
           {error || "ارائه‌دهنده پیدا نشد."}
         </div>
 
         <Link
           to="/dashboard/service-providers"
-          className="mt-4 inline-block font-medium text-blue-600 hover:text-blue-700"
+          className="mt-4 inline-block text-sm font-semibold text-sky-400 transition hover:text-sky-300"
         >
           بازگشت به فهرست ارائه‌دهندگان
         </Link>
@@ -103,31 +105,31 @@ export default function ServiceProviderDetails() {
       : null;
 
   return (
-    <main dir="rtl" className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6">
+    <main dir="rtl" className="min-h-screen bg-[#0D1525] px-4 py-8 text-slate-200 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <Link
           to="/dashboard/service-providers"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 transition hover:text-sky-300"
         >
           <span aria-hidden="true">→</span>
           بازگشت به فهرست
         </Link>
 
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="bg-gradient-to-l from-blue-700 to-blue-500 px-6 py-8 text-white sm:px-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+        <section className="overflow-hidden rounded-3xl border border-slate-800 bg-[#141F35] shadow-2xl shadow-slate-950/60">
+          <div className="border-b border-sky-400/20 bg-gradient-to-l from-[#172554] via-[#1E3A8A] to-[#0C4A6E] px-6 py-8 text-slate-100 sm:px-8">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-300/25 bg-[#0F172A]/45 text-3xl backdrop-blur-sm">
               {isTrainer ? "🐕" : "🚶"}
             </div>
 
-            <h1 className="text-2xl font-bold sm:text-3xl">
+            <h1 className="text-2xl font-extrabold text-slate-100 sm:text-3xl">
               {provider.name}
             </h1>
 
-            <p className="mt-2 text-blue-50">
+            <p className="mt-2 font-medium text-sky-200">
               {isTrainer ? "مربی حیوانات خانگی" : "پت‌واکر"}
             </p>
 
-            <p className="mt-3 text-sm text-blue-50">
+            <p className="mt-3 text-sm text-slate-200/90">
               {provider.city}
               {provider.province ? `، ${provider.province}` : ""}
             </p>
@@ -135,41 +137,41 @@ export default function ServiceProviderDetails() {
 
           <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-2">
             <div>
-              <h2 className="text-lg font-bold text-slate-800">
+              <h2 className="text-lg font-bold text-slate-100">
                 درباره ارائه‌دهنده
               </h2>
 
-              <p className="mt-3 whitespace-pre-line leading-8 text-slate-600">
+              <p className="mt-3 whitespace-pre-line text-sm leading-8 text-slate-300">
                 {provider.bio || "توضیحی برای این ارائه‌دهنده ثبت نشده است."}
               </p>
 
               <div className="mt-6 space-y-4">
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-sm text-slate-500">سابقه فعالیت</p>
-                  <p className="mt-1 font-semibold text-slate-800">
+                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
+                  <p className="text-xs text-slate-500">سابقه فعالیت</p>
+                  <p className="mt-1.5 font-bold text-slate-100">
                     {provider.experienceYears != null
                       ? `${provider.experienceYears.toLocaleString("fa-IR")} سال`
                       : "ثبت نشده"}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-sm text-slate-500">محدوده فعالیت</p>
-                  <p className="mt-1 font-semibold text-slate-800">
+                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
+                  <p className="text-xs text-slate-500">محدوده فعالیت</p>
+                  <p className="mt-1.5 font-bold text-slate-100">
                     {provider.city}
                     {provider.province ? `، ${provider.province}` : ""}
                   </p>
 
                   {provider.address && (
-                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                    <p className="mt-2 text-sm leading-6 text-slate-400">
                       {provider.address}
                     </p>
                   )}
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-sm text-slate-500">هزینه خدمات</p>
-                  <p className="mt-1 font-semibold text-slate-800">
+                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
+                  <p className="text-xs text-slate-500">هزینه خدمات</p>
+                  <p className="mt-1.5 font-bold text-sky-300">
                     {formattedPrice !== null
                       ? `${formattedPrice} تومان${provider.priceUnit ? ` / ${provider.priceUnit}` : ""}`
                       : "برای اطلاع از هزینه تماس بگیرید"}
@@ -178,14 +180,14 @@ export default function ServiceProviderDetails() {
               </div>
 
               <div className="mt-6">
-                <h2 className="font-bold text-slate-800">تخصص‌ها</h2>
+                <h2 className="font-bold text-slate-100">تخصص‌ها</h2>
 
                 {specialties.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {specialties.map((specialty, index) => (
                       <span
                         key={`${specialty}-${index}`}
-                        className="rounded-full bg-blue-50 px-3 py-1.5 text-sm text-blue-700"
+                        className="rounded-full border border-sky-400/25 bg-sky-500/15 px-3 py-1.5 text-sm font-medium text-sky-300"
                       >
                         {specialty}
                       </span>
@@ -201,10 +203,10 @@ export default function ServiceProviderDetails() {
 
             <div>
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-slate-800">
+                <h2 className="text-xl font-bold text-slate-100">
                   رزرو خدمات
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <p className="mt-2 text-sm leading-6 text-slate-400">
                   تاریخ موردنظر را انتخاب کن و از میان ساعت‌های آزاد،
                   زمان مناسب را رزرو کن.
                 </p>

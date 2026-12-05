@@ -1,9 +1,5 @@
-
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import {
-  getProvincesList,
-  getCities,
-} from "@code-plate/iran-cities";
+import { getProvincesList, getCities } from "@code-plate/iran-cities";
 
 import { api, getApiErrorMessage } from "../../api/client";
 import { useAuth } from "../../context/useAuth";
@@ -53,16 +49,13 @@ export default function OwnerProfile() {
         // نام استان ذخیره‌شده را با فهرست کتابخانه تطبیق می‌دهیم.
         const matchedProvince = provinces.find(
           (province) =>
-            province.fa === savedProvince ||
-            province.en === savedProvince,
+            province.fa === savedProvince || province.en === savedProvince,
         );
 
         const provinceValue = matchedProvince?.en ?? savedProvince;
 
         // شهر قبلی فقط در صورت تعلق به استان انتخاب‌شده حفظ می‌شود.
-        const provinceCities = provinceValue
-          ? getCities(provinceValue)
-          : [];
+        const provinceCities = provinceValue ? getCities(provinceValue) : [];
 
         const matchedCity = provinceCities.find(
           (city) => city.fa === savedCity || city.en === savedCity,
@@ -138,8 +131,7 @@ export default function OwnerProfile() {
     // نام فارسی ذخیره می‌شود تا با فیلدهای فعلی دیتابیس سازگار باشد.
     const selectedProvince = provinces.find(
       (province) =>
-        province.en === profile.province ||
-        province.fa === profile.province,
+        province.en === profile.province || province.fa === profile.province,
     );
 
     const selectedCity = cities.find(
@@ -174,37 +166,44 @@ export default function OwnerProfile() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-50";
+    "w-full rounded-xl border border-slate-700/80 bg-[#0F172A] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15 disabled:cursor-not-allowed disabled:border-slate-800 disabled:bg-[#0B1220] disabled:text-slate-600";
 
   if (loading) {
     return (
-      <div dir="rtl" className="p-8 text-slate-500">
+      <div
+        dir="rtl"
+        className="mx-auto max-w-3xl rounded-3xl border border-slate-800 bg-[#141F35] p-8 text-sm text-slate-400 shadow-lg shadow-slate-950/40"
+      >
         در حال دریافت اطلاعات پروفایل...
       </div>
     );
   }
 
   return (
-    <main dir="rtl" className="mx-auto max-w-3xl space-y-6">
+    <main dir="rtl" className="mx-auto max-w-3xl space-y-6 text-slate-200">
       <header>
-        <h1 className="text-2xl font-black text-slate-900">
-          پروفایل من
-        </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="text-xs font-bold text-sky-400">حساب کاربری</p>
+        <h1 className="mt-1 text-2xl font-black text-slate-100">پروفایل من</h1>
+        <p className="mt-2 text-sm text-slate-400">
           اطلاعات تماس و نشانی خودت را برای هماهنگی خدمات تکمیل کن.
         </p>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-        <div className="mb-6 border-b border-slate-100 pb-4">
-          <p className="font-bold text-slate-800">{user?.name}</p>
-          <p className="mt-1 text-sm text-slate-500">{user?.email}</p>
+      <section className="rounded-3xl border border-slate-800 bg-[#141F35] p-5 shadow-xl shadow-slate-950/50 sm:p-7">
+        <div className="mb-6 flex items-center gap-3.5 border-b border-slate-800 pb-5">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15 text-lg font-extrabold text-sky-300">
+            {user?.name?.slice(0, 1) ?? "م"}
+          </span>
+          <div>
+            <p className="font-bold text-slate-100">{user?.name}</p>
+            <p className="mt-1 text-sm text-slate-400">{user?.email}</p>
+          </div>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+            className="mb-5 rounded-xl border border-red-500/35 bg-red-500/12 p-3.5 text-sm text-red-300"
           >
             {error}
           </div>
@@ -213,7 +212,7 @@ export default function OwnerProfile() {
         {message && (
           <div
             role="status"
-            className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700"
+            className="mb-5 rounded-xl border border-emerald-500/35 bg-emerald-500/12 p-3.5 text-sm text-emerald-300"
           >
             {message}
           </div>
@@ -223,7 +222,7 @@ export default function OwnerProfile() {
           <div>
             <label
               htmlFor="profile-phone"
-              className="mb-2 block text-sm font-bold text-slate-700"
+              className="mb-2 block text-sm font-bold text-slate-300"
             >
               شماره تماس
             </label>
@@ -233,9 +232,7 @@ export default function OwnerProfile() {
               autoComplete="tel"
               maxLength={20}
               value={profile.phone}
-              onChange={(event) =>
-                updateField("phone", event.target.value)
-              }
+              onChange={(event) => updateField("phone", event.target.value)}
               className={inputClass}
               placeholder="شماره تماس"
             />
@@ -245,16 +242,14 @@ export default function OwnerProfile() {
             <div>
               <label
                 htmlFor="profile-province"
-                className="mb-2 block text-sm font-bold text-slate-700"
+                className="mb-2 block text-sm font-bold text-slate-300"
               >
                 استان
               </label>
               <select
                 id="profile-province"
                 value={profile.province}
-                onChange={(event) =>
-                  handleProvinceChange(event.target.value)
-                }
+                onChange={(event) => handleProvinceChange(event.target.value)}
                 className={inputClass}
               >
                 <option value="">انتخاب استان</option>
@@ -269,16 +264,14 @@ export default function OwnerProfile() {
             <div>
               <label
                 htmlFor="profile-city"
-                className="mb-2 block text-sm font-bold text-slate-700"
+                className="mb-2 block text-sm font-bold text-slate-300"
               >
                 شهر
               </label>
               <select
                 id="profile-city"
                 value={profile.city}
-                onChange={(event) =>
-                  updateField("city", event.target.value)
-                }
+                onChange={(event) => updateField("city", event.target.value)}
                 disabled={!profile.province}
                 className={inputClass}
               >
@@ -300,7 +293,7 @@ export default function OwnerProfile() {
           <div>
             <label
               htmlFor="profile-address"
-              className="mb-2 block text-sm font-bold text-slate-700"
+              className="mb-2 block text-sm font-bold text-slate-300"
             >
               نشانی کامل
             </label>
@@ -309,9 +302,7 @@ export default function OwnerProfile() {
               rows={4}
               maxLength={2000}
               value={profile.address}
-              onChange={(event) =>
-                updateField("address", event.target.value)
-              }
+              onChange={(event) => updateField("address", event.target.value)}
               className={inputClass}
               placeholder="خیابان، کوچه، پلاک و سایر جزئیات نشانی"
             />
@@ -320,7 +311,7 @@ export default function OwnerProfile() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3.5 font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:from-blue-500 hover:to-sky-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? "در حال ذخیره..." : "ذخیرهٔ اطلاعات"}
           </button>

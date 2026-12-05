@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
+import { timingSafeEqual } from "crypto";
 import jwt from "jsonwebtoken";
 import pool from "../db";
 
-// بررسی تنظیم بودن کلید JWT
 const JWT_SECRET: string = process.env.JWT_SECRET ?? "";
 
 if (!JWT_SECRET) {
@@ -17,14 +17,22 @@ export interface AuthRequest extends Request {
   };
 }
 
-// بررسی و اعتبارسنجی توکن
+// بررسی و اعتبارسنجی Access Token از کوکی httpOnly
 export function authenticateToken(
   req: AuthRequest,
   res: Response,
   next: NextFunction,
 ) {
+  const cookieToken: unknown = req.cookies?.access_token;
   const authHeader = req.headers.authorization;
-  const token = authHeader?.split(" ")[1];
+  const bearerToken = authHeader?.startsWith("Bearer ")
+    ? authHeader.split(" ")[1]
+    : undefined;
+
+  const token =
+    typeof cookieToken === "string" && cookieToken
+      ? cookieToken
+      : bearerToken;
 
   if (!token) {
     return res.status(401).json({
@@ -68,6 +76,68 @@ export function authenticateToken(
       message: "توکن نامعتبر یا منقضی شده است.",
     });
   }
+}
+
+// بررسی CSRF Token با الگوی Double Submit Cookie
+export function verifyCsrfToken(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  const safeMethods = ["GET", "HEAD", "OPTIONS"];
+  if (safeMethods.includes(req.method.toUpperCase())) {
+    return next();
+  }
+
+  const publicAuthPaths = [
+    "/api/auth/login",
+    "/api/auth/register",
+    "/api/auth/forgot-password",
+    "/api/auth/reset-password",
+  ];
+
+  const requestPath = req.originalUrl.split("?")[0];
+  if (publicAuthPaths.includes(requestPath)) {
+    return next();
+  }
+
+  // فقط زمانی که درخواست همراه با کوکی نشست (access_token یا refresh_token) ارسال شود،
+  // بررسی CSRF الزامی است؛ بنابراین مسیرهای عمومی مهمان و خروج از نشست منقضی دچار خطای 403 نمی‌شوند.
+  const hasSessionCookie =
+    Boolean(req.cookies?.access_token) ||
+    Boolean(req.cookies?.refresh_token);
+
+  if (!hasSessionCookie) {
+    return next();
+  }
+
+  const csrfCookie: unknown = req.cookies?.csrf_token;
+  const csrfHeader = req.headers["x-csrf-token"];
+
+  if (
+    typeof csrfCookie !== "string" ||
+    typeof csrfHeader !== "string" ||
+    !csrfCookie ||
+    !csrfHeader
+  ) {
+    return res.status(403).json({
+      message: "توکن امنیتی CSRF ارسال نشده است.",
+    });
+  }
+
+  const cookieBuffer = Buffer.from(csrfCookie);
+  const headerBuffer = Buffer.from(csrfHeader);
+
+  if (
+    cookieBuffer.length !== headerBuffer.length ||
+    !timingSafeEqual(cookieBuffer, headerBuffer)
+  ) {
+    return res.status(403).json({
+      message: "توکن امنیتی CSRF معتبر نیست.",
+    });
+  }
+
+  return next();
 }
 
 // محدود کردن دسترسی بر اساس نقش

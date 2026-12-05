@@ -7,19 +7,9 @@ import {
 } from "react";
 import axios from "axios";
 import { api, getApiErrorMessage } from "../api/client";
-import { AuthContext } from "./AuthContextValue";
-export interface AuthUser {
-  id: number | string;
-  name: string;
-  email: string;
-  role?: string;
-  approval_status?: string | null;
-  phone?: string | null;
-  province?: string | null;
-  city?: string | null;
-  address?: string | null;
-  demo?: boolean;
-}
+import { AuthContext, type AuthUser } from "./AuthContextValue";
+
+export type { AuthUser };
 
 interface AuthCredentials {
   email: string;
@@ -32,14 +22,14 @@ interface RegistrationData extends AuthCredentials {
 
 interface AuthResponse {
   user: AuthUser;
-  token: string;
 }
+
 export interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
-  login: (credentials: AuthCredentials) => Promise<void>;
-  register: (details: RegistrationData) => Promise<void>;
-  logout: () => void;
+  login: (credentials: AuthCredentials) => Promise<AuthUser>;
+  register: (details: RegistrationData) => Promise<AuthUser>;
+  logout: () => Promise<void>;
   enterDemo: () => void;
 }
 
@@ -47,17 +37,17 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-
-
 export function AuthProvider({ children }: AuthProviderProps) {
-  console.log("API URL:", import.meta.env.VITE_API_URL);
   const demoAllowed = import.meta.env.DEV;
+
   const [user, setUser] = useState<AuthUser | null>(() => {
     if (
       !demoAllowed ||
       sessionStorage.getItem("petcart.demoSession") !== "true"
-    )
+    ) {
       return null;
+    }
+
     return {
       id: "demo-owner",
       name: "کاربر مهمان",
@@ -65,6 +55,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       demo: true,
     };
   });
+
   const [loading, setLoading] = useState(
     () =>
       !(
@@ -74,6 +65,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     let active = true;
+
+    // پاک‌سازی کلیدهای قدیمی احتمالی از نسخه‌های قبلی
+    localStorage.removeItem("petcard.token");
+    localStorage.removeItem("petcard_user");
 
     if (
       demoAllowed &&
@@ -109,7 +104,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
         }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       });
 
     return () => {
@@ -121,30 +118,50 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const response = await api.post<AuthResponse>("/auth/login", credentials);
 
     sessionStorage.removeItem("petcart.demoSession");
-
-    localStorage.setItem("petcard.token", response.data.token);
+    localStorage.removeItem("petcard.token");
+    localStorage.removeItem("petcard_user");
 
     setUser(response.data.user);
+    return response.data.user;
   }, []);
+
   const register = useCallback(async (details: RegistrationData) => {
     const response = await api.post<AuthResponse>("/auth/register", details);
 
     sessionStorage.removeItem("petcart.demoSession");
-
-    localStorage.setItem("petcard.token", response.data.token);
+    localStorage.removeItem("petcard.token");
+    localStorage.removeItem("petcard_user");
 
     setUser(response.data.user);
+    return response.data.user;
   }, []);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem("petcard.token");
-    sessionStorage.removeItem("petcart.demoSession");
+  const logout = useCallback(async () => {
+    const isDemoUser =
+      Boolean(user?.demo) ||
+      sessionStorage.getItem("petcart.demoSession") === "true";
 
-    setUser(null);
-    setLoading(false);
-  }, []);
+    try {
+      if (!isDemoUser) {
+        await api.post("/auth/logout");
+      }
+    } catch (error) {
+      console.error(
+        "Logout request failed:",
+        getApiErrorMessage(error),
+      );
+    } finally {
+      localStorage.removeItem("petcard.token");
+      localStorage.removeItem("petcard_user");
+      sessionStorage.removeItem("petcart.demoSession");
+      setUser(null);
+      setLoading(false);
+    }
+  }, [user?.demo]);
+
   const enterDemo = useCallback(() => {
     if (!demoAllowed) return;
+
     sessionStorage.setItem("petcart.demoSession", "true");
     setUser({
       id: "demo-owner",

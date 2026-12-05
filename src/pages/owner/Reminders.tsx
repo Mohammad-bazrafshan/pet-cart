@@ -198,10 +198,16 @@ function Reminders() {
     ).toLocaleDateString("fa-IR");
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-slate-700/80 bg-[#0F172A] px-3.5 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15";
+
   if (loading) {
     return (
-      <div className="flex min-h-[300px] items-center justify-center">
-        <p className="text-gray-500">
+      <div
+        dir="rtl"
+        className="flex min-h-[300px] items-center justify-center rounded-3xl border border-slate-800 bg-[#141F35] shadow-lg shadow-slate-950/40"
+      >
+        <p className="text-sm text-slate-400">
           در حال دریافت یادآورها...
         </p>
       </div>
@@ -209,16 +215,15 @@ function Reminders() {
   }
 
   return (
-    <div className="space-y-6">
-
+    <div dir="rtl" className="space-y-6 text-slate-200">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-extrabold text-slate-100">
             یادآورها
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1.5 text-sm text-slate-400">
             یادآور واکسن، دارو، نوبت و سایر کارهای مربوط به حیوانات
           </p>
         </div>
@@ -226,7 +231,7 @@ function Reminders() {
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+          className="rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-2.5 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:from-blue-500 hover:to-sky-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30"
         >
           {showForm
             ? "بستن فرم"
@@ -236,21 +241,27 @@ function Reminders() {
 
       {/* Messages */}
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+        <div
+          role="alert"
+          className="rounded-xl border border-red-500/35 bg-red-500/12 px-4 py-3 text-sm text-red-300"
+        >
           {error}
         </div>
       )}
 
       {success && (
-        <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-600">
+        <div
+          role="status"
+          className="rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-4 py-3 text-sm text-emerald-300"
+        >
           {success}
         </div>
       )}
 
       {/* Create Form */}
       {showForm && (
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-5 text-lg font-semibold text-gray-800">
+        <div className="rounded-3xl border border-slate-800 bg-[#141F35] p-6 shadow-xl shadow-slate-950/50">
+          <h2 className="mb-5 text-lg font-bold text-slate-100">
             ایجاد یادآور جدید
           </h2>
 
@@ -258,10 +269,9 @@ function Reminders() {
             onSubmit={handleSubmit}
             className="grid gap-5 md:grid-cols-2"
           >
-
             {/* Pet */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
                 حیوان
               </label>
 
@@ -269,7 +279,7 @@ function Reminders() {
                 name="pet_id"
                 value={formData.pet_id}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className={inputClass}
               >
                 <option value="">
                   انتخاب حیوان
@@ -288,7 +298,7 @@ function Reminders() {
 
             {/* Type */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
                 نوع یادآور
               </label>
 
@@ -296,7 +306,7 @@ function Reminders() {
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className={inputClass}
               >
                 <option value="general">
                   عمومی
@@ -318,7 +328,7 @@ function Reminders() {
 
             {/* Title */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
                 عنوان
               </label>
 
@@ -328,13 +338,13 @@ function Reminders() {
                 value={formData.title}
                 onChange={handleChange}
                 placeholder="مثلاً واکسن سالانه"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className={inputClass}
               />
             </div>
 
             {/* Date */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
                 تاریخ یادآور
               </label>
 
@@ -343,13 +353,13 @@ function Reminders() {
                 name="reminder_date"
                 value={formData.reminder_date}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className={`${inputClass} [color-scheme:dark]`}
               />
             </div>
 
             {/* Description */}
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
                 توضیحات
               </label>
 
@@ -359,32 +369,31 @@ function Reminders() {
                 onChange={handleChange}
                 rows={3}
                 placeholder="توضیحات مربوط به یادآور..."
-                className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className={`${inputClass} resize-none leading-7`}
               />
             </div>
 
             {/* Submit */}
-            <div className="md:col-span-2 flex justify-end">
+            <div className="flex justify-end md:col-span-2">
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                className="rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-6 py-2.5 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:from-blue-500 hover:to-sky-500"
               >
                 ایجاد یادآور
               </button>
             </div>
-
           </form>
         </div>
       )}
 
       {/* Empty */}
       {reminders.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
-          <h2 className="text-lg font-semibold text-gray-700">
+        <div className="rounded-3xl border border-dashed border-slate-700 bg-[#141F35] px-6 py-12 text-center shadow-lg shadow-slate-950/40">
+          <h2 className="text-lg font-bold text-slate-100">
             هنوز یادآوری ثبت نشده است
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-slate-400">
             برای شروع، یک یادآور جدید ایجاد کنید.
           </p>
         </div>
@@ -394,43 +403,41 @@ function Reminders() {
           {reminders.map((reminder) => (
             <div
               key={reminder.id}
-              className={`rounded-xl border bg-white p-5 shadow-sm transition ${
+              className={`rounded-2xl border p-5 shadow-lg shadow-slate-950/40 transition ${
                 reminder.is_completed
-                  ? "border-green-200 bg-green-50/30"
-                  : "border-gray-200"
+                  ? "border-emerald-500/25 bg-emerald-500/[0.06]"
+                  : "border-slate-800 bg-[#141F35] hover:border-sky-400/35 hover:bg-[#17243D]"
               }`}
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-
                 {/* Info */}
                 <div className="flex-1">
-
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <h3
-                      className={`text-lg font-semibold ${
+                      className={`text-lg font-bold ${
                         reminder.is_completed
-                          ? "text-gray-400 line-through"
-                          : "text-gray-800"
+                          ? "text-slate-500 line-through"
+                          : "text-slate-100"
                       }`}
                     >
                       {reminder.title}
                     </h3>
 
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+                    <span className="rounded-full border border-sky-400/25 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300">
                       {getTypeLabel(reminder.type)}
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2.5 text-sm text-slate-400">
                     حیوان:{" "}
-                    <span className="font-medium text-gray-700">
+                    <span className="font-semibold text-slate-200">
                       {reminder.pet_name}
                     </span>
                   </p>
 
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 text-sm text-slate-400">
                     تاریخ:{" "}
-                    <span className="font-medium text-gray-700">
+                    <span className="font-semibold text-slate-200">
                       {formatDate(
                         reminder.reminder_date
                       )}
@@ -438,16 +445,14 @@ function Reminders() {
                   </p>
 
                   {reminder.description && (
-                    <p className="mt-3 text-sm text-gray-600">
+                    <p className="mt-3 text-sm leading-7 text-slate-300">
                       {reminder.description}
                     </p>
                   )}
-
                 </div>
 
                 {/* Actions */}
                 <div className="flex flex-wrap gap-2">
-
                   <button
                     type="button"
                     onClick={() =>
@@ -455,10 +460,10 @@ function Reminders() {
                         reminder
                       )
                     }
-                    className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                    className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                       reminder.is_completed
-                        ? "border border-gray-300 text-gray-600 hover:bg-gray-100"
-                        : "bg-green-600 text-white hover:bg-green-700"
+                        ? "border border-slate-700/80 bg-[#0F172A] text-slate-300 hover:border-slate-600 hover:bg-[#182540] hover:text-slate-100"
+                        : "border border-emerald-400/30 bg-emerald-600/90 text-slate-50 hover:bg-emerald-500"
                     }`}
                   >
                     {reminder.is_completed
@@ -473,18 +478,16 @@ function Reminders() {
                         reminder.id
                       )
                     }
-                    className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                    className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300 transition hover:border-red-500/50 hover:bg-red-500/20"
                   >
                     حذف
                   </button>
-
                 </div>
               </div>
             </div>
           ))}
         </div>
       )}
-
     </div>
   );
 }

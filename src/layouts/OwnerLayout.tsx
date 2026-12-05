@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
@@ -17,7 +16,7 @@ function OwnerLayout() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen overflow-x-clip bg-slate-50/70 text-slate-800"
+      className="min-h-screen overflow-x-clip bg-[#0D1525] text-slate-200 selection:bg-sky-500/30 selection:text-sky-100"
     >
       <Sidebar
         isOpen={isSidebarOpen}
@@ -30,19 +29,19 @@ function OwnerLayout() {
           type="button"
           aria-label="بستن منو"
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <div className="min-w-0 lg:mr-72">
         {/* دکمه منو فقط در موبایل */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <div className="flex items-center justify-between border-b border-slate-800 bg-[#10192B]/95 px-4 py-3 backdrop-blur-md lg:hidden">
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
             aria-label="باز کردن منو"
             aria-expanded={isSidebarOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700/80 bg-[#141F35] text-slate-200 transition hover:border-sky-400/45 hover:bg-[#182540] hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <svg
               viewBox="0 0 24 24"
@@ -57,7 +56,7 @@ function OwnerLayout() {
             </svg>
           </button>
 
-          <span className="text-sm font-extrabold text-slate-800">
+          <span className="text-sm font-extrabold text-slate-100">
             پنل کاربری پت‌کارت
           </span>
         </div>

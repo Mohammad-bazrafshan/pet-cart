@@ -24,28 +24,28 @@ function Header() {
       : pageTitles[pathname] ?? "پت‌کارت";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-4 py-4 backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#10192B]/90 px-4 py-4 backdrop-blur-xl sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-lg font-extrabold text-slate-900 sm:text-xl">
+          <p className="text-lg font-extrabold text-slate-100 sm:text-xl">
             {pageTitle}
           </p>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-1 text-xs text-slate-400 sm:text-sm">
             همراه همیشگی سلامت پت‌های شما
           </p>
         </div>
 
         <div className="flex items-center gap-3 sm:gap-5">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-lg font-extrabold text-blue-700 ring-1 ring-blue-100">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15 text-lg font-extrabold text-sky-300 shadow-sm shadow-slate-950/40">
               {user?.name.slice(0, 1) ?? "م"}
             </span>
 
             <div className="hidden sm:block">
-              <p className="text-sm font-bold text-slate-800">
+              <p className="text-sm font-bold text-slate-100">
                 {user?.name ?? "کاربر پت‌کارت"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-400">
                 {user?.demo ? "حالت نمایشی" : "صاحب حیوان خانگی"}
               </p>
             </div>
@@ -64,7 +64,7 @@ function Header() {
                 setLogoutError(getApiErrorMessage(error));
               }
             }}
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 sm:px-4"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-[#141F35] px-3 py-2.5 text-sm font-bold text-slate-300 transition hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:px-4"
           >
             <svg
               viewBox="0 0 24 24"
@@ -86,7 +86,7 @@ function Header() {
 
       {logoutError && (
         <p
-          className="mt-3 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+          className="mt-3 rounded-xl border border-red-500/35 bg-red-500/12 px-4 py-3 text-sm text-red-300"
           role="alert"
         >
           {logoutError}

@@ -1,20 +1,108 @@
-import { Router } from "express";
+import { Router, type Response } from "express";
+import type { Pool, PoolClient } from "pg";
 import pool from "../db";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import { randomBytes, createHash } from "crypto";
+import { Resend } from "resend";
 
 import {
   authenticateToken,
+  verifyCsrfToken,
   type AuthRequest,
 } from "../middleware/auth.middleware";
-import { randomBytes, createHash } from "crypto";
-import { Resend } from "resend";
+
 const router = Router();
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 if (!JWT_SECRET) {
   throw new Error("JWT_SECRET is not defined");
+}
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const ACCESS_TOKEN_MAX_AGE = 15 * 60 * 1000; // ۱۵ دقیقه
+const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // ۷ روز
+
+function hashToken(rawToken: string): string {
+  return createHash("sha256").update(rawToken).digest("hex");
+}
+
+function setAuthCookies(
+  res: Response,
+  accessToken: string,
+  refreshToken: string,
+  csrfToken: string,
+) {
+  res.cookie("access_token", accessToken, {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: "lax",
+    path: "/",
+    maxAge: ACCESS_TOKEN_MAX_AGE,
+  });
+
+  res.cookie("refresh_token", refreshToken, {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: "lax",
+    path: "/",
+    maxAge: REFRESH_TOKEN_MAX_AGE,
+  });
+
+  // کوکی غیر httpOnly تا فرانت‌اند آن را بخواند و در هدر X-CSRF-Token ارسال کند
+  res.cookie("csrf_token", csrfToken, {
+    httpOnly: false,
+    secure: isProduction,
+    sameSite: "lax",
+    path: "/",
+    maxAge: REFRESH_TOKEN_MAX_AGE,
+  });
+}
+
+function clearAuthCookies(res: Response) {
+  const baseOptions = {
+    secure: isProduction,
+    sameSite: "lax" as const,
+    path: "/",
+  };
+
+  res.clearCookie("access_token", { ...baseOptions, httpOnly: true });
+  res.clearCookie("refresh_token", { ...baseOptions, httpOnly: true });
+  res.clearCookie("csrf_token", { ...baseOptions, httpOnly: false });
+}
+
+async function issueSessionTokens(
+  res: Response,
+  user: { id: number; email: string; role: string },
+  db: Pool | PoolClient = pool,
+) {
+  const accessToken = jwt.sign(
+    {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    },
+    JWT_SECRET!,
+    {
+      expiresIn: "15m",
+    },
+  );
+
+  const rawRefreshToken = randomBytes(48).toString("hex");
+  const refreshTokenHash = hashToken(rawRefreshToken);
+  const csrfToken = randomBytes(32).toString("hex");
+
+  await db.query(
+    `
+    INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+    VALUES ($1, $2, NOW() + INTERVAL '7 days')
+    `,
+    [user.id, refreshTokenHash],
+  );
+
+  setAuthCookies(res, accessToken, rawRefreshToken, csrfToken);
 }
 
 // ================= REGISTER =================
@@ -70,21 +158,10 @@ router.post("/register", async (req, res) => {
 
     const newUser = result.rows[0];
 
-    const token = jwt.sign(
-      {
-        id: newUser.id,
-        email: newUser.email,
-        role: newUser.role,
-      },
-      JWT_SECRET,
-      {
-        expiresIn: "7d",
-      },
-    );
+    await issueSessionTokens(res, newUser);
 
     return res.status(201).json({
       user: newUser,
-      token,
     });
   } catch (error) {
     console.error("Register error:", error);
@@ -145,17 +222,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-      },
-      JWT_SECRET,
-      {
-        expiresIn: "7d",
-      },
-    );
+    await issueSessionTokens(res, user);
 
     return res.json({
       user: {
@@ -165,13 +232,125 @@ router.post("/login", async (req, res) => {
         role: user.role,
         approval_status: user.approval_status,
       },
-      token,
     });
   } catch (error) {
     console.error("Login error:", error);
 
     return res.status(500).json({
       message: "ورود با خطا مواجه شد.",
+    });
+  }
+});
+
+// ================= REFRESH TOKEN =================
+
+router.post("/refresh", verifyCsrfToken, async (req, res) => {
+  const rawRefreshToken: unknown = req.cookies?.refresh_token;
+
+  if (typeof rawRefreshToken !== "string" || !rawRefreshToken) {
+    clearAuthCookies(res);
+    return res.status(401).json({
+      message: "نشست کاربری منقضی شده است. لطفاً دوباره وارد شوید.",
+    });
+  }
+
+  const tokenHash = hashToken(rawRefreshToken);
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const tokenResult = await client.query(
+      `
+      SELECT rt.id, rt.user_id, u.email, u.role
+      FROM refresh_tokens rt
+      JOIN users u ON u.id = rt.user_id
+      WHERE rt.token_hash = $1
+        AND rt.revoked_at IS NULL
+        AND rt.expires_at > NOW()
+      FOR UPDATE OF rt
+      `,
+      [tokenHash],
+    );
+
+    if (tokenResult.rows.length === 0) {
+      await client.query("ROLLBACK");
+      clearAuthCookies(res);
+
+      return res.status(401).json({
+        message: "توکن تمدید نامعتبر یا منقضی شده است.",
+      });
+    }
+
+    const session = tokenResult.rows[0];
+
+    // ابطال توکن قبلی و صدور جفت توکن جدید (Token Rotation)
+    await client.query(
+      `
+      UPDATE refresh_tokens
+      SET revoked_at = NOW()
+      WHERE id = $1
+      `,
+      [session.id],
+    );
+
+    await issueSessionTokens(
+      res,
+      {
+        id: session.user_id,
+        email: session.email,
+        role: session.role,
+      },
+      client,
+    );
+
+    await client.query("COMMIT");
+
+    return res.json({
+      message: "توکن دسترسی با موفقیت تمدید شد.",
+    });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error("Refresh token error:", error);
+
+    return res.status(500).json({
+      message: "تمدید نشست کاربری با خطا مواجه شد.",
+    });
+  } finally {
+    client.release();
+  }
+});
+
+// ================= LOGOUT =================
+
+router.post("/logout", verifyCsrfToken, async (req, res) => {
+  try {
+    const rawRefreshToken: unknown = req.cookies?.refresh_token;
+
+    if (typeof rawRefreshToken === "string" && rawRefreshToken) {
+      const tokenHash = hashToken(rawRefreshToken);
+
+      await pool.query(
+        `
+        UPDATE refresh_tokens
+        SET revoked_at = NOW()
+        WHERE token_hash = $1 AND revoked_at IS NULL
+        `,
+        [tokenHash],
+      );
+    }
+
+    clearAuthCookies(res);
+
+    return res.json({
+      message: "خروج با موفقیت انجام شد.",
+    });
+  } catch (error) {
+    console.error("Logout error:", error);
+    clearAuthCookies(res);
+
+    return res.status(500).json({
+      message: "خروج از حساب با خطا مواجه شد.",
     });
   }
 });
@@ -190,19 +369,19 @@ router.get("/me", authenticateToken, async (req: AuthRequest, res) => {
 
     const result = await pool.query(
       `
-  SELECT
-    id,
-    name,
-    email,
-    role,
-    approval_status,
-    phone,
-    province,
-    city,
-    address
-  FROM users
-  WHERE id = $1
-  `,
+      SELECT
+        id,
+        name,
+        email,
+        role,
+        approval_status,
+        phone,
+        province,
+        city,
+        address
+      FROM users
+      WHERE id = $1
+      `,
       [userId],
     );
 
@@ -224,55 +403,59 @@ router.get("/me", authenticateToken, async (req: AuthRequest, res) => {
 
 // ================= UPDATE PROFILE =================
 
-router.patch("/me", authenticateToken, async (req: AuthRequest, res) => {
-  try {
-    const userId = req.user?.id;
+router.patch(
+  "/me",
+  authenticateToken,
+  verifyCsrfToken,
+  async (req: AuthRequest, res) => {
+    try {
+      const userId = req.user?.id;
 
-    if (!userId) {
-      return res.status(401).json({
-        message: "ابتدا وارد حساب کاربری شوید.",
-      });
-    }
-
-    // این فرم برای پروفایل صاحب حیوان است.
-    if (req.user?.role !== "owner") {
-      return res.status(403).json({
-        message: "شما به این بخش دسترسی ندارید.",
-      });
-    }
-
-    const { phone, province, city, address } = req.body;
-
-    const fields = { phone, province, city, address };
-
-    for (const [key, value] of Object.entries(fields)) {
-      if (value !== undefined && typeof value !== "string") {
-        return res.status(400).json({
-          message: `مقدار فیلد ${key} معتبر نیست.`,
+      if (!userId) {
+        return res.status(401).json({
+          message: "ابتدا وارد حساب کاربری شوید.",
         });
       }
-    }
 
-    const normalized = {
-      phone: (phone ?? "").trim(),
-      province: (province ?? "").trim(),
-      city: (city ?? "").trim(),
-      address: (address ?? "").trim(),
-    };
+      // این فرم برای پروفایل صاحب حیوان است.
+      if (req.user?.role !== "owner") {
+        return res.status(403).json({
+          message: "شما به این بخش دسترسی ندارید.",
+        });
+      }
 
-    if (
-      normalized.phone.length > 20 ||
-      normalized.province.length > 100 ||
-      normalized.city.length > 100 ||
-      normalized.address.length > 2000
-    ) {
-      return res.status(400).json({
-        message: "طول یکی از فیلدها بیش از حد مجاز است.",
-      });
-    }
+      const { phone, province, city, address } = req.body;
 
-    const result = await pool.query(
-      `
+      const fields = { phone, province, city, address };
+
+      for (const [key, value] of Object.entries(fields)) {
+        if (value !== undefined && typeof value !== "string") {
+          return res.status(400).json({
+            message: `مقدار فیلد ${key} معتبر نیست.`,
+          });
+        }
+      }
+
+      const normalized = {
+        phone: (phone ?? "").trim(),
+        province: (province ?? "").trim(),
+        city: (city ?? "").trim(),
+        address: (address ?? "").trim(),
+      };
+
+      if (
+        normalized.phone.length > 20 ||
+        normalized.province.length > 100 ||
+        normalized.city.length > 100 ||
+        normalized.address.length > 2000
+      ) {
+        return res.status(400).json({
+          message: "طول یکی از فیلدها بیش از حد مجاز است.",
+        });
+      }
+
+      const result = await pool.query(
+        `
         UPDATE users
         SET
           phone = $1,
@@ -291,34 +474,34 @@ router.patch("/me", authenticateToken, async (req: AuthRequest, res) => {
           city,
           address
         `,
-      [
-        normalized.phone || null,
-        normalized.province || null,
-        normalized.city || null,
-        normalized.address || null,
-        userId,
-      ],
-    );
+        [
+          normalized.phone || null,
+          normalized.province || null,
+          normalized.city || null,
+          normalized.address || null,
+          userId,
+        ],
+      );
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({
-        message: "کاربر پیدا نشد.",
+      if (result.rows.length === 0) {
+        return res.status(404).json({
+          message: "کاربر پیدا نشد.",
+        });
+      }
+
+      return res.json({
+        message: "اطلاعات پروفایل با موفقیت ذخیره شد.",
+        user: result.rows[0],
+      });
+    } catch (error) {
+      console.error("Update profile error:", error);
+
+      return res.status(500).json({
+        message: "ذخیره اطلاعات پروفایل با خطا مواجه شد.",
       });
     }
-
-    return res.json({
-      message: "اطلاعات پروفایل با موفقیت ذخیره شد.",
-      user: result.rows[0],
-    });
-  } catch (error) {
-    console.error("Update profile error:", error);
-
-    return res.status(500).json({
-      message: "ذخیره اطلاعات پروفایل با خطا مواجه شد.",
-    });
-  }
-});
-
+  },
+);
 
 /* ================= FORGOT PASSWORD ================= */
 
@@ -350,10 +533,7 @@ router.post("/forgot-password", async (req, res) => {
     const user = result.rows[0];
 
     const rawToken = randomBytes(32).toString("hex");
-
-    const tokenHash = createHash("sha256")
-      .update(rawToken)
-      .digest("hex");
+    const tokenHash = hashToken(rawToken);
 
     // توکن‌های استفاده‌نشده قبلی این کاربر باطل می‌شوند.
     await pool.query(
@@ -444,10 +624,7 @@ router.post("/reset-password", async (req, res) => {
     });
   }
 
-  const tokenHash = createHash("sha256")
-    .update(token)
-    .digest("hex");
-
+  const tokenHash = hashToken(token);
   const client = await pool.connect();
 
   try {
@@ -474,7 +651,6 @@ router.post("/reset-password", async (req, res) => {
     }
 
     const resetToken = result.rows[0];
-
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await client.query(
@@ -497,6 +673,16 @@ router.post("/reset-password", async (req, res) => {
       UPDATE password_reset_tokens
       SET used_at = NOW()
       WHERE user_id = $1 AND used_at IS NULL
+      `,
+      [resetToken.user_id],
+    );
+
+    // ابطال تمام نشست‌های فعال کاربر پس از تغییر رمز عبور
+    await client.query(
+      `
+      UPDATE refresh_tokens
+      SET revoked_at = NOW()
+      WHERE user_id = $1 AND revoked_at IS NULL
       `,
       [resetToken.user_id],
     );

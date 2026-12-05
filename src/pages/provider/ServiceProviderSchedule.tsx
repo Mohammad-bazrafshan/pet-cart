@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { api, getApiErrorMessage } from "../../api/client";
 
@@ -69,11 +68,14 @@ export default function ServiceProviderSchedule() {
     }
   };
 
+  const timeInputClass =
+    "w-full rounded-xl border border-slate-700/80 bg-[#0F172A] px-3 py-3 text-sm text-slate-100 outline-none transition [color-scheme:dark] hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15 disabled:cursor-not-allowed disabled:border-slate-800 disabled:bg-[#0B1120] disabled:text-slate-600";
+
   if (loading) {
     return (
       <div
         dir="rtl"
-        className="flex min-h-64 items-center justify-center text-blue-700"
+        className="flex min-h-64 items-center justify-center rounded-3xl border border-slate-800 bg-[#141F35] text-sm text-slate-400 shadow-lg shadow-slate-950/40"
       >
         در حال دریافت برنامه کاری...
       </div>
@@ -81,22 +83,22 @@ export default function ServiceProviderSchedule() {
   }
 
   return (
-    <div dir="rtl" className="mx-auto w-full max-w-5xl space-y-6">
+    <div dir="rtl" className="mx-auto w-full max-w-5xl space-y-6 text-slate-200">
       {/* عنوان صفحه */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-800">
+        <h1 className="text-2xl font-extrabold text-slate-100">
           برنامه کاری من
         </h1>
 
-        <p className="mt-2 text-sm leading-7 text-slate-500">
+        <p className="mt-2 text-sm leading-7 text-slate-400">
           روزهای کاری و ساعت‌هایی را که برای ارائه خدمات در دسترس
           هستید مشخص کنید.
         </p>
       </div>
 
       {/* راهنما */}
-      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
-        <p className="text-sm leading-7 text-blue-800">
+      <div className="rounded-2xl border border-sky-400/25 bg-sky-500/10 p-4">
+        <p className="text-sm leading-7 text-sky-200">
           روزهایی را که امکان ارائه خدمات دارید فعال کنید و ساعت
           شروع و پایان فعالیت خود را وارد کنید.
         </p>
@@ -106,7 +108,7 @@ export default function ServiceProviderSchedule() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700"
+          className="rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm leading-6 text-red-300"
         >
           {error}
         </div>
@@ -115,7 +117,7 @@ export default function ServiceProviderSchedule() {
       {success && (
         <div
           role="status"
-          className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-700"
+          className="rounded-xl border border-emerald-500/35 bg-emerald-500/12 p-4 text-sm leading-6 text-emerald-300"
         >
           {success}
         </div>
@@ -126,24 +128,24 @@ export default function ServiceProviderSchedule() {
         {schedule.map((day) => (
           <div
             key={day.dayOfWeek}
-            className={`rounded-2xl border bg-white p-4 shadow-sm transition sm:p-5 ${
+            className={`rounded-2xl border p-4 shadow-lg shadow-slate-950/40 transition sm:p-5 ${
               day.isAvailable
-                ? "border-blue-200"
-                : "border-slate-200"
+                ? "border-sky-400/30 bg-[#141F35]"
+                : "border-slate-800 bg-[#141F35]/70"
             }`}
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* نام روز و وضعیت */}
               <div className="flex items-center justify-between gap-4 sm:min-w-36 sm:justify-start">
-                <h2 className="font-bold text-slate-800">
+                <h2 className="font-bold text-slate-100">
                   {day.dayName}
                 </h2>
 
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
                     day.isAvailable
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-slate-100 text-slate-500"
+                      ? "border border-sky-400/25 bg-sky-500/15 text-sky-300"
+                      : "border border-slate-700/80 bg-[#0F172A] text-slate-500"
                   }`}
                 >
                   {day.isAvailable ? "روز کاری" : "تعطیل"}
@@ -155,7 +157,7 @@ export default function ServiceProviderSchedule() {
                 <div>
                   <label
                     htmlFor={`start-${day.dayOfWeek}`}
-                    className="mb-2 block text-sm text-slate-600"
+                    className="mb-2 block text-sm font-medium text-slate-300"
                   >
                     ساعت شروع
                   </label>
@@ -170,14 +172,14 @@ export default function ServiceProviderSchedule() {
                         startTime: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+                    className={timeInputClass}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor={`end-${day.dayOfWeek}`}
-                    className="mb-2 block text-sm text-slate-600"
+                    className="mb-2 block text-sm font-medium text-slate-300"
                   >
                     ساعت پایان
                   </label>
@@ -192,7 +194,7 @@ export default function ServiceProviderSchedule() {
                         endTime: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+                    className={timeInputClass}
                   />
                 </div>
               </div>
@@ -207,10 +209,10 @@ export default function ServiceProviderSchedule() {
                       isAvailable: event.target.checked,
                     })
                   }
-                  className="h-5 w-5 cursor-pointer accent-blue-600"
+                  className="h-5 w-5 cursor-pointer accent-sky-500"
                 />
 
-                <span className="text-sm text-slate-700">
+                <span className="text-sm font-medium text-slate-300">
                   در دسترس هستم
                 </span>
               </label>
@@ -225,7 +227,7 @@ export default function ServiceProviderSchedule() {
           type="button"
           onClick={handleSave}
           disabled={saving || schedule.length !== 7}
-          className="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="w-full rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-6 py-3 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:from-blue-500 hover:to-sky-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {saving ? "در حال ذخیره..." : "ذخیره برنامه کاری"}
         </button>

@@ -80,20 +80,20 @@ function Pets() {
   };
 
   return (
-    <div dir="rtl" className="mx-auto max-w-7xl space-y-8">
+    <div dir="rtl" className="mx-auto max-w-7xl space-y-8 text-slate-200">
       {/* Page heading */}
       <section className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="mb-3 flex items-center gap-2 text-sm font-bold text-blue-600">
+          <p className="mb-3 flex items-center gap-2 text-sm font-bold text-sky-400">
             <span aria-hidden="true">✦</span>
             فضای شخصی تو
           </p>
 
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-100 sm:text-3xl">
             حیوانات من
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-base">
+          <p className="mt-3 text-sm leading-7 text-slate-400 sm:text-base">
             دوست‌های کوچکت را از اینجا مدیریت کن و به پرونده سلامتشان
             دسترسی داشته باش.
           </p>
@@ -101,7 +101,7 @@ function Pets() {
 
         <Link
           to="/dashboard/pets/new"
-          className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl sm:self-auto"
+          className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-2xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 sm:self-auto"
         >
           <span className="text-xl" aria-hidden="true">
             ＋
@@ -113,33 +113,33 @@ function Pets() {
       {/* Pets summary */}
       {!loading && !error && (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex items-center gap-4 rounded-3xl border border-blue-100 bg-gradient-to-l from-blue-50 to-white p-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm ring-1 ring-blue-100">
+          <div className="flex items-center gap-4 rounded-3xl border border-sky-400/25 bg-gradient-to-l from-sky-500/12 via-[#141F35] to-[#141F35] p-5 shadow-lg shadow-slate-950/40">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-[#0F172A] text-2xl shadow-inner">
               🐾
             </span>
 
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-slate-400">
                 تعداد حیوانات ثبت‌شده
               </p>
 
-              <p className="mt-1 text-2xl font-extrabold text-slate-900">
+              <p className="mt-1 text-2xl font-extrabold text-slate-100">
                 {pets.length}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-3xl border border-sky-100 bg-gradient-to-l from-sky-50 to-white p-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm ring-1 ring-sky-100">
+          <div className="flex items-center gap-4 rounded-3xl border border-blue-400/25 bg-gradient-to-l from-blue-500/12 via-[#141F35] to-[#141F35] p-5 shadow-lg shadow-slate-950/40">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-400/25 bg-[#0F172A] text-2xl text-sky-300 shadow-inner">
               ♡
             </span>
 
             <div>
-              <p className="text-sm font-bold text-slate-800">
+              <p className="text-sm font-bold text-slate-100">
                 مراقبت با عشق شروع می‌شود
               </p>
 
-              <p className="mt-1 text-xs leading-6 text-slate-500">
+              <p className="mt-1 text-xs leading-6 text-slate-400">
                 اطلاعات سلامت دوست کوچکت را همیشه به‌روز نگه دار.
               </p>
             </div>
@@ -150,14 +150,14 @@ function Pets() {
       {/* Loading */}
       {loading ? (
         <div
-          className="flex min-h-64 flex-col items-center justify-center rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm"
+          className="flex min-h-64 flex-col items-center justify-center rounded-3xl border border-slate-800 bg-[#141F35] p-8 text-center shadow-xl shadow-slate-950/50"
           role="status"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15">
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-700 border-t-sky-400" />
           </span>
 
-          <p className="mt-5 text-sm font-bold text-slate-700">
+          <p className="mt-5 text-sm font-bold text-slate-200">
             در حال دریافت فهرست حیوانات...
           </p>
 
@@ -168,26 +168,26 @@ function Pets() {
       ) : error ? (
         /* Error */
         <div
-          className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm sm:p-8"
+          className="rounded-3xl border border-red-500/35 bg-[#141F35] p-6 shadow-xl shadow-slate-950/50 sm:p-8"
           role="alert"
         >
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-xl text-red-600">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/15 text-xl font-bold text-red-400">
               !
             </span>
 
             <div className="min-w-0">
-              <h2 className="font-extrabold text-slate-900">
+              <h2 className="font-extrabold text-slate-100">
                 دریافت فهرست حیوانات انجام نشد
               </h2>
 
-              <p className="mt-2 text-sm leading-7 text-red-600">
+              <p className="mt-2 text-sm leading-7 text-red-300">
                 {error}
               </p>
 
               <button
                 type="button"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600/90 px-4 py-3 text-sm font-bold text-slate-50 transition hover:bg-blue-500"
                 onClick={() => void refreshPets()}
               >
                 <span aria-hidden="true">↻</span>
@@ -203,17 +203,17 @@ function Pets() {
             <div>
               <h2
                 id="pets-list-heading"
-                className="text-lg font-extrabold text-slate-900"
+                className="text-lg font-extrabold text-slate-100"
               >
                 دوست‌های دوست‌داشتنی تو
               </h2>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-slate-400">
                 برای مشاهده و مدیریت اطلاعات هر حیوان، کارت آن را انتخاب کن.
               </p>
             </div>
 
-            <span className="shrink-0 rounded-full bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">
+            <span className="shrink-0 rounded-full border border-sky-400/25 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-300">
               {pets.length} حیوان
             </span>
           </div>
@@ -230,23 +230,23 @@ function Pets() {
         </section>
       ) : (
         /* Empty state */
-        <section className="flex flex-col items-center rounded-[2rem] border border-dashed border-blue-200 bg-white px-5 py-12 text-center shadow-sm sm:py-16">
-          <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-blue-50 text-4xl">
+        <section className="flex flex-col items-center rounded-[2rem] border border-dashed border-slate-700 bg-[#141F35] px-5 py-12 text-center shadow-lg shadow-slate-950/40 sm:py-16">
+          <span className="flex h-20 w-20 items-center justify-center rounded-3xl border border-sky-400/20 bg-[#0F172A] text-4xl">
             🐾
           </span>
 
-          <h2 className="mt-6 text-xl font-extrabold text-slate-900">
+          <h2 className="mt-6 text-xl font-extrabold text-slate-100">
             هنوز حیوانی ثبت نکرده‌ای
           </h2>
 
-          <p className="mt-3 max-w-md text-sm leading-8 text-slate-500">
+          <p className="mt-3 max-w-md text-sm leading-8 text-slate-400">
             با افزودن اولین حیوان، پرونده سلامت او را بساز و اطلاعاتش را
             در پت‌کارت مدیریت کن.
           </p>
 
           <Link
             to="/dashboard/pets/new"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500"
           >
             <span className="text-xl" aria-hidden="true">
               ＋
