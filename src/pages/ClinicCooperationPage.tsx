@@ -250,9 +250,9 @@ export default function ClinicCooperationPage() {
 
   const cityOptions: SelectOption[] = selectedProvince
     ? getCities(selectedProvince.value).map((city) => ({
-        value: city.en,
-        label: city.fa,
-      }))
+      value: city.en,
+      label: city.fa,
+    }))
     : [];
 
   const onSubmit: SubmitHandler<CooperationForm> = async (data) => {
@@ -278,7 +278,7 @@ export default function ClinicCooperationPage() {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/clinics/cooperation-requests",
+        `${import.meta.env.VITE_API_URL || "/api"}/clinics/cooperation-requests`,
         formData,
       );
 
@@ -301,7 +301,7 @@ export default function ClinicCooperationPage() {
       if (axios.isAxiosError(error)) {
         setServerError(
           error.response?.data?.message ||
-            "ثبت درخواست انجام نشد. دوباره تلاش کنید.",
+          "ثبت درخواست انجام نشد. دوباره تلاش کنید.",
         );
       } else {
         setServerError("خطای غیرمنتظره‌ای رخ داد.");
@@ -456,7 +456,6 @@ export default function ClinicCooperationPage() {
                     type="tel"
                     dir="ltr"
                     className={inputClass}
-                    placeholder="02112345678 یا 09123456789"
                   />
                 </FormField>
 
@@ -642,11 +641,10 @@ export default function ClinicCooperationPage() {
               >
                 <label
                   htmlFor="licenseDocument"
-                  className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:p-8 ${
-                    selectedFile
+                  className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:p-8 ${selectedFile
                       ? "border-blue-300 bg-blue-50/70"
                       : "border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/50"
-                  }`}
+                    }`}
                 >
                   <span className="flex size-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
                     {selectedFile ? (
