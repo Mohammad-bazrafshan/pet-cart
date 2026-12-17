@@ -224,10 +224,7 @@ const router = createBrowserRouter([
             path: "service-bookings",
             element: <ServiceBookings />,
           },
-          {
-            path: "service-providers",
-            element: <ServiceProviders />,
-          },
+         
           { path: "service-providers", element: <ServiceProviders /> },
           {
             path: "service-providers/:id",
