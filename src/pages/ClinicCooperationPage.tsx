@@ -25,6 +25,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+
 type SelectOption = {
   value: string;
   label: string;
@@ -155,18 +156,18 @@ const schema: yup.ObjectSchema<CooperationForm> = yup.object({
 });
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+  "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3.5 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
 const selectStyles = {
-  control: (base: object, state: { isFocused: boolean }) => ({
+  control: (base: object, state: { isFocused: boolean; isDisabled?: boolean }) => ({
     ...base,
     minHeight: "49px",
-    borderRadius: "12px",
-    borderColor: state.isFocused ? "#3b82f6" : "#e2e8f0",
-    backgroundColor: "#ffffff",
-    boxShadow: state.isFocused ? "0 0 0 4px rgba(59,130,246,.10)" : "none",
+    borderRadius: "16px",
+    borderColor: state.isFocused ? "#E2B887" : "#2C3545",
+    backgroundColor: state.isDisabled ? "#12161E80" : "#12161E",
+    boxShadow: state.isFocused ? "0 0 0 4px rgba(226,184,135,0.15)" : "none",
     "&:hover": {
-      borderColor: "#93c5fd",
+      borderColor: state.isFocused ? "#E2B887" : "rgba(226,184,135,0.4)",
     },
   }),
 
@@ -175,23 +176,32 @@ const selectStyles = {
     padding: "4px 12px",
   }),
 
+  singleValue: (base: object) => ({
+    ...base,
+    color: "#F4EFE6",
+    fontSize: "14px",
+  }),
+
   placeholder: (base: object) => ({
     ...base,
-    color: "#94a3b8",
+    color: "#64748b",
     fontSize: "13px",
   }),
 
   input: (base: object) => ({
     ...base,
+    color: "#F4EFE6",
     fontSize: "14px",
   }),
 
   menu: (base: object) => ({
     ...base,
     zIndex: 50,
-    borderRadius: "12px",
+    borderRadius: "16px",
     overflow: "hidden",
-    boxShadow: "0 16px 40px -12px rgba(15,23,42,.18)",
+    backgroundColor: "#171D28",
+    border: "1px solid rgba(255,255,255,0.08)",
+    boxShadow: "0 18px 40px -12px rgba(0,0,0,0.65)",
   }),
 
   option: (
@@ -202,12 +212,34 @@ const selectStyles = {
     fontSize: "14px",
     padding: "12px 16px",
     backgroundColor: state.isSelected
-      ? "#2563eb"
+      ? "#E2B887"
       : state.isFocused
-        ? "#eff6ff"
-        : "#ffffff",
-    color: state.isSelected ? "#ffffff" : "#1e293b",
+        ? "#1C2331"
+        : "#171D28",
+    color: state.isSelected ? "#1A1612" : "#F4EFE6",
+    fontWeight: state.isSelected ? 700 : 400,
     cursor: "pointer",
+  }),
+
+  indicatorSeparator: (base: object) => ({
+    ...base,
+    backgroundColor: "#2C3545",
+  }),
+
+  dropdownIndicator: (base: object) => ({
+    ...base,
+    color: "#94a3b8",
+    "&:hover": {
+      color: "#E2B887",
+    },
+  }),
+
+  clearIndicator: (base: object) => ({
+    ...base,
+    color: "#94a3b8",
+    "&:hover": {
+      color: "#E2B887",
+    },
   }),
 };
 
@@ -250,9 +282,9 @@ export default function ClinicCooperationPage() {
 
   const cityOptions: SelectOption[] = selectedProvince
     ? getCities(selectedProvince.value).map((city) => ({
-      value: city.en,
-      label: city.fa,
-    }))
+        value: city.en,
+        label: city.fa,
+      }))
     : [];
 
   const onSubmit: SubmitHandler<CooperationForm> = async (data) => {
@@ -301,7 +333,7 @@ export default function ClinicCooperationPage() {
       if (axios.isAxiosError(error)) {
         setServerError(
           error.response?.data?.message ||
-          "ثبت درخواست انجام نشد. دوباره تلاش کنید.",
+            "ثبت درخواست انجام نشد. دوباره تلاش کنید.",
         );
       } else {
         setServerError("خطای غیرمنتظره‌ای رخ داد.");
@@ -314,35 +346,37 @@ export default function ClinicCooperationPage() {
   }, []);
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#f5f8ff] text-slate-800">
+    <main dir="rtl" className="min-h-screen bg-[#12161E] text-[#F4EFE6]">
       {/* Header */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <a href="/" className="flex items-center gap-3">
+      <header className="border-b border-white/[0.06] bg-[#171D28]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161E] px-4 py-2 text-xs font-bold text-[#F4EFE6] transition hover:border-[#E2B887]/40 hover:text-[#E2B887] sm:text-sm"
             >
-              {" "}
-              <LogOut size={18} />
+              <LogOut size={16} />
               بازگشت به صفحه اصلی
             </Link>
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-200">
-              <HeartPulse size={23} />
-            </span>
 
-            <span>
-              <span className="block text-lg font-black tracking-tight text-slate-900">
-                PetCard
+            <Link to="/" className="hidden items-center gap-3 sm:flex">
+              <span className="flex size-10 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20">
+                <HeartPulse size={22} />
               </span>
 
-              <span className="block text-[11px] font-medium text-slate-400">
-                سلامت هوشمند حیوانات
-              </span>
-            </span>
-          </a>
+              <span>
+                <span className="block text-base font-black tracking-tight text-white">
+                  PetCard
+                </span>
 
-          <div className="hidden items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700 sm:flex">
+                <span className="block text-[11px] font-medium text-[#E2B887]">
+                  سلامت هوشمند حیوانات
+                </span>
+              </span>
+            </Link>
+          </div>
+
+          <div className="hidden items-center gap-2 rounded-full border border-[#E2B887]/30 bg-[#E2B887]/12 px-4 py-2 text-xs font-bold text-[#E2B887] sm:flex">
             <ShieldCheck size={16} />
             درخواست همکاری کلینیک
           </div>
@@ -350,52 +384,48 @@ export default function ClinicCooperationPage() {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        {/* Hero */}
-        <section className="relative mb-8 overflow-hidden rounded-[28px] bg-slate-950 px-6 py-8 text-white sm:px-10 sm:py-10 lg:px-12">
-          <div className="absolute inset-0 bg-gradient-to-l from-blue-700/80 via-blue-800/40 to-slate-950" />
-          <div className="absolute -left-16 -top-24 size-72 rounded-full border-[36px] border-white/5" />
-          <div className="absolute -left-2 top-8 size-40 rounded-full bg-blue-400/20 blur-3xl" />
-
+        {/* Hero — Editorial Cream Card */}
+        <section className="relative mb-8 overflow-hidden rounded-[2rem] bg-[#F7F3EB] px-6 py-8 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] sm:px-10 sm:py-10 lg:px-12">
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-bold text-blue-100">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-2 text-xs font-extrabold text-[#8B6F4E]">
                 <Building2 size={15} />
                 به شبکه درمان پت‌کارت بپیوندید
               </span>
 
-              <h1 className="mt-5 text-3xl font-black leading-relaxed sm:text-4xl lg:text-[42px]">
+              <h1 className="mt-5 text-3xl font-black leading-relaxed text-[#1F1C18] sm:text-4xl lg:text-[42px]">
                 تجربه‌ای بهتر برای
-                <span className="block text-blue-300">
+                <span className="block text-[#8B6F4E]">
                   کلینیک شما و صاحبان حیوانات
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-8 text-[#6B6359] sm:text-base">
                 اطلاعات کلینیک و دامپزشک مسئول را ثبت کنید. پس از بررسی مدارک
                 توسط تیم پت‌کارت، نتیجه درخواست به شما اعلام می‌شود.
               </p>
             </div>
 
-            <div className="hidden w-56 flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-sm lg:flex">
+            <div className="hidden w-60 flex-col gap-3 rounded-2xl border border-[#E5DDD0] bg-[#171D28] p-5 text-[#F4EFE6] shadow-xl lg:flex">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-200">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                   <ClipboardCheck size={20} />
                 </span>
                 <div>
-                  <p className="text-sm font-bold">ثبت درخواست</p>
-                  <p className="mt-1 text-xs text-slate-400">اطلاعات و مدارک</p>
+                  <p className="text-sm font-bold text-white">ثبت درخواست</p>
+                  <p className="mt-0.5 text-xs text-slate-400">اطلاعات و مدارک</p>
                 </div>
               </div>
 
-              <div className="mr-5 h-5 border-r border-dashed border-white/20" />
+              <div className="mr-5 h-5 border-r border-dashed border-[#E2B887]/35" />
 
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-white/10 text-slate-300">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-white/10 text-emerald-300">
                   <BadgeCheck size={20} />
                 </span>
                 <div>
-                  <p className="text-sm font-bold">بررسی و تأیید</p>
-                  <p className="mt-1 text-xs text-slate-400">توسط تیم مدیریت</p>
+                  <p className="text-sm font-bold text-white">بررسی و تأیید</p>
+                  <p className="mt-0.5 text-xs text-slate-400">توسط تیم مدیریت</p>
                 </div>
               </div>
             </div>
@@ -405,7 +435,7 @@ export default function ClinicCooperationPage() {
         {success && (
           <div
             role="status"
-            className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-7 text-emerald-800"
+            className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm leading-7 text-emerald-300"
           >
             <CheckCircle2 size={21} className="mt-1 shrink-0" />
             <p>{success}</p>
@@ -415,7 +445,7 @@ export default function ClinicCooperationPage() {
         {serverError && (
           <div
             role="alert"
-            className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-700"
+            className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm leading-7 text-rose-300"
           >
             {serverError}
           </div>
@@ -623,8 +653,8 @@ export default function ClinicCooperationPage() {
                 </FormField>
               </div>
 
-              <p className="mt-4 flex items-center gap-2 text-xs leading-6 text-slate-500">
-                <LockKeyhole size={15} className="shrink-0 text-blue-600" />
+              <p className="mt-4 flex items-center gap-2 text-xs leading-6 text-slate-400">
+                <LockKeyhole size={15} className="shrink-0 text-[#E2B887]" />
                 رمز عبور را در اختیار دیگران قرار ندهید.
               </p>
             </FormSection>
@@ -641,12 +671,13 @@ export default function ClinicCooperationPage() {
               >
                 <label
                   htmlFor="licenseDocument"
-                  className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:p-8 ${selectedFile
-                      ? "border-blue-300 bg-blue-50/70"
-                      : "border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/50"
-                    }`}
+                  className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:p-8 ${
+                    selectedFile
+                      ? "border-[#E2B887]/60 bg-[#E2B887]/10"
+                      : "border-[#2C3545] bg-[#12161E] hover:border-[#E2B887]/40 hover:bg-[#1C2331]/60"
+                  }`}
                 >
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                  <span className="flex size-14 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
                     {selectedFile ? (
                       <FileCheck2 size={27} />
                     ) : (
@@ -654,13 +685,13 @@ export default function ClinicCooperationPage() {
                     )}
                   </span>
 
-                  <span className="mt-4 break-all text-sm font-extrabold text-slate-800">
+                  <span className="mt-4 break-all text-sm font-extrabold text-white">
                     {selectedFile
                       ? selectedFile.name
                       : "برای انتخاب فایل کلیک کنید"}
                   </span>
 
-                  <span className="mt-2 text-xs leading-6 text-slate-500">
+                  <span className="mt-2 text-xs leading-6 text-slate-400">
                     PDF، JPG یا PNG · حداکثر ۵ مگابایت
                   </span>
 
@@ -698,13 +729,13 @@ export default function ClinicCooperationPage() {
               </div>
             </FormSection>
 
-            <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <ShieldCheck
                   size={21}
-                  className="mt-0.5 shrink-0 text-blue-700"
+                  className="mt-0.5 shrink-0 text-[#E2B887]"
                 />
-                <p className="text-xs leading-7 text-slate-600">
+                <p className="text-xs leading-7 text-[#F4EFE6]">
                   با ثبت این فرم، درخواست شما برای بررسی ارسال می‌شود. فعال‌شدن
                   همکاری پس از تأیید مدیر سیستم انجام خواهد شد.
                 </p>
@@ -714,7 +745,7 @@ export default function ClinicCooperationPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-6 py-4 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/30 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 "در حال ارسال درخواست..."
@@ -732,10 +763,10 @@ export default function ClinicCooperationPage() {
 
           {/* Side panel */}
           <aside className="space-y-5 lg:sticky lg:top-6">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-100 px-5 py-4">
-                <h2 className="font-extrabold text-slate-900">خلاصه درخواست</h2>
-                <p className="mt-1 text-xs leading-5 text-slate-500">
+            <div className="overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/30">
+              <div className="border-b border-white/[0.06] px-5 py-4">
+                <h2 className="font-extrabold text-white">خلاصه درخواست</h2>
+                <p className="mt-1 text-xs leading-5 text-slate-400">
                   اطلاعاتی که تاکنون وارد کرده‌اید
                 </p>
               </div>
@@ -771,12 +802,14 @@ export default function ClinicCooperationPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-900 p-5 text-white">
+            <div className="rounded-3xl border border-[#E2B887]/20 bg-[#171D28] p-5 text-[#F4EFE6] shadow-xl shadow-black/30">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-white/10 text-blue-300">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                   <ShieldCheck size={21} />
                 </span>
-                <h3 className="font-extrabold">بعد از ارسال چه می‌شود؟</h3>
+                <h3 className="font-extrabold text-white">
+                  بعد از ارسال چه می‌شود؟
+                </h3>
               </div>
 
               <ul className="mt-5 space-y-4">
@@ -789,7 +822,7 @@ export default function ClinicCooperationPage() {
                     key={item}
                     className="flex items-start gap-2.5 text-xs leading-6 text-slate-300"
                   >
-                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-blue-300">
+                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E2B887]/20 text-[#E2B887]">
                       <Check size={12} />
                     </span>
                     {item}
@@ -798,13 +831,13 @@ export default function ClinicCooperationPage() {
               </ul>
             </div>
 
-            <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+            <div className="flex items-start gap-3 rounded-3xl border border-white/[0.06] bg-[#171D28] p-4 shadow-lg shadow-black/25">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#12161E] text-[#E2B887]">
                 <Stethoscope size={19} />
               </span>
               <div>
-                <p className="text-sm font-bold text-slate-800">پیش از ارسال</p>
-                <p className="mt-1 text-xs leading-6 text-slate-500">
+                <p className="text-sm font-bold text-white">پیش از ارسال</p>
+                <p className="mt-1 text-xs leading-6 text-slate-400">
                   از صحت اطلاعات تماس و خوانا بودن پروانه فعالیت مطمئن شوید.
                 </p>
               </div>
@@ -812,9 +845,9 @@ export default function ClinicCooperationPage() {
           </aside>
         </div>
 
-        <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400 sm:flex-row">
+        <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-slate-500 sm:flex-row">
           <span>© PetCard · سلامت هوشمند حیوانات</span>
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2 text-[#E2B887]">
             <ShieldCheck size={14} />
             ثبت درخواست همکاری
           </span>
@@ -838,21 +871,21 @@ function FormSection({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm shadow-slate-200/30 sm:p-7">
-      <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-5">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+    <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30 sm:p-7">
+      <div className="mb-6 flex items-start gap-3 border-b border-white/[0.06] pb-5">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
           {icon}
         </span>
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-extrabold text-slate-900">{title}</h2>
-            <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-400">
+            <h2 className="font-extrabold text-white">{title}</h2>
+            <span className="rounded-md bg-[#12161E] px-2 py-1 text-[10px] font-bold text-[#E2B887]">
               {number}
             </span>
           </div>
 
-          <p className="mt-1 text-xs leading-6 text-slate-500">{subtitle}</p>
+          <p className="mt-1 text-xs leading-6 text-slate-400">{subtitle}</p>
         </div>
       </div>
 
@@ -872,7 +905,7 @@ function FormField({
 }) {
   return (
     <div className="min-w-0">
-      <label className="mb-2 block text-[13px] font-bold text-slate-700">
+      <label className="mb-2 block text-[13px] font-bold text-slate-300">
         {label}
       </label>
 
@@ -894,13 +927,13 @@ function SummaryRow({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E2B887]/15 text-[#E2B887]">
         {icon}
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold text-slate-400">{label}</p>
-        <p className="mt-1 break-words text-sm font-bold leading-6 text-slate-700">
+        <p className="text-[11px] font-semibold text-slate-500">{label}</p>
+        <p className="mt-1 break-words text-sm font-bold leading-6 text-[#F4EFE6]">
           {value}
         </p>
       </div>
@@ -912,7 +945,7 @@ function FieldError({ message }: { message?: string }) {
   if (!message) return null;
 
   return (
-    <p role="alert" className="mt-2 text-xs leading-5 text-red-600">
+    <p role="alert" className="mt-2 text-xs leading-5 text-rose-400">
       {message}
     </p>
   );

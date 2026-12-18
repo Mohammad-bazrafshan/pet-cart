@@ -107,7 +107,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
       id="owner-sidebar"
       aria-label="منوی اصلی"
       aria-hidden={!isOpen && undefined}
-      className={`fixed inset-y-0 right-0 z-50 flex h-dvh w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-slate-800 bg-[#10192B]/95 px-4 py-5 shadow-2xl shadow-slate-950/75 backdrop-blur-md transition-transform duration-300 ease-in-out sm:px-5 lg:z-40 lg:w-72 lg:max-w-none lg:translate-x-0 lg:px-6 lg:py-7 lg:shadow-none ${
+      className={`fixed inset-y-0 right-0 z-50 flex h-dvh w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-white/[0.06] bg-[#12161E]/95 px-4 py-5 shadow-2xl shadow-black/70 backdrop-blur-xl transition-transform duration-300 ease-in-out sm:px-5 lg:z-40 lg:w-72 lg:max-w-none lg:translate-x-0 lg:px-6 lg:py-7 lg:shadow-none ${
         isOpen ? "translate-x-0" : "translate-x-full"
       }`}
     >
@@ -115,19 +115,19 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         <NavLink
           to="/"
           onClick={onClose}
-          className="flex min-w-0 items-center gap-3 rounded-2xl px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          className="flex min-w-0 items-center gap-3 rounded-2xl px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887]"
           aria-label="پت‌کارت، صفحه اصلی"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-gradient-to-br from-blue-600 to-sky-600 text-slate-50 shadow-lg shadow-slate-950/50">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-[0_8px_24px_-6px_rgba(226,184,135,0.45)]">
             <NavIcon name="paw" />
           </span>
 
           <span className="min-w-0">
-            <span className="block text-xl font-extrabold text-slate-100">
+            <span className="block text-xl font-black tracking-tight text-[#F4EFE6]">
               پت‌کارت
             </span>
-            <span className="mt-1 block text-xs font-medium text-sky-400">
-              همراه سلامت دوست کوچکت
+            <span className="mt-1 block text-xs font-medium text-[#E2B887]/85">
+              پاسپورت سلامت دوست کوچکت
             </span>
           </span>
         </NavLink>
@@ -136,7 +136,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
           type="button"
           onClick={onClose}
           aria-label="بستن منو"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-[#141F35] text-slate-400 transition hover:border-sky-400/40 hover:bg-[#182540] hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#171D28] text-slate-400 transition hover:border-[#E2B887]/40 hover:bg-[#1E2634] hover:text-[#E2B887] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887] lg:hidden"
         >
           <svg
             viewBox="0 0 24 24"
@@ -153,11 +153,11 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
       </div>
 
       <div className="mt-8">
-        <p className="mb-3 px-3 text-xs font-bold text-slate-500">
+        <p className="mb-3 px-3 text-[11px] font-bold tracking-wider text-slate-500">
           فضای شخصی
         </p>
 
-        <nav className="flex flex-col gap-2" aria-label="صفحات داشبورد">
+        <nav className="flex flex-col gap-1.5" aria-label="صفحات داشبورد">
           {menuItems.map((item, index) => (
             <NavLink
               key={item.path}
@@ -165,10 +165,10 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
               end={index === 0}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-3 rounded-2xl px-3 py-3 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                `flex min-h-11 items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887] ${
                   isActive
-                    ? "bg-gradient-to-l from-blue-600/25 to-sky-500/15 text-sky-300 shadow-sm shadow-slate-950/40 ring-1 ring-sky-400/35"
-                    : "text-slate-400 hover:bg-sky-500/10 hover:text-sky-300"
+                    ? "bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/35 shadow-sm shadow-black/30"
+                    : "text-slate-400 hover:bg-white/[0.04] hover:text-[#F4EFE6]"
                 }`
               }
             >
@@ -182,17 +182,17 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         </nav>
       </div>
 
-      <div className="mt-7 hidden rounded-3xl border border-sky-400/20 bg-gradient-to-br from-[#162440] via-[#141F35] to-[#0F172A] p-5 shadow-lg shadow-slate-950/40 lg:mt-auto lg:block">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-400/25 bg-[#0F172A] text-sky-400 shadow-sm">
+      <div className="mt-7 hidden rounded-3xl bg-[#F7F3EB] p-5 text-[#1F1C18] shadow-xl shadow-black/40 lg:mt-auto lg:block">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1A1612] text-[#E2B887] shadow-sm">
           <NavIcon name="paw" />
         </span>
 
-        <strong className="mt-4 block text-sm leading-7 text-slate-100">
+        <strong className="mt-4 block text-sm font-black leading-7 text-[#1F1C18]">
           مراقبت با عشق شروع می‌شود
         </strong>
 
-        <p className="mt-2 text-xs leading-6 text-slate-400">
-          پرونده سلامت پتت را همیشه همراه داشته باش.
+        <p className="mt-1.5 text-xs leading-6 text-[#6B6359]">
+          پاسپورت و پرونده سلامت پتت همیشه همراهته.
         </p>
       </div>
     </aside>

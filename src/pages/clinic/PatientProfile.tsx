@@ -28,10 +28,10 @@ interface VaccinationFormData {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+  "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
 const labelClass =
-  "mb-2 block text-sm font-semibold text-slate-700";
+  "mb-2 block text-sm font-semibold text-slate-300";
 
 function PatientProfile() {
   const { id } = useParams();
@@ -166,8 +166,8 @@ function PatientProfile() {
         dir="rtl"
         className="flex min-h-[350px] flex-col items-center justify-center gap-4"
       >
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-100 border-t-blue-700" />
-        <p className="text-sm font-medium text-slate-500">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#E2B887]/20 border-t-[#E2B887]" />
+        <p className="text-sm font-medium text-slate-300">
           در حال دریافت پرونده بیمار...
         </p>
       </div>
@@ -179,7 +179,7 @@ function PatientProfile() {
       <div dir="rtl" className="space-y-4">
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-300"
         >
           {error}
         </div>
@@ -187,7 +187,7 @@ function PatientProfile() {
         <button
           type="button"
           onClick={() => navigate("/clinic/patients")}
-          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+          className="rounded-full bg-[#E2B887] px-5 py-3 text-sm font-black text-[#1A1612] transition hover:bg-[#ECC99E]"
         >
           بازگشت به فهرست بیماران
         </button>
@@ -199,7 +199,7 @@ function PatientProfile() {
     return (
       <div
         dir="rtl"
-        className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600"
+        className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-8 text-center text-slate-300"
       >
         بیمار پیدا نشد.
       </div>
@@ -207,13 +207,13 @@ function PatientProfile() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       {/* Header */}
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-l from-blue-900 via-blue-700 to-sky-600 p-6 text-white shadow-lg shadow-blue-900/10 sm:p-8">
+      <section className="overflow-hidden rounded-[2rem] bg-[#F7F3EB] p-6 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-8">
         <button
           type="button"
           onClick={() => navigate("/clinic/patients")}
-          className="mb-5 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white transition hover:bg-white/20"
+          className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-4 py-2 text-sm font-bold text-[#1F1C18] transition hover:bg-[#E5DDD0]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -233,25 +233,25 @@ function PatientProfile() {
 
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-50">
+            <span className="inline-flex rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-1.5 text-xs font-extrabold text-[#8B6F4E]">
               پرونده پزشکی
             </span>
 
-            <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-black text-[#1F1C18] sm:text-3xl">
               {patient.name}
             </h1>
 
-            <p className="mt-2 text-sm text-blue-100">
+            <p className="mt-2 text-sm font-medium text-[#6B6359]">
               {patient.type}
               {patient.breed && ` · ${patient.breed}`}
             </p>
 
-            <p className="mt-3 text-sm text-blue-100">
+            <p className="mt-3 text-sm font-bold text-[#1F1C18]">
               صاحب حیوان: {patient.owner_name || "ثبت نشده"}
             </p>
           </div>
 
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center self-start rounded-2xl border border-white/20 bg-white/10 sm:self-center">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center self-start rounded-2xl bg-[#1A1612] text-[#E2B887] shadow-lg sm:self-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="42"
@@ -271,9 +271,9 @@ function PatientProfile() {
       </section>
 
       {/* Patient information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -291,10 +291,8 @@ function PatientProfile() {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
-              اطلاعات بیمار
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="text-lg font-bold text-white">اطلاعات بیمار</h2>
+            <p className="mt-1 text-sm text-slate-400">
               مشخصات ثبت‌شده حیوان
             </p>
           </div>
@@ -316,12 +314,12 @@ function PatientProfile() {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-slate-100 bg-slate-50 p-4"
+              className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4"
             >
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-slate-400">
                 {item.label}
               </p>
-              <p className="mt-2 break-words font-semibold text-slate-800">
+              <p className="mt-2 break-words font-bold text-white">
                 {item.value}
               </p>
             </div>
@@ -330,9 +328,9 @@ function PatientProfile() {
       </section>
 
       {/* Owner information */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -350,26 +348,26 @@ function PatientProfile() {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-white">
               اطلاعات صاحب حیوان
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-400">
               اطلاعات تماس ثبت‌شده
             </p>
           </div>
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="text-xs text-slate-500">نام و نام خانوادگی</p>
-            <p className="mt-2 break-words font-semibold text-slate-800">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">نام و نام خانوادگی</p>
+            <p className="mt-2 break-words font-bold text-white">
               {patient.owner_name || "ثبت نشده"}
             </p>
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="text-xs text-slate-500">ایمیل</p>
-            <p className="mt-2 break-all font-semibold text-slate-800">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">ایمیل</p>
+            <p className="mt-2 break-all font-bold text-white">
               {patient.owner_email || "ثبت نشده"}
             </p>
           </div>
@@ -380,7 +378,7 @@ function PatientProfile() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
         >
           {error}
         </div>
@@ -389,16 +387,16 @@ function PatientProfile() {
       {successMessage && (
         <div
           role="status"
-          className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-blue-800"
+          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300"
         >
           {successMessage}
         </div>
       )}
 
       {/* Medical record form */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -416,10 +414,10 @@ function PatientProfile() {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-white">
               ثبت سابقه پزشکی جدید
             </h2>
-            <p className="mt-1 text-sm leading-6 text-slate-500">
+            <p className="mt-1 text-sm leading-6 text-slate-400">
               ثبت معاینه، دارو، آزمایش، جراحی یا سایر اقدامات پزشکی
             </p>
           </div>
@@ -441,7 +439,7 @@ function PatientProfile() {
                 className={inputClass}
               />
               {recordErrors.title && (
-                <p className="mt-2 text-xs text-red-600">
+                <p className="mt-2 text-xs text-rose-400">
                   {recordErrors.title.message}
                 </p>
               )}
@@ -463,7 +461,7 @@ function PatientProfile() {
                 <option value="سایر">سایر</option>
               </select>
               {recordErrors.record_type && (
-                <p className="mt-2 text-xs text-red-600">
+                <p className="mt-2 text-xs text-rose-400">
                   {recordErrors.record_type.message}
                 </p>
               )}
@@ -479,7 +477,7 @@ function PatientProfile() {
                 className={inputClass}
               />
               {recordErrors.record_date && (
-                <p className="mt-2 text-xs text-red-600">
+                <p className="mt-2 text-xs text-rose-400">
                   {recordErrors.record_date.message}
                 </p>
               )}
@@ -496,14 +494,14 @@ function PatientProfile() {
             />
           </div>
 
-          <div className="flex justify-end border-t border-slate-100 pt-5">
+          <div className="flex justify-end border-t border-white/[0.06] pt-5">
             <button
               type="submit"
               disabled={savingRecord}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/25 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {savingRecord && (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#1A1612]/30 border-t-[#1A1612]" />
               )}
               {savingRecord ? "در حال ثبت..." : "ثبت سابقه پزشکی"}
             </button>
@@ -512,28 +510,26 @@ function PatientProfile() {
       </section>
 
       {/* Medical records list */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
-              سوابق پزشکی
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <h2 className="text-lg font-bold text-white">سوابق پزشکی</h2>
+            <p className="mt-1 text-sm text-slate-400">
               تاریخچه معاینات و اقدامات پزشکی بیمار
             </p>
           </div>
 
-          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800">
+          <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3.5 py-1.5 text-xs font-bold text-[#E2B887]">
             {records.length} سابقه
           </span>
         </div>
 
         {records.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center">
-            <p className="font-medium text-slate-700">
+          <div className="mt-5 rounded-2xl border border-dashed border-[#2C3545] bg-[#12161E] px-5 py-10 text-center">
+            <p className="font-medium text-white">
               هنوز سابقه پزشکی ثبت نشده است.
             </p>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-slate-400">
               از فرم بالا برای ثبت اولین سابقه استفاده کنید.
             </p>
           </div>
@@ -542,19 +538,17 @@ function PatientProfile() {
             {records.map((record) => (
               <article
                 key={record.id}
-                className="rounded-xl border border-slate-200 p-4 transition hover:border-blue-200 sm:p-5"
+                className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4 transition hover:border-[#E2B887]/35 sm:p-5"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h3 className="font-bold text-slate-800">
-                      {record.title}
-                    </h3>
-                    <span className="mt-2 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
+                    <h3 className="font-bold text-white">{record.title}</h3>
+                    <span className="mt-2 inline-flex rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-semibold text-[#E2B887]">
                       {record.record_type}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-sm text-slate-500">
+                  <div className="flex items-center gap-2 text-sm text-slate-400">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="17"
@@ -574,7 +568,7 @@ function PatientProfile() {
                 </div>
 
                 {record.description && (
-                  <p className="mt-4 whitespace-pre-wrap border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 whitespace-pre-wrap border-t border-white/[0.06] pt-4 text-sm leading-7 text-slate-300">
                     {record.description}
                   </p>
                 )}
@@ -585,9 +579,9 @@ function PatientProfile() {
       </section>
 
       {/* Vaccination form */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -605,10 +599,10 @@ function PatientProfile() {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-white">
               ثبت واکسیناسیون جدید
             </h2>
-            <p className="mt-1 text-sm leading-6 text-slate-500">
+            <p className="mt-1 text-sm leading-6 text-slate-400">
               ثبت واکسن تزریق‌شده و تاریخ نوبت بعدی
             </p>
           </div>
@@ -629,7 +623,7 @@ function PatientProfile() {
               className={inputClass}
             />
             {vaccinationErrors.vaccine_name && (
-              <p className="mt-2 text-xs text-red-600">
+              <p className="mt-2 text-xs text-rose-400">
                 {vaccinationErrors.vaccine_name.message}
               </p>
             )}
@@ -646,7 +640,7 @@ function PatientProfile() {
                 className={inputClass}
               />
               {vaccinationErrors.vaccination_date && (
-                <p className="mt-2 text-xs text-red-600">
+                <p className="mt-2 text-xs text-rose-400">
                   {vaccinationErrors.vaccination_date.message}
                 </p>
               )}
@@ -659,7 +653,7 @@ function PatientProfile() {
                 {...registerVaccination("next_due_date")}
                 className={inputClass}
               />
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-slate-500">
                 در صورت نیاز، تاریخ یادآوری بعدی را وارد کنید.
               </p>
             </div>
@@ -675,46 +669,44 @@ function PatientProfile() {
             />
           </div>
 
-          <div className="flex justify-end border-t border-slate-100 pt-5">
+          <div className="flex justify-end border-t border-white/[0.06] pt-5">
             <button
               type="submit"
               disabled={savingVaccination}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/25 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {savingVaccination && (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#1A1612]/30 border-t-[#1A1612]" />
               )}
-              {savingVaccination
-                ? "در حال ثبت..."
-                : "ثبت واکسیناسیون"}
+              {savingVaccination ? "در حال ثبت..." : "ثبت واکسیناسیون"}
             </button>
           </div>
         </form>
       </section>
 
       {/* Vaccination history */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-white">
               سوابق واکسیناسیون
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-400">
               تاریخچه واکسن‌های ثبت‌شده برای بیمار
             </p>
           </div>
 
-          <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800">
+          <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3.5 py-1.5 text-xs font-bold text-[#E2B887]">
             {vaccinations.length} واکسن
           </span>
         </div>
 
         {vaccinations.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-10 text-center">
-            <p className="font-medium text-slate-700">
+          <div className="mt-5 rounded-2xl border border-dashed border-[#2C3545] bg-[#12161E] px-5 py-10 text-center">
+            <p className="font-medium text-white">
               هنوز واکسیناسیونی ثبت نشده است.
             </p>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-slate-400">
               از فرم بالا برای ثبت واکسن استفاده کنید.
             </p>
           </div>
@@ -723,24 +715,24 @@ function PatientProfile() {
             {vaccinations.map((vaccination) => (
               <article
                 key={vaccination.id}
-                className="rounded-xl border border-slate-200 p-4 transition hover:border-blue-200 sm:p-5"
+                className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4 transition hover:border-[#E2B887]/35 sm:p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h3 className="font-bold text-slate-800">
+                    <h3 className="font-bold text-white">
                       {vaccination.vaccine_name}
                     </h3>
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-2 text-sm text-slate-400">
                       تاریخ تزریق: {vaccination.vaccination_date}
                     </p>
                   </div>
 
                   {vaccination.next_due_date && (
-                    <div className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
-                      <p className="text-xs font-medium text-blue-700">
+                    <div className="rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 px-4 py-3">
+                      <p className="text-xs font-medium text-[#E2B887]">
                         تاریخ نوبت بعدی
                       </p>
-                      <p className="mt-1 text-sm font-bold text-blue-900">
+                      <p className="mt-1 text-sm font-bold text-white">
                         {vaccination.next_due_date}
                       </p>
                     </div>
@@ -748,7 +740,7 @@ function PatientProfile() {
                 </div>
 
                 {vaccination.description && (
-                  <p className="mt-4 whitespace-pre-wrap border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 whitespace-pre-wrap border-t border-white/[0.06] pt-4 text-sm leading-7 text-slate-300">
                     {vaccination.description}
                   </p>
                 )}

@@ -1,4 +1,3 @@
-
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
@@ -23,23 +22,20 @@ function ClinicLayout() {
   };
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100"
-    >
+    <div dir="rtl" className="min-h-screen bg-[#12161E] text-[#F4EFE6]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#171D28]/90 backdrop-blur-xl">
         <div className="mx-auto flex min-h-[84px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-700 text-2xl text-white shadow-md shadow-blue-200">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E2B887] text-2xl text-[#1A1612] shadow-lg shadow-[#E2B887]/20">
               🐾
             </div>
 
             <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-                پت‌کارت
+              <h1 className="text-xl font-black tracking-tight text-white">
+                پت‌<span className="text-[#E2B887]">کارت</span>
               </h1>
-              <p className="mt-1 text-sm font-medium text-slate-600">
+              <p className="mt-1 text-sm font-medium text-slate-400">
                 پنل مدیریت کلینیک
               </p>
             </div>
@@ -47,22 +43,22 @@ function ClinicLayout() {
 
           <div className="flex items-center gap-3">
             <div className="hidden text-left sm:block">
-              <p className="text-sm font-bold text-slate-900">
+              <p className="text-sm font-bold text-white">
                 {user?.name || "کاربر کلینیک"}
               </p>
-              <p className="mt-1 text-xs font-medium text-blue-700">
+              <p className="mt-1 text-xs font-medium text-[#E2B887]">
                 {user?.role === "veterinarian" ? "دامپزشک" : "عضو کلینیک"}
               </p>
             </div>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-lg font-extrabold text-blue-800">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E2B887]/30 bg-[#E2B887]/15 text-lg font-extrabold text-[#E2B887]">
               {(user?.name || "ک").charAt(0)}
             </div>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="flex shrink-0 items-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-300 sm:px-4"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 focus:outline-none focus:ring-2 focus:ring-rose-400/40 sm:px-4"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +82,7 @@ function ClinicLayout() {
       </header>
 
       {/* Navigation */}
-      <nav className="border-b border-slate-200 bg-white">
+      <nav className="border-b border-white/[0.06] bg-[#171D28]">
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           {navItems.map((item) => (
             <NavLink
@@ -95,19 +91,19 @@ function ClinicLayout() {
               end={item.end}
               className={({ isActive }) =>
                 [
-                  "flex shrink-0 items-center gap-2.5 rounded-xl border px-4 py-3",
+                  "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2.5",
                   "text-sm font-bold transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2",
+                  "focus:outline-none focus:ring-2 focus:ring-[#E2B887]/40",
                   isActive
-                    ? "border-blue-800 bg-blue-800 text-white shadow-md shadow-blue-900/15"
-                    : "border-transparent bg-white hover:border-blue-200 hover:bg-blue-50 hover:text-blue-800",
+                    ? "border-[#E2B887] bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20"
+                    : "border-transparent bg-[#12161E] text-slate-300 hover:border-[#E2B887]/35 hover:text-white",
                 ].join(" ")
               }
             >
               <span className="text-xl leading-none" aria-hidden="true">
                 {item.icon}
               </span>
-              <span className="text-black">{item.title}</span>
+              <span>{item.title}</span>
             </NavLink>
           ))}
         </div>
@@ -119,7 +115,7 @@ function ClinicLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white px-4 py-4 text-center text-sm font-medium text-slate-600">
+      <footer className="border-t border-white/[0.06] bg-[#0D1017] px-4 py-4 text-center text-sm font-medium text-slate-500">
         پت‌کارت؛ مراقبت بهتر، زندگی سالم‌تر
       </footer>
     </div>

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { api } from "../../api/client";
 
@@ -67,10 +66,9 @@ export default function ProviderCooperationRequests() {
       setProcessingId(request.id);
       setError("");
 
-      await api.patch(
-        `/provider-cooperation-requests/${request.id}`,
-        { status },
-      );
+      await api.patch(`/provider-cooperation-requests/${request.id}`, {
+        status,
+      });
 
       await loadRequests();
     } catch (err) {
@@ -111,35 +109,35 @@ export default function ProviderCooperationRequests() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       <div>
-        <h1 className="text-2xl font-bold text-slate-800">
+        <h1 className="text-2xl font-black text-white">
           درخواست‌های همکاری ترینر و واکر
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-400">
           درخواست‌ها را بررسی کن و در صورت تأیید، حساب کاربری متقاضی ساخته
           می‌شود.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <p className="text-sm text-amber-700">در انتظار بررسی</p>
-          <p className="mt-2 text-2xl font-bold text-amber-800">
+        <div className="rounded-3xl border border-amber-400/20 bg-[#171D28] p-5 shadow-xl shadow-black/25">
+          <p className="text-sm text-amber-300">در انتظار بررسی</p>
+          <p className="mt-2 text-3xl font-black text-amber-300">
             {pendingCount}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-          <p className="text-sm text-blue-700">تأیید شده</p>
-          <p className="mt-2 text-2xl font-bold text-blue-800">
+        <div className="rounded-3xl border border-[#E2B887]/25 bg-[#171D28] p-5 shadow-xl shadow-black/25">
+          <p className="text-sm text-[#E2B887]">تأیید شده</p>
+          <p className="mt-2 text-3xl font-black text-[#E2B887]">
             {approvedCount}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5">
-          <p className="text-sm text-rose-700">رد شده</p>
-          <p className="mt-2 text-2xl font-bold text-rose-800">
+        <div className="rounded-3xl border border-rose-500/25 bg-[#171D28] p-5 shadow-xl shadow-black/25">
+          <p className="text-sm text-rose-300">رد شده</p>
+          <p className="mt-2 text-3xl font-black text-rose-300">
             {rejectedCount}
           </p>
         </div>
@@ -157,10 +155,10 @@ export default function ProviderCooperationRequests() {
               key={item.value}
               type="button"
               onClick={() => setFilter(item.value)}
-              className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
                 filter === item.value
-                  ? "bg-blue-600 text-white"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  ? "bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20"
+                  : "border border-white/10 bg-[#171D28] text-slate-300 hover:border-[#E2B887]/35 hover:text-white"
               }`}
             >
               {item.label}
@@ -172,7 +170,7 @@ export default function ProviderCooperationRequests() {
           type="button"
           onClick={() => void loadRequests()}
           disabled={loading}
-          className="rounded-xl border border-blue-200 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 disabled:opacity-50"
+          className="rounded-full border border-[#E2B887]/25 bg-[#171D28] px-4 py-2 text-sm font-bold text-[#E2B887] hover:bg-white/[0.04] disabled:opacity-50"
         >
           به‌روزرسانی
         </button>
@@ -181,22 +179,22 @@ export default function ProviderCooperationRequests() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
         >
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
+        <div className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-8 text-center text-sm text-slate-400">
           در حال دریافت درخواست‌ها...
         </div>
       ) : filteredRequests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="font-semibold text-slate-700">
+        <div className="rounded-3xl border border-dashed border-[#2C3545] bg-[#171D28] p-10 text-center">
+          <p className="font-semibold text-white">
             درخواستی برای نمایش وجود ندارد.
           </p>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-400">
             درخواست‌های جدید در این بخش نمایش داده می‌شوند.
           </p>
         </div>
@@ -205,32 +203,32 @@ export default function ProviderCooperationRequests() {
           {filteredRequests.map((request) => (
             <article
               key={request.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 transition hover:border-[#E2B887]/35"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-bold text-slate-800">
+                    <h2 className="text-lg font-bold text-white">
                       {request.full_name}
                     </h2>
 
-                    <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                    <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-bold text-[#E2B887]">
                       {typeLabel(request.provider_type)}
                     </span>
                   </div>
 
-                  <p className="mt-2 text-sm text-slate-500">
+                  <p className="mt-2 text-sm text-slate-400">
                     درخواست شماره {request.id}
                   </p>
                 </div>
 
                 <span
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-bold ring-1 ring-inset ${
                     request.status === "pending"
-                      ? "bg-amber-50 text-amber-700"
+                      ? "bg-amber-500/15 text-amber-300 ring-amber-400/25"
                       : request.status === "approved"
-                        ? "bg-blue-50 text-blue-700"
-                        : "bg-rose-50 text-rose-700"
+                        ? "bg-emerald-500/15 text-emerald-300 ring-emerald-400/25"
+                        : "bg-rose-500/15 text-rose-300 ring-rose-400/25"
                   }`}
                 >
                   {statusLabel(request.status)}
@@ -240,35 +238,33 @@ export default function ProviderCooperationRequests() {
               <div className="mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                   <p className="text-slate-400">ایمیل</p>
-                  <p className="mt-1 break-all font-medium text-slate-700">
+                  <p className="mt-1 break-all font-medium text-white">
                     {request.email}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-400">شماره تماس</p>
-                  <p className="mt-1 font-medium text-slate-700">
-                    {request.phone}
-                  </p>
+                  <p className="mt-1 font-medium text-white">{request.phone}</p>
                 </div>
 
                 <div>
                   <p className="text-slate-400">شهر و استان</p>
-                  <p className="mt-1 font-medium text-slate-700">
+                  <p className="mt-1 font-medium text-white">
                     {request.province}، {request.city}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-400">سابقه کاری</p>
-                  <p className="mt-1 font-medium text-slate-700">
+                  <p className="mt-1 font-medium text-white">
                     {request.experience_years} سال
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-400">هزینه پیشنهادی</p>
-                  <p className="mt-1 font-medium text-slate-700">
+                  <p className="mt-1 font-medium text-white">
                     {request.price != null
                       ? `${Number(request.price).toLocaleString("fa-IR")} ${
                           request.price_unit ?? ""
@@ -279,7 +275,7 @@ export default function ProviderCooperationRequests() {
 
                 <div>
                   <p className="text-slate-400">تاریخ درخواست</p>
-                  <p className="mt-1 font-medium text-slate-700">
+                  <p className="mt-1 font-medium text-white">
                     {new Date(request.created_at).toLocaleDateString("fa-IR")}
                   </p>
                 </div>
@@ -288,7 +284,7 @@ export default function ProviderCooperationRequests() {
               {request.address && (
                 <div className="mt-4">
                   <p className="text-sm text-slate-400">آدرس</p>
-                  <p className="mt-1 text-sm text-slate-700">
+                  <p className="mt-1 text-sm text-slate-300">
                     {request.address}
                   </p>
                 </div>
@@ -297,7 +293,7 @@ export default function ProviderCooperationRequests() {
               {request.bio && (
                 <div className="mt-4">
                   <p className="text-sm text-slate-400">معرفی و توضیحات</p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-slate-700">
+                  <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-slate-300">
                     {request.bio}
                   </p>
                 </div>
@@ -310,7 +306,7 @@ export default function ProviderCooperationRequests() {
                     {request.specialties.map((specialty, index) => (
                       <span
                         key={`${specialty}-${index}`}
-                        className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs text-slate-700"
+                        className="rounded-full border border-white/10 bg-[#12161E] px-3 py-1.5 text-xs text-slate-300"
                       >
                         {specialty}
                       </span>
@@ -320,14 +316,12 @@ export default function ProviderCooperationRequests() {
               )}
 
               {request.status === "pending" && (
-                <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-4">
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-white/[0.06] pt-4">
                   <button
                     type="button"
                     disabled={processingId === request.id}
-                    onClick={() =>
-                      void reviewRequest(request, "approved")
-                    }
-                    className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => void reviewRequest(request, "approved")}
+                    className="rounded-full bg-[#E2B887] px-5 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {processingId === request.id
                       ? "در حال بررسی..."
@@ -337,10 +331,8 @@ export default function ProviderCooperationRequests() {
                   <button
                     type="button"
                     disabled={processingId === request.id}
-                    onClick={() =>
-                      void reviewRequest(request, "rejected")
-                    }
-                    className="rounded-xl border border-rose-200 px-5 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => void reviewRequest(request, "rejected")}
+                    className="rounded-full border border-rose-500/30 bg-rose-500/10 px-5 py-2.5 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     رد درخواست
                   </button>

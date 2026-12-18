@@ -51,8 +51,8 @@ function Patients() {
   if (loading) {
     return (
       <div className="flex min-h-[350px] flex-col items-center justify-center gap-4">
-        <div className="h-11 w-11 animate-spin rounded-full border-4 border-blue-100 border-t-blue-700" />
-        <p className="text-sm font-medium text-slate-500">
+        <div className="h-11 w-11 animate-spin rounded-full border-4 border-[#E2B887]/20 border-t-[#E2B887]" />
+        <p className="text-sm font-medium text-slate-300">
           در حال دریافت اطلاعات بیماران...
         </p>
       </div>
@@ -60,26 +60,26 @@ function Patients() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       {/* Header */}
-      <section className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-l from-blue-800 via-blue-700 to-sky-600 p-6 text-white shadow-lg shadow-blue-900/10 sm:p-8">
+      <section className="overflow-hidden rounded-[2rem] bg-[#F7F3EB] p-6 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-8">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-50">
-              <span className="h-2 w-2 rounded-full bg-sky-300" />
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-1.5 text-xs font-extrabold text-[#8B6F4E]">
+              <span className="h-2 w-2 rounded-full bg-[#8B6F4E]" />
               مدیریت بیماران
             </div>
 
-            <h1 className="text-2xl font-extrabold sm:text-3xl">
+            <h1 className="text-2xl font-black text-[#1F1C18] sm:text-3xl">
               بیماران کلینیک
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-blue-100 sm:text-base">
+            <p className="mt-2 text-sm leading-6 text-[#6B6359] sm:text-base">
               مشاهده اطلاعات حیوانات، صاحبان آن‌ها و پرونده پزشکی
             </p>
           </div>
 
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center self-start rounded-2xl border border-white/20 bg-white/10 sm:self-center">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center self-start rounded-2xl bg-[#1A1612] text-[#E2B887] shadow-lg sm:self-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="42"
@@ -101,21 +101,21 @@ function Patients() {
 
       {/* Statistics */}
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
+        <div className="rounded-3xl border border-[#E2B887]/25 bg-[#171D28] p-5 shadow-xl shadow-black/25">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-slate-500">
+              <p className="text-sm font-medium text-slate-400">
                 تعداد کل بیماران
               </p>
-              <p className="mt-2 text-3xl font-extrabold text-blue-800">
+              <p className="mt-2 text-3xl font-black text-[#E2B887]">
                 {patients.length}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-500">
                 حیوانات ثبت‌شده برای این کلینیک
               </p>
             </div>
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="25"
@@ -134,21 +134,21 @@ function Patients() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-slate-500">
+              <p className="text-sm font-medium text-slate-400">
                 نتایج جست‌وجو
               </p>
-              <p className="mt-2 text-3xl font-extrabold text-slate-800">
+              <p className="mt-2 text-3xl font-black text-white">
                 {filteredPatients.length}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-500">
                 تعداد بیماران مطابق عبارت جست‌وجو
               </p>
             </div>
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.06] text-slate-300">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="25"
@@ -169,10 +169,10 @@ function Patients() {
       </section>
 
       {/* Search */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-4 shadow-xl shadow-black/25 sm:p-5">
         <label
           htmlFor="patient-search"
-          className="mb-2 block text-sm font-semibold text-slate-700"
+          className="mb-2 block text-sm font-semibold text-slate-300"
         >
           جست‌وجو در بیماران
         </label>
@@ -180,7 +180,7 @@ function Patients() {
         <div className="relative">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500"
             width="20"
             height="20"
             viewBox="0 0 24 24"
@@ -200,7 +200,7 @@ function Patients() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="نام حیوان، نوع، نژاد یا نام و ایمیل صاحب حیوان..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-10 pl-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-2xl border border-[#2C3545] bg-[#12161E] py-3 pl-4 pr-11 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
           />
         </div>
       </section>
@@ -209,14 +209,14 @@ function Patients() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-red-700">{error}</p>
+          <p className="text-sm text-rose-300">{error}</p>
 
           <button
             type="button"
             onClick={loadPatients}
-            className="rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100"
+            className="rounded-full bg-rose-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-600"
           >
             تلاش مجدد
           </button>
@@ -225,8 +225,8 @@ function Patients() {
 
       {/* Patient List */}
       {filteredPatients.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-14 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+        <section className="rounded-3xl border border-dashed border-[#2C3545] bg-[#171D28] px-5 py-14 text-center shadow-xl shadow-black/25">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="32"
@@ -243,13 +243,13 @@ function Patients() {
             </svg>
           </div>
 
-          <h2 className="mt-4 text-lg font-bold text-slate-800">
+          <h2 className="mt-4 text-lg font-bold text-white">
             {patients.length === 0
               ? "هنوز بیماری ثبت نشده است"
               : "بیماری پیدا نشد"}
           </h2>
 
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
             {patients.length === 0
               ? "پس از ثبت نوبت برای حیوانات، اطلاعات بیماران در این بخش نمایش داده می‌شود."
               : "عبارت دیگری را جست‌وجو کنید یا فیلد جست‌وجو را پاک کنید."}
@@ -259,7 +259,7 @@ function Patients() {
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="mt-5 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+              className="mt-5 rounded-full bg-[#E2B887] px-5 py-2.5 text-sm font-black text-[#1A1612] transition hover:bg-[#ECC99E]"
             >
               پاک کردن جست‌وجو
             </button>
@@ -268,11 +268,9 @@ function Patients() {
       ) : (
         <>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-bold text-slate-800">
-              فهرست بیماران
-            </h2>
+            <h2 className="text-lg font-bold text-white">فهرست بیماران</h2>
 
-            <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800">
+            <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3.5 py-1.5 text-xs font-bold text-[#E2B887]">
               {filteredPatients.length} بیمار
             </span>
           </div>
@@ -281,15 +279,15 @@ function Patients() {
             {filteredPatients.map((patient) => (
               <article
                 key={patient.id}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-900/5"
+                className="group overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/25 transition duration-200 hover:-translate-y-1 hover:border-[#E2B887]/40"
               >
-                <div className="h-1.5 bg-gradient-to-l from-blue-800 via-blue-600 to-sky-400" />
+                <div className="h-1.5 bg-gradient-to-l from-[#E2B887] via-[#D4A773] to-[#8B6F4E]" />
 
                 <div className="p-5">
                   {/* Pet info */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="27"
@@ -310,50 +308,50 @@ function Patients() {
                       </div>
 
                       <div className="min-w-0">
-                        <h3 className="truncate text-lg font-bold text-slate-800">
+                        <h3 className="truncate text-lg font-bold text-white">
                           {patient.name}
                         </h3>
 
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-slate-400">
                           {patient.type}
                           {patient.breed && ` · ${patient.breed}`}
                         </p>
                       </div>
                     </div>
 
-                    <span className="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                    <span className="shrink-0 rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-semibold text-[#E2B887]">
                       بیمار
                     </span>
                   </div>
 
                   {/* Pet details */}
                   <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">سن</p>
-                      <p className="mt-1 font-semibold text-slate-800">
+                    <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-3">
+                      <p className="text-xs text-slate-400">سن</p>
+                      <p className="mt-1 font-semibold text-white">
                         {patient.age ?? "ثبت نشده"}
                       </p>
                     </div>
 
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">وزن</p>
-                      <p className="mt-1 font-semibold text-slate-800">
+                    <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-3">
+                      <p className="text-xs text-slate-400">وزن</p>
+                      <p className="mt-1 font-semibold text-white">
                         {patient.weight
                           ? `${patient.weight} کیلوگرم`
                           : "ثبت نشده"}
                       </p>
                     </div>
 
-                    <div className="col-span-2 rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">جنسیت</p>
-                      <p className="mt-1 font-semibold text-slate-800">
+                    <div className="col-span-2 rounded-2xl border border-white/[0.06] bg-[#12161E] p-3">
+                      <p className="text-xs text-slate-400">جنسیت</p>
+                      <p className="mt-1 font-semibold text-white">
                         {patient.gender ?? "ثبت نشده"}
                       </p>
                     </div>
                   </div>
 
                   {/* Owner info */}
-                  <div className="mt-5 border-t border-slate-100 pt-4">
+                  <div className="mt-5 border-t border-white/[0.06] pt-4">
                     <div className="mb-3 flex items-center gap-2">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -365,22 +363,22 @@ function Patients() {
                         strokeWidth="1.7"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="text-blue-700"
+                        className="text-[#E2B887]"
                       >
                         <path d="M20 21a8 8 0 0 0-16 0" />
                         <circle cx="12" cy="8" r="4" />
                       </svg>
 
-                      <p className="text-sm font-bold text-slate-700">
+                      <p className="text-sm font-bold text-slate-200">
                         اطلاعات صاحب حیوان
                       </p>
                     </div>
 
-                    <p className="break-words text-sm font-medium text-slate-800">
+                    <p className="break-words text-sm font-medium text-white">
                       {patient.owner_name || "نام ثبت نشده"}
                     </p>
 
-                    <p className="mt-1 break-all text-xs text-slate-500">
+                    <p className="mt-1 break-all text-xs text-slate-400">
                       {patient.owner_email || "ایمیل ثبت نشده"}
                     </p>
                   </div>
@@ -389,10 +387,9 @@ function Patients() {
                   <button
                     type="button"
                     onClick={() => navigate(`/clinic/patients/${patient.id}`)}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200"
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-4 py-3 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/25"
                   >
                     مشاهده پرونده بیمار
-
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"

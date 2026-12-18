@@ -59,15 +59,15 @@ function AddPet() {
   });
 
   const inputClass = (hasError: boolean) =>
-    `w-full rounded-2xl border bg-[#0F172A] px-4 py-3.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 ${
+    `w-full rounded-2xl border bg-[#12161E] px-4 py-3.5 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 ${
       hasError
-        ? "border-red-500/50 focus:border-red-400 focus:ring-4 focus:ring-red-500/15"
-        : "border-slate-700/80 hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15"
+        ? "border-rose-500/50 focus:border-rose-400 focus:ring-4 focus:ring-rose-500/15"
+        : "border-[#2C3545] hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
     }`;
 
-  const labelClass = "mb-2 block text-sm font-bold text-slate-300";
+  const labelClass = "mb-2 block text-xs font-bold text-slate-300";
 
-  const errorClass = "mt-2 text-xs font-medium text-red-400";
+  const errorClass = "mt-2 text-xs font-medium text-rose-400";
 
   const onSubmit = async (data: FormData) => {
     setSubmitError("");
@@ -99,18 +99,18 @@ function AddPet() {
   };
 
   return (
-    <div dir="rtl" className="mx-auto max-w-3xl space-y-6 pb-8 text-slate-200">
+    <div dir="rtl" className="mx-auto max-w-3xl space-y-6 pb-8 text-[#F4EFE6]">
       {/* Page heading */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-400">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-500/15 text-sky-300">
+          <div className="mb-2 flex items-center gap-2 text-xs font-extrabold tracking-widest text-[#E2B887]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/30">
               <svg
                 viewBox="0 0 24 24"
-                className="h-5 w-5"
+                className="h-4 w-4"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -118,10 +118,10 @@ function AddPet() {
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </span>
-            پرونده سلامت
+            پاسپورت سلامت
           </div>
 
-          <h1 className="text-2xl font-extrabold text-slate-100 sm:text-3xl">
+          <h1 className="text-2xl font-black text-white sm:text-3xl">
             افزودن حیوان
           </h1>
 
@@ -133,7 +133,7 @@ function AddPet() {
         <button
           type="button"
           onClick={() => navigate("/dashboard/pets")}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#141F35] px-3.5 py-2.5 text-sm font-bold text-slate-300 transition hover:border-sky-400/40 hover:bg-[#182540] hover:text-sky-300"
+          className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#171D28] px-4 py-2.5 text-sm font-bold text-slate-300 transition hover:border-[#E2B887]/40 hover:text-[#E2B887]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -155,18 +155,18 @@ function AddPet() {
       <form
         onSubmit={handleSubmit(onSubmit)}
         noValidate
-        className="overflow-hidden rounded-3xl border border-slate-800 bg-[#141F35] shadow-xl shadow-slate-950/50"
+        className="overflow-hidden rounded-[2rem] border border-white/[0.06] bg-[#171D28] shadow-2xl shadow-black/40"
       >
         {/* Card header */}
-        <div className="border-b border-slate-800 bg-gradient-to-l from-sky-500/12 via-[#141F35] to-[#141F35] px-5 py-5 sm:px-8 sm:py-6">
+        <div className="border-b border-white/[0.06] bg-[#12161E]/60 px-5 py-5 sm:px-8 sm:py-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-gradient-to-br from-blue-600 to-sky-600 text-slate-50 shadow-lg shadow-slate-950/50">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-[0_8px_24px_-6px_rgba(226,184,135,0.45)]">
               <svg
                 viewBox="0 0 24 24"
                 className="h-6 w-6"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -204,9 +204,7 @@ function AddPet() {
             </div>
 
             <div>
-              <h2 className="font-extrabold text-slate-100">
-                اطلاعات حیوان خانگی
-              </h2>
+              <h2 className="font-extrabold text-white">اطلاعات حیوان خانگی</h2>
               <p className="mt-1 text-xs leading-6 text-slate-400">
                 فیلدهای ستاره‌دار الزامی هستند.
               </p>
@@ -218,11 +216,11 @@ function AddPet() {
           {submitError && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-2xl border border-red-500/35 bg-red-500/12 px-4 py-3.5 text-sm leading-6 text-red-300"
+              className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3.5 text-sm leading-6 text-rose-300"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="mt-0.5 h-5 w-5 shrink-0 text-red-400"
+                className="mt-0.5 h-5 w-5 shrink-0 text-rose-400"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
@@ -240,7 +238,7 @@ function AddPet() {
           {/* Name */}
           <div>
             <label htmlFor="pet-name" className={labelClass}>
-              نام حیوان <span className="text-red-400">*</span>
+              نام حیوان <span className="text-rose-400">*</span>
             </label>
 
             <input
@@ -263,7 +261,7 @@ function AddPet() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="pet-type" className={labelClass}>
-                نوع حیوان <span className="text-red-400">*</span>
+                نوع حیوان <span className="text-rose-400">*</span>
               </label>
 
               <select
@@ -292,7 +290,7 @@ function AddPet() {
 
             <div>
               <label htmlFor="pet-gender" className={labelClass}>
-                جنسیت <span className="text-red-400">*</span>
+                جنسیت <span className="text-rose-400">*</span>
               </label>
 
               <select
@@ -320,7 +318,7 @@ function AddPet() {
           {/* Breed */}
           <div>
             <label htmlFor="pet-breed" className={labelClass}>
-              نژاد <span className="text-red-400">*</span>
+              نژاد <span className="text-rose-400">*</span>
             </label>
 
             <input
@@ -343,7 +341,7 @@ function AddPet() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="pet-age" className={labelClass}>
-                سن (سال) <span className="text-red-400">*</span>
+                سن (سال) <span className="text-rose-400">*</span>
               </label>
 
               <input
@@ -367,7 +365,7 @@ function AddPet() {
 
             <div>
               <label htmlFor="pet-weight" className={labelClass}>
-                وزن (کیلوگرم) <span className="text-red-400">*</span>
+                وزن (کیلوگرم) <span className="text-rose-400">*</span>
               </label>
 
               <input
@@ -392,18 +390,18 @@ function AddPet() {
 
           {/* Required fields note */}
           <p className="text-xs leading-6 text-slate-500">
-            <span className="text-red-400">*</span> تکمیل تمام فیلدهای بالا
+            <span className="text-rose-400">*</span> تکمیل تمام فیلدهای بالا
             الزامی است.
           </p>
         </div>
 
         {/* Buttons */}
-        <div className="flex flex-col-reverse gap-3 border-t border-slate-800 bg-[#0F172A]/70 px-5 py-5 sm:flex-row sm:items-center sm:justify-end sm:px-8">
+        <div className="flex flex-col-reverse gap-3 border-t border-white/[0.06] bg-[#12161E]/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-end sm:px-8">
           <button
             type="button"
             disabled={loading}
             onClick={() => navigate("/dashboard/pets")}
-            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-slate-700/80 bg-[#141F35] px-6 py-3 text-sm font-bold text-slate-300 transition hover:border-slate-600 hover:bg-[#182540] hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-[#171D28] px-6 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             انصراف
           </button>
@@ -411,7 +409,7 @@ function AddPet() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-blue-600 to-sky-600 px-6 py-3 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition hover:from-blue-500 hover:to-sky-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#E2B887] px-7 py-3 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E2B887]/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
           >
             {loading ? (
               <>
@@ -444,7 +442,7 @@ function AddPet() {
                   className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"

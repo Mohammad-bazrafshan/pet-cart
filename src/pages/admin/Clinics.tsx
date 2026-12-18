@@ -15,13 +15,11 @@ function AdminClinics() {
   const [deleteError, setDeleteError] = useState("");
   const [deleteSuccess, setDeleteSuccess] = useState("");
 
-  // وضعیت جست‌وجو و فیلتر
   const [search, setSearch] = useState("");
   const [veterinarianFilter, setVeterinarianFilter] = useState("all");
 
   const navigate = useNavigate();
 
-  // دریافت کلینیک‌ها از بک‌اند
   useEffect(() => {
     async function loadClinics() {
       try {
@@ -38,7 +36,6 @@ function AdminClinics() {
     loadClinics();
   }, []);
 
-  // جست‌وجو و فیلتر کلینیک‌ها
   const filteredClinics = clinics.filter((clinic) => {
     const searchValue = search.trim().toLowerCase();
 
@@ -87,34 +84,32 @@ function AdminClinics() {
     }
   }
 
-  // وضعیت بارگذاری
   if (loading) {
     return (
-      <div className="rounded-xl bg-white p-6">
-        <p className="text-gray-500">در حال دریافت کلینیک‌ها...</p>
+      <div className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6">
+        <p className="text-sm text-slate-400">در حال دریافت کلینیک‌ها...</p>
       </div>
     );
   }
 
-  // وضعیت خطا
   if (error) {
     return (
-      <div className="rounded-xl bg-red-50 p-6">
-        <p className="text-red-600">{error}</p>
+      <div className="rounded-3xl border border-rose-500/30 bg-rose-500/10 p-6">
+        <p className="text-sm text-rose-300">{error}</p>
       </div>
     );
   }
 
   return (
-    <div>
+    <div dir="rtl" className="text-[#F4EFE6]">
       {deleteError && (
-        <div className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
-          <p className="text-sm text-red-700">{deleteError}</p>
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
+          <p className="text-sm text-rose-300">{deleteError}</p>
 
           <button
             type="button"
             onClick={() => setDeleteError("")}
-            className="text-sm text-red-700 hover:text-red-900"
+            className="text-sm font-semibold text-rose-300 hover:text-rose-200"
           >
             بستن
           </button>
@@ -122,25 +117,23 @@ function AdminClinics() {
       )}
 
       {deleteSuccess && (
-        <div className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-green-200 bg-green-50 p-4">
-          <p className="text-sm text-green-700">{deleteSuccess}</p>
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+          <p className="text-sm text-emerald-300">{deleteSuccess}</p>
 
           <button
             type="button"
             onClick={() => setDeleteSuccess("")}
-            className="text-sm text-green-700 hover:text-green-900"
+            className="text-sm font-semibold text-emerald-300 hover:text-emerald-200"
           >
             بستن
           </button>
         </div>
       )}
 
-      {/* عنوان صفحه و دکمه ایجاد کلینیک */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">مدیریت کلینیک‌ها</h2>
-
-          <p className="mt-1 text-sm text-gray-500">
+          <h2 className="text-2xl font-black text-white">مدیریت کلینیک‌ها</h2>
+          <p className="mt-1 text-sm text-slate-400">
             لیست کلینیک‌های ثبت‌شده در پت‌کارت
           </p>
         </div>
@@ -148,20 +141,18 @@ function AdminClinics() {
         <button
           type="button"
           onClick={() => navigate("/admin/clinics/new")}
-          className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+          className="rounded-full bg-[#E2B887] px-5 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E]"
         >
           + ایجاد کلینیک جدید
         </button>
       </div>
 
-      {/* جست‌وجو و فیلتر */}
-      <div className="mb-6 rounded-xl bg-white p-5 shadow-sm">
+      <div className="mb-6 rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* نوار جست‌وجو */}
           <div>
             <label
               htmlFor="clinic-search"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               جست‌وجوی کلینیک
             </label>
@@ -172,15 +163,14 @@ function AdminClinics() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="نام، تلفن یا آدرس کلینیک..."
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
             />
           </div>
 
-          {/* فیلتر تعداد دامپزشکان */}
           <div>
             <label
               htmlFor="veterinarian-filter"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               فیلتر بر اساس دامپزشک
             </label>
@@ -189,7 +179,7 @@ function AdminClinics() {
               id="veterinarian-filter"
               value={veterinarianFilter}
               onChange={(event) => setVeterinarianFilter(event.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
             >
               <option value="all">همه کلینیک‌ها</option>
               <option value="with-vets">دارای دامپزشک</option>
@@ -198,14 +188,13 @@ function AdminClinics() {
           </div>
         </div>
 
-        {/* تعداد نتایج و پاک کردن فیلترها */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-          <p className="text-sm text-gray-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+          <p className="text-sm text-slate-400">
             نمایش{" "}
-            <span className="font-bold text-gray-800">
+            <span className="font-bold text-white">
               {filteredClinics.length}
             </span>{" "}
-            از <span className="font-bold text-gray-800">{clinics.length}</span>{" "}
+            از <span className="font-bold text-white">{clinics.length}</span>{" "}
             کلینیک
           </p>
 
@@ -216,36 +205,31 @@ function AdminClinics() {
               setVeterinarianFilter("all");
             }}
             disabled={search === "" && veterinarianFilter === "all"}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+            className="rounded-xl px-3 py-2 text-sm font-semibold text-[#E2B887] transition hover:bg-[#E2B887]/10 disabled:cursor-not-allowed disabled:text-slate-600 disabled:hover:bg-transparent"
           >
             پاک کردن فیلترها
           </button>
         </div>
       </div>
 
-      {/* جدول کلینیک‌ها */}
-      <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/25">
         <div className="overflow-x-auto">
           <table className="w-full text-right">
-            <thead className="border-b border-gray-200 bg-gray-50">
+            <thead className="border-b border-white/[0.06] bg-[#12161E]">
               <tr>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   نام کلینیک
                 </th>
-
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   تلفن
                 </th>
-
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   آدرس
                 </th>
-
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   تعداد دامپزشکان
                 </th>
-
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   عملیات
                 </th>
               </tr>
@@ -256,22 +240,22 @@ function AdminClinics() {
                 filteredClinics.map((clinic) => (
                   <tr
                     key={clinic.id}
-                    className="border-b border-gray-100 last:border-0 transition hover:bg-gray-50"
+                    className="border-b border-white/[0.06] last:border-0 transition hover:bg-white/[0.02]"
                   >
-                    <td className="px-6 py-4 text-sm font-medium text-gray-800">
+                    <td className="px-6 py-4 text-sm font-bold text-white">
                       {clinic.name}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-slate-300">
                       {clinic.phone || "—"}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-slate-300">
                       {clinic.address || "—"}
                     </td>
 
                     <td className="px-6 py-4">
-                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                      <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-bold text-[#E2B887]">
                         {clinic.veterinarians_count ?? 0}
                       </span>
                     </td>
@@ -283,7 +267,7 @@ function AdminClinics() {
                           onClick={() =>
                             navigate(`/admin/clinics/${clinic.id}`)
                           }
-                          className="whitespace-nowrap rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+                          className="whitespace-nowrap rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3.5 py-2 text-xs font-bold text-[#E2B887] transition hover:bg-[#E2B887]/20"
                         >
                           مشاهده جزئیات
                         </button>
@@ -292,7 +276,7 @@ function AdminClinics() {
                           type="button"
                           onClick={() => handleDeleteClinic(clinic)}
                           disabled={deletingClinicId !== null}
-                          className="whitespace-nowrap rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="whitespace-nowrap rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {deletingClinicId === clinic.id
                             ? "در حال حذف..."
@@ -306,7 +290,7 @@ function AdminClinics() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-6 py-12 text-center text-sm text-gray-500"
+                    className="px-6 py-12 text-center text-sm text-slate-400"
                   >
                     {clinics.length === 0
                       ? "هنوز کلینیکی ثبت نشده است."

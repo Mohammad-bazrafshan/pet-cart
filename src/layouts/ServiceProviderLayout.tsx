@@ -1,4 +1,3 @@
-
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
@@ -20,32 +19,32 @@ function ServiceProviderLayout({ providerType }: Props) {
   }
 
   const linkClass = (path: string) =>
-    `block rounded-xl px-4 py-3 text-sm font-bold transition ${
+    `block rounded-2xl px-4 py-3 text-sm font-bold transition ${
       location.pathname === path
-        ? "bg-blue-600 text-white"
-        : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+        ? "bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20"
+        : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
     }`;
 
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-50 text-slate-800">
-      <header className="border-b border-slate-200 bg-white">
+    <div dir="rtl" className="min-h-screen bg-[#12161E] text-[#F4EFE6]">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#171D28]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4">
           <Link
             to={`/${providerType}`}
-            className="text-xl font-black text-blue-700"
+            className="text-xl font-black text-white"
           >
-            پت‌کارت
+            پت‌<span className="text-[#E2B887]">کارت</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="rounded-xl bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">
+            <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-4 py-2 text-sm font-bold text-[#E2B887]">
               {title}
             </span>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-bold text-red-600 transition hover:bg-red-50"
+              className="flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -66,9 +65,9 @@ function ServiceProviderLayout({ providerType }: Props) {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[220px_1fr]">
-        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="mb-4 px-3 text-xs font-bold text-slate-400">
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[240px_1fr]">
+        <aside className="h-fit rounded-3xl border border-white/[0.06] bg-[#171D28] p-4 shadow-xl shadow-black/25">
+          <p className="mb-4 px-3 text-xs font-bold text-slate-500">
             منوی اصلی
           </p>
 
@@ -103,7 +102,7 @@ function ServiceProviderLayout({ providerType }: Props) {
 
           <Link
             to="/"
-            className="mt-2 block rounded-xl px-4 py-3 text-sm font-bold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+            className="mt-2 block rounded-2xl px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/[0.04] hover:text-[#E2B887]"
           >
             بازگشت به سایت
           </Link>
@@ -111,7 +110,7 @@ function ServiceProviderLayout({ providerType }: Props) {
           <button
             type="button"
             onClick={handleLogout}
-            className="mt-4 w-full rounded-xl border border-red-200 px-4 py-3 text-sm font-bold text-red-600 transition hover:bg-red-50 md:hidden"
+            className="mt-4 w-full rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 md:hidden"
           >
             خروج از حساب
           </button>

@@ -16,7 +16,7 @@ function OwnerLayout() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen overflow-x-clip bg-[#0D1525] text-slate-200 selection:bg-sky-500/30 selection:text-sky-100"
+      className="min-h-screen overflow-x-clip bg-[#12161E] text-[#F4EFE6] selection:bg-[#E2B887]/30 selection:text-white"
     >
       <Sidebar
         isOpen={isSidebarOpen}
@@ -29,19 +29,19 @@ function OwnerLayout() {
           type="button"
           aria-label="بستن منو"
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <div className="min-w-0 lg:mr-72">
         {/* دکمه منو فقط در موبایل */}
-        <div className="flex items-center justify-between border-b border-slate-800 bg-[#10192B]/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#171D28]/95 px-4 py-3 backdrop-blur-md lg:hidden">
           <button
             type="button"
             onClick={() => setIsSidebarOpen(true)}
             aria-label="باز کردن منو"
             aria-expanded={isSidebarOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700/80 bg-[#141F35] text-slate-200 transition hover:border-sky-400/45 hover:bg-[#182540] hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#12161E] text-[#F4EFE6] transition hover:border-[#E2B887]/40 hover:text-[#E2B887] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -56,7 +56,7 @@ function OwnerLayout() {
             </svg>
           </button>
 
-          <span className="text-sm font-extrabold text-slate-100">
+          <span className="text-sm font-extrabold text-white">
             پنل کاربری پت‌کارت
           </span>
         </div>

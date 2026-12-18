@@ -67,7 +67,7 @@ export default function ServiceProviderDetails() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-[#141F35] p-8 text-center text-sm text-slate-400 shadow-lg shadow-slate-950/40"
+        className="mx-auto max-w-5xl rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-8 text-center text-sm text-[#E2B887] shadow-xl shadow-black/40"
       >
         در حال دریافت اطلاعات ارائه‌دهنده...
       </div>
@@ -77,13 +77,13 @@ export default function ServiceProviderDetails() {
   if (error || !provider) {
     return (
       <div dir="rtl" className="mx-auto max-w-3xl p-6">
-        <div className="rounded-2xl border border-red-500/35 bg-red-500/12 p-5 text-sm text-red-300">
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-300">
           {error || "ارائه‌دهنده پیدا نشد."}
         </div>
 
         <Link
           to="/dashboard/service-providers"
-          className="mt-4 inline-block text-sm font-semibold text-sky-400 transition hover:text-sky-300"
+          className="mt-4 inline-block text-sm font-bold text-[#E2B887] transition hover:text-[#ECC99E]"
         >
           بازگشت به فهرست ارائه‌دهندگان
         </Link>
@@ -96,7 +96,10 @@ export default function ServiceProviderDetails() {
   const specialties = Array.isArray(provider.specialties)
     ? provider.specialties
     : typeof provider.specialties === "string"
-      ? provider.specialties.split(",").map((item) => item.trim()).filter(Boolean)
+      ? provider.specialties
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
       : [];
 
   const formattedPrice =
@@ -105,31 +108,35 @@ export default function ServiceProviderDetails() {
       : null;
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#0D1525] px-4 py-8 text-slate-200 sm:px-6">
+    <main
+      dir="rtl"
+      className="min-h-screen rounded-[2rem] bg-[#12161E] px-4 py-8 text-[#F4EFE6] sm:px-6"
+    >
       <div className="mx-auto max-w-5xl">
         <Link
           to="/dashboard/service-providers"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 transition hover:text-sky-300"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-[#E2B887] transition hover:text-[#ECC99E]"
         >
           <span aria-hidden="true">→</span>
           بازگشت به فهرست
         </Link>
 
-        <section className="overflow-hidden rounded-3xl border border-slate-800 bg-[#141F35] shadow-2xl shadow-slate-950/60">
-          <div className="border-b border-sky-400/20 bg-gradient-to-l from-[#172554] via-[#1E3A8A] to-[#0C4A6E] px-6 py-8 text-slate-100 sm:px-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-300/25 bg-[#0F172A]/45 text-3xl backdrop-blur-sm">
+        <section className="overflow-hidden rounded-[2rem] border border-white/[0.06] bg-[#171D28] shadow-2xl shadow-black/50">
+          {/* Editorial Cream Passport Header */}
+          <div className="border-b border-[#E5DDD0] bg-[#F7F3EB] px-6 py-8 text-[#1F1C18] sm:px-8">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A1612] text-3xl text-[#E2B887] shadow-md">
               {isTrainer ? "🐕" : "🚶"}
             </div>
 
-            <h1 className="text-2xl font-extrabold text-slate-100 sm:text-3xl">
+            <h1 className="text-2xl font-black text-[#1F1C18] sm:text-3xl">
               {provider.name}
             </h1>
 
-            <p className="mt-2 font-medium text-sky-200">
+            <p className="mt-2 font-bold text-[#8B6F4E]">
               {isTrainer ? "مربی حیوانات خانگی" : "پت‌واکر"}
             </p>
 
-            <p className="mt-3 text-sm text-slate-200/90">
+            <p className="mt-2 text-sm font-medium text-[#6B6359]">
               {provider.city}
               {provider.province ? `، ${provider.province}` : ""}
             </p>
@@ -137,7 +144,7 @@ export default function ServiceProviderDetails() {
 
           <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-2">
             <div>
-              <h2 className="text-lg font-bold text-slate-100">
+              <h2 className="text-lg font-extrabold text-white">
                 درباره ارائه‌دهنده
               </h2>
 
@@ -146,18 +153,18 @@ export default function ServiceProviderDetails() {
               </p>
 
               <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
+                <div className="rounded-2xl border border-white/[0.05] bg-[#12161E] p-4">
                   <p className="text-xs text-slate-500">سابقه فعالیت</p>
-                  <p className="mt-1.5 font-bold text-slate-100">
+                  <p className="mt-1.5 font-bold text-[#F4EFE6]">
                     {provider.experienceYears != null
                       ? `${provider.experienceYears.toLocaleString("fa-IR")} سال`
                       : "ثبت نشده"}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
+                <div className="rounded-2xl border border-white/[0.05] bg-[#12161E] p-4">
                   <p className="text-xs text-slate-500">محدوده فعالیت</p>
-                  <p className="mt-1.5 font-bold text-slate-100">
+                  <p className="mt-1.5 font-bold text-[#F4EFE6]">
                     {provider.city}
                     {provider.province ? `، ${provider.province}` : ""}
                   </p>
@@ -169,9 +176,9 @@ export default function ServiceProviderDetails() {
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-4">
-                  <p className="text-xs text-slate-500">هزینه خدمات</p>
-                  <p className="mt-1.5 font-bold text-sky-300">
+                <div className="rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4">
+                  <p className="text-xs text-[#E2B887]/80">هزینه خدمات</p>
+                  <p className="mt-1.5 font-black text-[#E2B887]">
                     {formattedPrice !== null
                       ? `${formattedPrice} تومان${provider.priceUnit ? ` / ${provider.priceUnit}` : ""}`
                       : "برای اطلاع از هزینه تماس بگیرید"}
@@ -180,14 +187,14 @@ export default function ServiceProviderDetails() {
               </div>
 
               <div className="mt-6">
-                <h2 className="font-bold text-slate-100">تخصص‌ها</h2>
+                <h2 className="font-bold text-white">تخصص‌ها</h2>
 
                 {specialties.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {specialties.map((specialty, index) => (
                       <span
                         key={`${specialty}-${index}`}
-                        className="rounded-full border border-sky-400/25 bg-sky-500/15 px-3 py-1.5 text-sm font-medium text-sky-300"
+                        className="rounded-full border border-[#E2B887]/30 bg-[#E2B887]/12 px-3.5 py-1.5 text-xs font-bold text-[#E2B887]"
                       >
                         {specialty}
                       </span>
@@ -203,12 +210,12 @@ export default function ServiceProviderDetails() {
 
             <div>
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-slate-100">
+                <h2 className="text-xl font-extrabold text-white">
                   رزرو خدمات
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  تاریخ موردنظر را انتخاب کن و از میان ساعت‌های آزاد،
-                  زمان مناسب را رزرو کن.
+                  تاریخ موردنظر را انتخاب کن و از میان ساعت‌های آزاد، زمان مناسب
+                  را رزرو کن.
                 </p>
               </div>
 

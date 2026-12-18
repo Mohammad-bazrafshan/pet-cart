@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import {
@@ -53,12 +52,9 @@ function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen bg-slate-50 text-slate-800"
-    >
+    <div dir="rtl" className="min-h-screen bg-[#12161E] text-[#F4EFE6]">
       {/* نوار بالای صفحه */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#171D28]/90 backdrop-blur-xl">
         <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             {/* دکمه منوی موبایل */}
@@ -67,27 +63,25 @@ function AdminLayout() {
               onClick={() => setSidebarOpen((prev) => !prev)}
               aria-label={sidebarOpen ? "بستن منو" : "باز کردن منو"}
               aria-expanded={sidebarOpen}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 md:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#12161E] text-[#F4EFE6] transition hover:border-[#E2B887]/40 hover:text-[#E2B887] md:hidden"
             >
               {sidebarOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
 
             {/* عنوان Navbar موبایل */}
             <div className="min-w-0 md:hidden">
-              <h1 className="truncate text-base font-bold text-slate-800">
+              <h1 className="truncate text-base font-bold text-white">
                 پنل مدیریت
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 مدیریت کاربران و کلینیک‌ها
               </p>
             </div>
 
             {/* عنوان Navbar دسکتاپ */}
             <div className="hidden md:block">
-              <h1 className="text-lg font-bold text-slate-800">
-                پنل مدیریت
-              </h1>
-              <p className="mt-0.5 text-sm text-slate-500">
+              <h1 className="text-lg font-bold text-white">پنل مدیریت</h1>
+              <p className="mt-0.5 text-sm text-slate-400">
                 مدیریت کاربران و کلینیک‌ها
               </p>
             </div>
@@ -96,10 +90,10 @@ function AdminLayout() {
           {/* اطلاعات کاربر و دکمه خروج */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <div className="hidden text-left sm:block">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="text-sm font-semibold text-white">
                 {user?.name || "مدیر سیستم"}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-400">
                 {user?.email || ""}
               </p>
             </div>
@@ -107,7 +101,7 @@ function AdminLayout() {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 sm:gap-2 sm:px-4"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 sm:gap-2 sm:px-4"
             >
               <LogOut size={17} />
               <span>خروج</span>
@@ -123,32 +117,28 @@ function AdminLayout() {
             type="button"
             aria-label="بستن منو"
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 z-40 bg-slate-950/40 md:hidden"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
           />
         )}
 
         {/* سایدبار */}
         <aside
-          className={`fixed inset-y-0 right-0 z-50 flex h-screen w-72 max-w-[85vw] flex-col border-l border-slate-200 bg-white shadow-xl transition-transform duration-300 ease-in-out md:sticky md:top-16 md:z-20 md:h-[calc(100vh-4rem)] md:max-w-none md:translate-x-0 md:shadow-none ${
-            sidebarOpen
-              ? "translate-x-0"
-              : "translate-x-full"
+          className={`fixed inset-y-0 right-0 z-50 flex h-screen w-72 max-w-[85vw] flex-col border-l border-white/[0.06] bg-[#171D28] shadow-2xl transition-transform duration-300 ease-in-out md:sticky md:top-16 md:z-20 md:h-[calc(100vh-4rem)] md:max-w-none md:translate-x-0 md:shadow-none ${
+            sidebarOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* سربرگ سایدبار */}
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20">
                 <PawPrint size={24} />
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-slate-800">
-                  PetCard
+                <h2 className="text-lg font-black text-white">
+                  Pet<span className="text-[#E2B887]">Card</span>
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  پنل مدیریت
-                </p>
+                <p className="mt-0.5 text-xs text-slate-400">پنل مدیریت</p>
               </div>
             </div>
 
@@ -156,15 +146,15 @@ function AdminLayout() {
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="بستن سایدبار"
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/[0.06] hover:text-white md:hidden"
             >
               <X size={20} />
             </button>
           </div>
 
           {/* لینک‌های سایدبار */}
-          <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-            <p className="mb-3 px-3 text-xs font-semibold text-slate-400">
+          <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-5">
+            <p className="mb-3 px-3 text-xs font-semibold text-slate-500">
               منوی اصلی
             </p>
 
@@ -178,10 +168,10 @@ function AdminLayout() {
                   end={item.end}
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                    `group flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold transition ${
                       isActive
-                        ? "bg-blue-50 text-blue-700"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        ? "bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20"
+                        : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
                     }`
                   }
                 >
@@ -191,17 +181,15 @@ function AdminLayout() {
                         size={20}
                         className={
                           isActive
-                            ? "text-blue-600"
-                            : "text-slate-400 group-hover:text-slate-600"
+                            ? "text-[#1A1612]"
+                            : "text-slate-400 group-hover:text-[#E2B887]"
                         }
                       />
 
-                      <span className="flex-1 leading-6">
-                        {item.label}
-                      </span>
+                      <span className="flex-1 leading-6">{item.label}</span>
 
                       {isActive && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#1A1612]" />
                       )}
                     </>
                   )}
@@ -211,18 +199,16 @@ function AdminLayout() {
           </nav>
 
           {/* بخش اطلاعات پنل؛ بدون دکمه خروج */}
-          <div className="border-t border-slate-100 p-4">
-            <div className="rounded-xl bg-slate-50 p-4">
+          <div className="border-t border-white/[0.06] p-4">
+            <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                   <ShieldCheck size={21} />
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold text-slate-800">
-                    دسترسی مدیر
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="text-sm font-bold text-white">دسترسی مدیر</p>
+                  <p className="mt-1 text-xs text-slate-400">
                     مدیریت سامانه PetCard
                   </p>
                 </div>

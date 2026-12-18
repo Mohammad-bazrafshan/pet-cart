@@ -107,22 +107,22 @@ function CreateVeterinarian() {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+    "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div dir="rtl" className="mx-auto max-w-3xl space-y-6 text-[#F4EFE6]">
       <div>
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-3 text-sm font-medium text-blue-600 hover:text-blue-800"
+          className="mb-3 text-sm font-semibold text-[#E2B887] transition hover:underline"
         >
           ← بازگشت
         </button>
 
-        <h2 className="text-2xl font-bold text-gray-800">ثبت دامپزشک جدید</h2>
+        <h2 className="text-2xl font-black text-white">ثبت دامپزشک جدید</h2>
 
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-slate-400">
           اطلاعات حرفه‌ای و مشخصات ورود دامپزشک را وارد کنید. با ثبت این فرم،
           حساب کاربری دامپزشک نیز ساخته می‌شود.
         </p>
@@ -130,14 +130,12 @@ function CreateVeterinarian() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+        className="space-y-5 rounded-3xl border border-white/[0.06] bg-[#171D28] p-6 shadow-xl shadow-black/25"
       >
-        {/* اطلاعات هویتی */}
-
         <div>
           <label
             htmlFor="fullName"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-semibold text-slate-300"
           >
             نام و نام خانوادگی *
           </label>
@@ -153,15 +151,13 @@ function CreateVeterinarian() {
           />
         </div>
 
-        {/* اطلاعات حساب کاربری */}
-
-        <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 space-y-4">
-          <h3 className="font-semibold text-gray-800">اطلاعات حساب کاربری</h3>
+        <div className="space-y-4 rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4">
+          <h3 className="font-bold text-white">اطلاعات حساب کاربری</h3>
 
           <div>
             <label
               htmlFor="email"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               ایمیل ورود *
             </label>
@@ -181,7 +177,7 @@ function CreateVeterinarian() {
           <div>
             <label
               htmlFor="password"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               رمز عبور *
             </label>
@@ -198,29 +194,28 @@ function CreateVeterinarian() {
               required
             />
 
-            <label className="mt-2 flex items-center gap-2 text-sm text-gray-600">
+            <label className="mt-2 flex items-center gap-2 text-sm text-slate-300">
               <input
                 type="checkbox"
                 checked={showPassword}
                 onChange={(event) => setShowPassword(event.target.checked)}
+                className="accent-[#E2B887]"
               />
               نمایش رمز عبور
             </label>
 
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-slate-400">
               این مشخصات را به‌صورت امن در اختیار دامپزشک قرار بده. رمز عبور در
               دیتابیس به‌صورت هش‌شده ذخیره می‌شود.
             </p>
           </div>
         </div>
 
-        {/* اطلاعات حرفه‌ای */}
-
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <label
               htmlFor="phone"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               شماره تماس *
             </label>
@@ -240,7 +235,7 @@ function CreateVeterinarian() {
           <div>
             <label
               htmlFor="licenseNumber"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               شماره نظام دامپزشکی *
             </label>
@@ -259,7 +254,7 @@ function CreateVeterinarian() {
         <div>
           <label
             htmlFor="specialty"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-semibold text-slate-300"
           >
             تخصص *
           </label>
@@ -273,10 +268,11 @@ function CreateVeterinarian() {
             required
           />
         </div>
+
         <div>
           <label
             htmlFor="clinicId"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className="mb-2 block text-sm font-semibold text-slate-300"
           >
             کلینیک محل فعالیت *
           </label>
@@ -301,7 +297,7 @@ function CreateVeterinarian() {
           </select>
 
           {!loadingClinics && clinics.length === 0 && (
-            <p className="mt-2 text-sm text-red-600">
+            <p className="mt-2 text-sm text-rose-400">
               کلینیکی برای انتخاب وجود ندارد.
             </p>
           )}
@@ -310,7 +306,7 @@ function CreateVeterinarian() {
         {error && (
           <p
             role="alert"
-            className="rounded-lg bg-red-50 p-3 text-sm text-red-600"
+            className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300"
           >
             {error}
           </p>
@@ -319,17 +315,17 @@ function CreateVeterinarian() {
         {success && (
           <p
             role="status"
-            className="rounded-lg bg-green-50 p-3 text-sm text-green-700"
+            className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300"
           >
             {success}
           </p>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 border-t border-white/[0.06] pt-4">
           <button
             type="submit"
             disabled={submitting || loadingClinics}
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-full bg-[#E2B887] px-6 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? "در حال ثبت..." : "ثبت دامپزشک و ایجاد حساب"}
           </button>
@@ -337,7 +333,7 @@ function CreateVeterinarian() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="rounded-full border border-[#2C3545] bg-[#12161E] px-6 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.04]"
           >
             انصراف
           </button>

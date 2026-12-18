@@ -49,9 +49,9 @@ type ProviderForm = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+  "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
-const labelClass = "mb-2 block text-sm font-semibold text-slate-700";
+const labelClass = "mb-2 block text-sm font-semibold text-slate-300";
 
 const providerSchema: yup.ObjectSchema<ProviderForm> = yup.object({
   providerType: yup
@@ -168,7 +168,7 @@ function Field({
       )}
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-red-600">{error}</p>
+        <p className="mt-1.5 text-xs font-medium text-rose-400">{error}</p>
       )}
     </div>
   );
@@ -187,35 +187,39 @@ function SectionTitle({
 }) {
   return (
     <div className="mb-6 flex items-start gap-3">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
         {icon}
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-blue-600">
+          <span className="text-xs font-bold text-[#E2B887]">
             بخش {number}
           </span>
-          <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+          <h2 className="text-base font-extrabold text-white sm:text-lg">
             {title}
           </h2>
         </div>
 
-        <p className="text-sm leading-6 text-slate-500">{description}</p>
+        <p className="text-sm leading-6 text-slate-400">{description}</p>
       </div>
     </div>
   );
 }
 
 const selectStyles = {
-  control: (base: Record<string, unknown>, state: { isFocused: boolean }) => ({
+  control: (
+    base: Record<string, unknown>,
+    state: { isFocused: boolean; isDisabled?: boolean },
+  ) => ({
     ...base,
-    minHeight: "46px",
-    borderRadius: "12px",
-    borderColor: state.isFocused ? "#3b82f6" : "#e2e8f0",
-    boxShadow: state.isFocused ? "0 0 0 4px rgb(59 130 246 / 10%)" : "none",
+    minHeight: "48px",
+    borderRadius: "16px",
+    borderColor: state.isFocused ? "#E2B887" : "#2C3545",
+    backgroundColor: state.isDisabled ? "#12161E80" : "#12161E",
+    boxShadow: state.isFocused ? "0 0 0 4px rgba(226,184,135,0.15)" : "none",
     "&:hover": {
-      borderColor: "#93c5fd",
+      borderColor: state.isFocused ? "#E2B887" : "rgba(226,184,135,0.4)",
     },
     fontSize: "14px",
     direction: "rtl" as const,
@@ -227,16 +231,30 @@ const selectStyles = {
     padding: "2px 12px",
   }),
 
+  singleValue: (base: Record<string, unknown>) => ({
+    ...base,
+    color: "#F4EFE6",
+    fontSize: "14px",
+  }),
+
   placeholder: (base: Record<string, unknown>) => ({
     ...base,
-    color: "#94a3b8",
+    color: "#64748b",
+  }),
+
+  input: (base: Record<string, unknown>) => ({
+    ...base,
+    color: "#F4EFE6",
   }),
 
   menu: (base: Record<string, unknown>) => ({
     ...base,
     zIndex: 50,
-    borderRadius: "12px",
+    borderRadius: "16px",
     overflow: "hidden",
+    backgroundColor: "#171D28",
+    border: "1px solid rgba(255,255,255,0.08)",
+    boxShadow: "0 18px 40px -12px rgba(0,0,0,0.65)",
     direction: "rtl" as const,
   }),
 
@@ -248,11 +266,33 @@ const selectStyles = {
     fontSize: "14px",
     cursor: "pointer",
     backgroundColor: state.isSelected
-      ? "#2563eb"
+      ? "#E2B887"
       : state.isFocused
-        ? "#eff6ff"
-        : "#ffffff",
-    color: state.isSelected ? "#ffffff" : "#334155",
+        ? "#1C2331"
+        : "#171D28",
+    color: state.isSelected ? "#1A1612" : "#F4EFE6",
+    fontWeight: state.isSelected ? 700 : 400,
+  }),
+
+  indicatorSeparator: (base: Record<string, unknown>) => ({
+    ...base,
+    backgroundColor: "#2C3545",
+  }),
+
+  dropdownIndicator: (base: Record<string, unknown>) => ({
+    ...base,
+    color: "#94a3b8",
+    "&:hover": {
+      color: "#E2B887",
+    },
+  }),
+
+  clearIndicator: (base: Record<string, unknown>) => ({
+    ...base,
+    color: "#94a3b8",
+    "&:hover": {
+      color: "#E2B887",
+    },
   }),
 };
 
@@ -405,23 +445,20 @@ export default function ProviderCooperationPage() {
   };
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen bg-slate-50 text-slate-800"
-    >
+    <div dir="rtl" className="min-h-screen bg-[#12161E] text-[#F4EFE6]">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#171D28]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20">
               <HeartPulse size={24} />
             </div>
 
             <div>
-              <p className="text-lg font-black tracking-tight text-slate-900">
-                Pet<span className="text-blue-600">Card</span>
+              <p className="text-lg font-black tracking-tight text-white">
+                Pet<span className="text-[#E2B887]">Card</span>
               </p>
-              <p className="hidden text-xs text-slate-500 sm:block">
+              <p className="hidden text-xs text-slate-400 sm:block">
                 همراه هوشمند سلامت حیوانات
               </p>
             </div>
@@ -429,7 +466,7 @@ export default function ProviderCooperationPage() {
 
           <Link
             to="/"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:px-4"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-[#12161E] px-4 py-2 text-sm font-bold text-[#F4EFE6] transition hover:border-[#E2B887]/40 hover:text-[#E2B887]"
           >
             <LogOut size={17} />
             <span>بازگشت به سایت</span>
@@ -438,48 +475,43 @@ export default function ProviderCooperationPage() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        {/* Hero */}
-        <section className="relative isolate mb-8 overflow-hidden rounded-3xl bg-slate-950 px-6 py-8 text-white shadow-xl shadow-slate-900/10 sm:px-9 sm:py-10 lg:px-12">
-          <div className="absolute inset-0 -z-10 bg-gradient-to-l from-blue-800/80 via-slate-900 to-slate-950" />
-
-          <div className="absolute -left-12 -top-20 -z-10 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl" />
-          <div className="absolute -bottom-28 right-1/3 -z-10 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
-
+        {/* Hero — Editorial Cream Card */}
+        <section className="relative isolate mb-8 overflow-hidden rounded-[2rem] bg-[#F7F3EB] px-6 py-8 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] sm:px-9 sm:py-10 lg:px-12">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-3 py-1.5 text-xs font-bold text-blue-200">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-1.5 text-xs font-extrabold text-[#8B6F4E]">
                 <Sparkles size={15} />
                 همکاری با پلتفرم PetCard
               </div>
 
-              <h1 className="max-w-2xl text-2xl font-black leading-relaxed sm:text-3xl lg:text-4xl">
+              <h1 className="max-w-2xl text-2xl font-black leading-relaxed text-[#1F1C18] sm:text-3xl lg:text-4xl">
                 {pageTitle}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-[#6B6359] sm:text-base">
                 اطلاعات حرفه‌ای خودت را ثبت کن تا پس از بررسی و تأیید
                 درخواست توسط تیم PetCard، امکان فعالیت در پلتفرم را داشته
                 باشی.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <div className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm text-slate-100">
-                  <ShieldCheck size={18} className="text-blue-300" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-4 py-2 text-xs font-bold text-[#1F1C18]">
+                  <ShieldCheck size={17} className="text-[#8B6F4E]" />
                   بررسی درخواست توسط ادمین
                 </div>
 
-                <div className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm text-slate-100">
-                  <BadgeCheck size={18} className="text-blue-300" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-4 py-2 text-xs font-bold text-[#1F1C18]">
+                  <BadgeCheck size={17} className="text-[#8B6F4E]" />
                   ثبت‌نام اولیه رایگان
                 </div>
               </div>
             </div>
 
-            <div className="hidden lg:flex lg:h-36 lg:w-36 lg:items-center lg:justify-center lg:rounded-[2rem] lg:border lg:border-white/10 lg:bg-white/5">
+            <div className="hidden lg:flex lg:h-36 lg:w-36 lg:items-center lg:justify-center lg:rounded-[2rem] lg:bg-[#171D28] lg:text-[#E2B887] lg:shadow-xl">
               {isTrainer ? (
-                <PawPrint size={72} className="text-blue-300" />
+                <PawPrint size={70} />
               ) : (
-                <MapPin size={72} className="text-blue-300" />
+                <MapPin size={70} />
               )}
             </div>
           </div>
@@ -489,14 +521,14 @@ export default function ProviderCooperationPage() {
         {successMessage && (
           <div
             role="status"
-            className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
+            className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-300"
           >
             <CheckCircle2
               size={22}
-              className="mt-0.5 shrink-0 text-blue-600"
+              className="mt-0.5 shrink-0 text-emerald-400"
             />
             <div>
-              <p className="font-extrabold">درخواست ثبت شد</p>
+              <p className="font-extrabold text-white">درخواست ثبت شد</p>
               <p className="mt-1 text-sm leading-6">{successMessage}</p>
             </div>
           </div>
@@ -505,7 +537,7 @@ export default function ProviderCooperationPage() {
         {submitError && (
           <div
             role="alert"
-            className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700"
+            className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm leading-6 text-rose-300"
           >
             {submitError}
           </div>
@@ -518,7 +550,7 @@ export default function ProviderCooperationPage() {
             className="min-w-0 space-y-6"
           >
             {/* Provider type */}
-            <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30 sm:p-7">
               <SectionTitle
                 number="۰۱"
                 icon={<BriefcaseBusiness size={22} />}
@@ -532,25 +564,25 @@ export default function ProviderCooperationPage() {
                   onClick={() => setProviderType("trainer")}
                   className={`group flex items-start gap-3 rounded-2xl border p-4 text-right transition ${
                     isTrainer
-                      ? "border-blue-500 bg-blue-50 ring-4 ring-blue-500/10"
-                      : "border-slate-200 bg-white hover:border-blue-200 hover:bg-slate-50"
+                      ? "border-[#E2B887]/60 bg-[#E2B887]/10 ring-4 ring-[#E2B887]/15"
+                      : "border-white/[0.06] bg-[#12161E] hover:border-[#E2B887]/35"
                   }`}
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       isTrainer
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-[#E2B887] text-[#1A1612]"
+                        : "bg-[#171D28] text-slate-400"
                     }`}
                   >
                     <PawPrint size={22} />
                   </div>
 
                   <div className="flex-1">
-                    <p className="font-extrabold text-slate-900">
+                    <p className="font-extrabold text-white">
                       ترینر حیوانات
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       آموزش و تربیت حیوانات خانگی
                     </p>
                   </div>
@@ -558,11 +590,11 @@ export default function ProviderCooperationPage() {
                   <span
                     className={`mt-1 flex h-5 w-5 items-center justify-center rounded-full border ${
                       isTrainer
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-slate-300"
+                        ? "border-[#E2B887] bg-[#E2B887] text-[#1A1612]"
+                        : "border-slate-600"
                     }`}
                   >
-                    {isTrainer && <CheckCircle2 size={15} />}
+                    {isTrainer && <CheckCircle2 size={14} />}
                   </span>
                 </button>
 
@@ -571,25 +603,25 @@ export default function ProviderCooperationPage() {
                   onClick={() => setProviderType("walker")}
                   className={`group flex items-start gap-3 rounded-2xl border p-4 text-right transition ${
                     !isTrainer
-                      ? "border-blue-500 bg-blue-50 ring-4 ring-blue-500/10"
-                      : "border-slate-200 bg-white hover:border-blue-200 hover:bg-slate-50"
+                      ? "border-[#E2B887]/60 bg-[#E2B887]/10 ring-4 ring-[#E2B887]/15"
+                      : "border-white/[0.06] bg-[#12161E] hover:border-[#E2B887]/35"
                   }`}
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       !isTrainer
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-[#E2B887] text-[#1A1612]"
+                        : "bg-[#171D28] text-slate-400"
                     }`}
                   >
                     <MapPin size={22} />
                   </div>
 
                   <div className="flex-1">
-                    <p className="font-extrabold text-slate-900">
+                    <p className="font-extrabold text-white">
                       واکر حیوانات
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       پیاده‌روی و مراقبت حین گردش
                     </p>
                   </div>
@@ -597,18 +629,18 @@ export default function ProviderCooperationPage() {
                   <span
                     className={`mt-1 flex h-5 w-5 items-center justify-center rounded-full border ${
                       !isTrainer
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-slate-300"
+                        ? "border-[#E2B887] bg-[#E2B887] text-[#1A1612]"
+                        : "border-slate-600"
                     }`}
                   >
-                    {!isTrainer && <CheckCircle2 size={15} />}
+                    {!isTrainer && <CheckCircle2 size={14} />}
                   </span>
                 </button>
               </div>
             </section>
 
             {/* Account information */}
-            <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30 sm:p-7">
               <SectionTitle
                 number="۰۲"
                 icon={<UserRound size={22} />}
@@ -673,7 +705,7 @@ export default function ProviderCooperationPage() {
             </section>
 
             {/* Location */}
-            <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30 sm:p-7">
               <SectionTitle
                 number="۰۳"
                 icon={<MapPin size={22} />}
@@ -682,10 +714,7 @@ export default function ProviderCooperationPage() {
               />
 
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field
-                  label="استان *"
-                  error={errors.province?.message}
-                >
+                <Field label="استان *" error={errors.province?.message}>
                   <Controller
                     name="province"
                     control={control}
@@ -749,7 +778,7 @@ export default function ProviderCooperationPage() {
             </section>
 
             {/* Professional information */}
-            <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-7">
+            <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30 sm:p-7">
               <SectionTitle
                 number="۰۴"
                 icon={<BadgeCheck size={22} />}
@@ -838,17 +867,17 @@ export default function ProviderCooperationPage() {
             </section>
 
             {/* Submission notice */}
-            <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+            <div className="flex items-start gap-3 rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4">
               <ShieldCheck
                 size={22}
-                className="mt-0.5 shrink-0 text-blue-600"
+                className="mt-0.5 shrink-0 text-[#E2B887]"
               />
 
               <div>
-                <p className="text-sm font-extrabold text-slate-800">
+                <p className="text-sm font-extrabold text-white">
                   درخواست شما ابتدا بررسی می‌شود
                 </p>
-                <p className="mt-1 text-xs leading-6 text-slate-600">
+                <p className="mt-1 text-xs leading-6 text-[#F4EFE6]">
                   پس از ارسال فرم، اطلاعات توسط مدیر سیستم بررسی خواهد شد.
                   ایجاد حساب و امکان ورود، مطابق فرایند تأیید درخواست انجام
                   می‌شود.
@@ -859,7 +888,7 @@ export default function ProviderCooperationPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-5 py-4 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -881,9 +910,9 @@ export default function ProviderCooperationPage() {
 
           {/* Live summary sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-24">
-            <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
-              <div className="bg-gradient-to-l from-blue-700 to-blue-600 p-6 text-white">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+            <section className="overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/30">
+              <div className="bg-[#F7F3EB] p-6 text-[#1F1C18]">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1A1612] text-[#E2B887]">
                   {isTrainer ? (
                     <PawPrint size={25} />
                   ) : (
@@ -891,15 +920,15 @@ export default function ProviderCooperationPage() {
                   )}
                 </div>
 
-                <p className="text-xs font-semibold text-blue-100">
+                <p className="text-xs font-extrabold text-[#8B6F4E]">
                   خلاصه درخواست همکاری
                 </p>
 
-                <h2 className="mt-2 text-xl font-black">
+                <h2 className="mt-2 text-xl font-black text-[#1F1C18]">
                   {providerLabel}
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-blue-100">
+                <p className="mt-2 text-sm leading-6 text-[#6B6359]">
                   نمای کلی اطلاعاتی که در فرم وارد می‌کنی.
                 </p>
               </div>
@@ -909,12 +938,12 @@ export default function ProviderCooperationPage() {
                   <p className="mb-1 text-xs text-slate-500">
                     نام متقاضی
                   </p>
-                  <p className="break-words font-bold text-slate-900">
+                  <p className="break-words font-bold text-white">
                     {watchedFullName?.trim() || "هنوز وارد نشده"}
                   </p>
                 </div>
 
-                <div className="h-px bg-slate-100" />
+                <div className="h-px bg-white/[0.06]" />
 
                 <div>
                   <p className="mb-1 text-xs text-slate-500">
@@ -922,13 +951,13 @@ export default function ProviderCooperationPage() {
                   </p>
                   <p
                     dir="ltr"
-                    className="break-all text-left text-sm font-medium text-slate-700"
+                    className="break-all text-left text-sm font-medium text-[#F4EFE6]"
                   >
                     {watchedEmail?.trim() || "هنوز وارد نشده"}
                   </p>
                 </div>
 
-                <div className="h-px bg-slate-100" />
+                <div className="h-px bg-white/[0.06]" />
 
                 <div>
                   <p className="mb-1 text-xs text-slate-500">
@@ -936,39 +965,37 @@ export default function ProviderCooperationPage() {
                   </p>
                   <p
                     dir="ltr"
-                    className="text-left text-sm font-medium text-slate-700"
+                    className="text-left text-sm font-medium text-[#F4EFE6]"
                   >
                     {watchedPhone?.trim() || "هنوز وارد نشده"}
                   </p>
                 </div>
 
-                <div className="h-px bg-slate-100" />
+                <div className="h-px bg-white/[0.06]" />
 
                 <div>
                   <p className="mb-2 text-xs text-slate-500">
                     محدوده فعالیت
                   </p>
-                  <div className="flex items-start gap-2 text-sm font-medium text-slate-700">
+                  <div className="flex items-start gap-2 text-sm font-medium text-[#F4EFE6]">
                     <MapPin
                       size={17}
-                      className="mt-0.5 shrink-0 text-blue-600"
+                      className="mt-0.5 shrink-0 text-[#E2B887]"
                     />
                     <span>
                       {selectedProvince?.label || "استان انتخاب نشده"}
-                      {watchedCity?.label
-                        ? `، ${watchedCity.label}`
-                        : ""}
+                      {watchedCity?.label ? `، ${watchedCity.label}` : ""}
                     </span>
                   </div>
                 </div>
 
-                <div className="h-px bg-slate-100" />
+                <div className="h-px bg-white/[0.06]" />
 
                 <div>
                   <p className="mb-1 text-xs text-slate-500">
                     سابقه کاری
                   </p>
-                  <p className="font-bold text-slate-900">
+                  <p className="font-bold text-white">
                     {Number.isFinite(Number(watchedExperience))
                       ? `${watchedExperience || 0} سال`
                       : "هنوز وارد نشده"}
@@ -977,7 +1004,7 @@ export default function ProviderCooperationPage() {
 
                 {watchedSpecialties?.trim() && (
                   <>
-                    <div className="h-px bg-slate-100" />
+                    <div className="h-px bg-white/[0.06]" />
 
                     <div>
                       <p className="mb-2 text-xs text-slate-500">
@@ -991,7 +1018,7 @@ export default function ProviderCooperationPage() {
                           .map((item, index) => (
                             <span
                               key={`${item}-${index}`}
-                              className="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700"
+                              className="rounded-lg border border-[#E2B887]/25 bg-[#E2B887]/12 px-2.5 py-1.5 text-xs font-semibold text-[#E2B887]"
                             >
                               {item}
                             </span>
@@ -1003,15 +1030,14 @@ export default function ProviderCooperationPage() {
 
                 {watchedPrice?.trim() && (
                   <>
-                    <div className="h-px bg-slate-100" />
+                    <div className="h-px bg-white/[0.06]" />
 
                     <div>
                       <p className="mb-1 text-xs text-slate-500">
                         تعرفه پیشنهادی
                       </p>
-                      <p className="font-bold text-slate-900">
-                        {Number(watchedPrice).toLocaleString("fa-IR")}{" "}
-                        تومان
+                      <p className="font-bold text-[#E2B887]">
+                        {Number(watchedPrice).toLocaleString("fa-IR")} تومان
                       </p>
                     </div>
                   </>
@@ -1019,13 +1045,13 @@ export default function ProviderCooperationPage() {
 
                 {watchedBio?.trim() && (
                   <>
-                    <div className="h-px bg-slate-100" />
+                    <div className="h-px bg-white/[0.06]" />
 
                     <div>
                       <p className="mb-1 text-xs text-slate-500">
                         معرفی کوتاه
                       </p>
-                      <p className="whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
+                      <p className="whitespace-pre-wrap break-words text-sm leading-6 text-slate-300">
                         {watchedBio}
                       </p>
                     </div>
@@ -1034,49 +1060,49 @@ export default function ProviderCooperationPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
-              <h3 className="mb-4 font-extrabold text-slate-900">
+            <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/30">
+              <h3 className="mb-4 font-extrabold text-white">
                 مراحل همکاری
               </h3>
 
               <div className="space-y-4">
                 <div className="flex gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                     <UserRound size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-800">
+                    <p className="text-sm font-bold text-white">
                       ۱. تکمیل اطلاعات
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       اطلاعات حساب و مشخصات حرفه‌ای را ثبت کن.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                     <Clock3 size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-800">
+                    <p className="text-sm font-bold text-white">
                       ۲. بررسی درخواست
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       مدیر سیستم اطلاعات ارسالی را بررسی می‌کند.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                     <BadgeCheck size={18} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-800">
+                    <p className="text-sm font-bold text-white">
                       ۳. تأیید و شروع فعالیت
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       پس از تأیید، حساب کاربری طبق فرایند سامانه ایجاد
                       می‌شود.
                     </p>
@@ -1085,12 +1111,12 @@ export default function ProviderCooperationPage() {
               </div>
             </section>
 
-            <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-[#171D28] p-4 shadow-lg shadow-black/25">
               <ShieldCheck
                 size={21}
-                className="mt-0.5 shrink-0 text-blue-600"
+                className="mt-0.5 shrink-0 text-[#E2B887]"
               />
-              <p className="text-xs leading-6 text-slate-500">
+              <p className="text-xs leading-6 text-slate-400">
                 اطلاعات را با دقت وارد کن؛ ایمیل و شماره تماس برای ارتباط
                 درباره درخواست همکاری اهمیت دارند.
               </p>
@@ -1099,17 +1125,15 @@ export default function ProviderCooperationPage() {
         </div>
       </main>
 
-      <footer className="mt-10 border-t border-slate-200 bg-white">
+      <footer className="mt-10 border-t border-white/[0.06] bg-[#0D1017]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-right lg:px-8">
-          <p className="text-sm font-bold text-slate-700">
-            PetCard
-          </p>
+          <p className="text-sm font-bold text-white">PetCard</p>
           <p className="text-xs text-slate-500">
             همراه هوشمند سلامت و مراقبت از حیوانات خانگی
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-1 text-sm font-bold text-blue-600 transition hover:text-blue-800"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#E2B887] transition hover:text-[#ECC99E]"
           >
             صفحه اصلی
             <ArrowLeft size={16} />

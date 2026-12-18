@@ -70,18 +70,18 @@ type VaccinationFormData = yup.InferType<typeof vaccinationSchema>;
 /* Shared Tailwind styles */
 
 const inputClass =
-  "w-full rounded-xl border border-slate-700/80 bg-[#0F172A] px-4 py-3 text-sm text-slate-100 outline-none transition duration-200 placeholder:text-slate-500 hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15";
+  "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition duration-200 placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
-const labelClass = "mb-2 block text-sm font-semibold text-slate-300";
+const labelClass = "mb-2 block text-xs font-bold text-slate-300";
 
 const errorClass =
-  "mt-2 flex items-center gap-1.5 text-xs font-medium text-red-400";
+  "mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-400";
 
 const primaryButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-semibold text-slate-50 shadow-lg shadow-slate-950/60 transition duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ECC99E] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0";
 
 const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-sky-400/45 hover:bg-[#182540] hover:text-sky-300 focus:outline-none focus:ring-4 focus:ring-sky-500/20";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-[#171D28] px-5 py-2.5 text-sm font-bold text-slate-300 transition hover:border-[#E2B887]/40 hover:text-[#E2B887] focus:outline-none focus:ring-4 focus:ring-[#E2B887]/20";
 
 function ErrorMessage({ children }: { children: string }) {
   return (
@@ -94,8 +94,8 @@ function ErrorMessage({ children }: { children: string }) {
 
 function LoadingPanel({ message }: { message: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-[#141F35] p-5 shadow-lg shadow-slate-950/40">
-      <LoaderCircle className="shrink-0 animate-spin text-sky-400" size={21} />
+    <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-[#171D28] p-5 shadow-lg shadow-black/30">
+      <LoaderCircle className="shrink-0 animate-spin text-[#E2B887]" size={21} />
       <p className="text-sm text-slate-400">{message}</p>
     </div>
   );
@@ -278,13 +278,13 @@ function PetProfile() {
     return (
       <div
         dir="rtl"
-        className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-3xl border border-slate-800 bg-[#141F35] p-8 shadow-xl shadow-slate-950/50"
+        className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-8 shadow-xl shadow-black/40"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15">
-          <LoaderCircle size={28} className="animate-spin text-sky-400" />
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E2B887]/15 ring-1 ring-[#E2B887]/30">
+          <LoaderCircle size={28} className="animate-spin text-[#E2B887]" />
         </div>
         <div className="text-center">
-          <p className="font-bold text-slate-100">در حال بارگذاری پرونده</p>
+          <p className="font-bold text-white">در حال بارگذاری پرونده</p>
           <p className="mt-2 text-sm text-slate-400">لطفاً منتظر بمانید...</p>
         </div>
       </div>
@@ -297,13 +297,13 @@ function PetProfile() {
     return (
       <div
         dir="rtl"
-        className="rounded-3xl border border-red-500/35 bg-[#141F35] p-8 text-center shadow-xl shadow-slate-950/50"
+        className="rounded-[2rem] border border-rose-500/30 bg-[#171D28] p-8 text-center shadow-xl shadow-black/40"
       >
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/30 bg-red-500/15 text-red-400">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
           <AlertCircle size={28} />
         </div>
-        <h2 className="font-bold text-slate-100">دریافت اطلاعات ناموفق بود</h2>
-        <p className="mt-2 text-sm text-red-300">{error}</p>
+        <h2 className="font-bold text-white">دریافت اطلاعات ناموفق بود</h2>
+        <p className="mt-2 text-sm text-rose-300">{error}</p>
         <p className="mt-2 text-sm text-slate-400">لطفاً دوباره تلاش کنید.</p>
       </div>
     );
@@ -313,12 +313,12 @@ function PetProfile() {
     return (
       <div
         dir="rtl"
-        className="rounded-3xl border border-slate-800 bg-[#141F35] px-6 py-12 text-center shadow-xl shadow-slate-950/50"
+        className="rounded-[2rem] border border-white/[0.06] bg-[#171D28] px-6 py-12 text-center shadow-xl shadow-black/40"
       >
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15 text-sky-300">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
           <PawPrint size={30} />
         </div>
-        <h2 className="text-lg font-bold text-slate-100">حیوان پیدا نشد</h2>
+        <h2 className="text-lg font-bold text-white">حیوان پیدا نشد</h2>
         <p className="mt-2 text-sm text-slate-400">
           اطلاعات این حیوان در دسترس نیست.
         </p>
@@ -331,50 +331,49 @@ function PetProfile() {
   }
 
   return (
-    <div dir="rtl" className="mx-auto max-w-7xl space-y-8 pb-10 text-slate-200">
-      {/* Page header */}
+    <div dir="rtl" className="mx-auto max-w-7xl space-y-8 pb-10 text-[#F4EFE6]">
+      {/* Page header - Editorial Cream Passport Cover */}
 
-      <header className="relative isolate overflow-hidden rounded-3xl border border-sky-400/25 bg-[#141F35] shadow-xl shadow-slate-950/50">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-l from-sky-500/12 via-[#141F35] to-[#141F35]" />
-        <div className="absolute -left-12 -top-16 -z-10 h-48 w-48 rounded-full bg-blue-600/15 blur-3xl" />
-        <div className="absolute -bottom-20 right-1/3 -z-10 h-40 w-40 rounded-full bg-sky-500/12 blur-3xl" />
-
-        <div className="flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-9">
+      <header className="relative isolate overflow-hidden rounded-[2rem] bg-[#F7F3EB] text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]">
+        <div className="flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
           <div className="min-w-0">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-[#0F172A]/80 px-3.5 py-2 text-xs font-bold text-sky-300 shadow-sm">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-1.5 text-xs font-extrabold text-[#8B6F4E]">
               <Activity size={15} />
-              پرونده سلامت حیوان
+              پاسپورت سلامت حیوان
             </div>
 
-            <h1 className="break-words text-2xl font-extrabold tracking-tight text-slate-100 sm:text-3xl lg:text-4xl">
+            <h1 className="break-words text-2xl font-black tracking-tight text-[#1F1C18] sm:text-3xl lg:text-4xl">
               پرونده {pet.name}
             </h1>
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#6B6359] sm:text-base">
               اطلاعات پایه، سوابق پزشکی و برنامه واکسیناسیون {pet.name} را در یک
               نگاه مدیریت کنید.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2">
-                <ClipboardList size={15} className="text-sky-400" />
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-bold text-[#1F1C18]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-2">
+                <ClipboardList size={15} className="text-[#8B6F4E]" />
                 {records.length} سابقه پزشکی
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2">
-                <Syringe size={15} className="text-sky-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-2">
+                <Syringe size={15} className="text-[#8B6F4E]" />
                 {vaccinations.length} واکسن ثبت‌شده
               </span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
-            <Link to="/dashboard/pets" className={secondaryButtonClass}>
+            <Link
+              to="/dashboard/pets"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-5 py-2.5 text-sm font-bold text-[#1F1C18] transition hover:bg-[#E5DDD0]"
+            >
               <ArrowRight size={17} />
               بازگشت
             </Link>
             <Link
               to={`/dashboard/pets/${pet.id}/edit`}
-              className={primaryButtonClass}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1A1612] px-6 py-3 text-sm font-bold text-[#E2B887] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#2C251E]"
             >
               <Pencil size={16} />
               ویرایش اطلاعات
@@ -385,15 +384,13 @@ function PetProfile() {
 
       {/* Pet information */}
 
-      <section className="overflow-hidden rounded-3xl border border-slate-800 bg-[#141F35] shadow-xl shadow-slate-950/50">
-        <div className="flex items-center gap-4 border-b border-slate-800 bg-[#0F172A]/60 px-5 py-5 sm:px-7">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15 text-sky-300">
+      <section className="overflow-hidden rounded-[2rem] border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/40">
+        <div className="flex items-center gap-4 border-b border-white/[0.06] bg-[#12161E]/60 px-5 py-5 sm:px-7">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/25">
             <PawPrint size={23} />
           </div>
           <div>
-            <h2 className="text-lg font-extrabold text-slate-100">
-              اطلاعات حیوان
-            </h2>
+            <h2 className="text-lg font-extrabold text-white">اطلاعات حیوان</h2>
             <p className="mt-1 text-sm text-slate-400">
               مشخصات ثبت‌شده در پرونده
             </p>
@@ -410,11 +407,11 @@ function PetProfile() {
       <section className="space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-500/15 text-sky-300">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/25">
               <ClipboardList size={26} />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-100 sm:text-2xl">
+              <h2 className="text-xl font-extrabold text-white sm:text-2xl">
                 سوابق پزشکی
               </h2>
               <p className="mt-1.5 text-sm leading-6 text-slate-400">
@@ -442,15 +439,15 @@ function PetProfile() {
         {showRecordForm && (
           <form
             onSubmit={handleSubmit(handleCreateRecord)}
-            className="overflow-hidden rounded-3xl border border-sky-400/25 bg-[#141F35] shadow-xl shadow-slate-950/50"
+            className="overflow-hidden rounded-[2rem] border border-[#E2B887]/25 bg-[#171D28] shadow-xl shadow-black/40"
           >
-            <div className="border-b border-slate-800 bg-sky-500/10 px-5 py-5 sm:px-7">
+            <div className="border-b border-white/[0.06] bg-[#12161E]/60 px-5 py-5 sm:px-7">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/25 bg-[#0F172A] text-sky-400 shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                   <FileText size={20} />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-100">
+                  <h3 className="font-extrabold text-white">
                     ثبت سابقه پزشکی جدید
                   </h3>
                   <p className="mt-1 text-sm text-slate-400">
@@ -525,13 +522,16 @@ function PetProfile() {
               </div>
 
               {recordSubmitError && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300">
-                  <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-400" />
+                <div className="flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+                  <AlertCircle
+                    size={18}
+                    className="mt-0.5 shrink-0 text-rose-400"
+                  />
                   <p>{recordSubmitError}</p>
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-3 border-t border-slate-800 pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-white/[0.06] pt-5">
                 <button
                   type="submit"
                   disabled={recordSubmitting}
@@ -568,18 +568,18 @@ function PetProfile() {
         )}
 
         {recordsError && (
-          <div className="flex items-start gap-3 rounded-2xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300">
-            <AlertCircle size={19} className="mt-0.5 shrink-0 text-red-400" />
+          <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+            <AlertCircle size={19} className="mt-0.5 shrink-0 text-rose-400" />
             <p>{recordsError}</p>
           </div>
         )}
 
         {!recordsLoading && !recordsError && records.length === 0 && (
-          <div className="rounded-3xl border border-dashed border-slate-700 bg-[#141F35] px-5 py-12 text-center shadow-lg shadow-slate-950/40">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/20 bg-[#0F172A] text-sky-400">
+          <div className="rounded-[2rem] border border-dashed border-[#2C3545] bg-[#171D28]/60 px-5 py-12 text-center shadow-lg shadow-black/20">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
               <ClipboardList size={30} />
             </div>
-            <h3 className="text-lg font-extrabold text-slate-100">
+            <h3 className="text-lg font-extrabold text-white">
               هنوز سابقه پزشکی ثبت نشده است
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-slate-400">
@@ -605,35 +605,35 @@ function PetProfile() {
             {records.map((record) => (
               <article
                 key={record.id}
-                className="group rounded-2xl border border-slate-800 bg-[#141F35] p-5 shadow-lg shadow-slate-950/40 transition duration-200 hover:-translate-y-0.5 hover:border-sky-400/35 hover:bg-[#17243D]"
+                className="group rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-lg shadow-black/30 transition duration-200 hover:-translate-y-0.5 hover:border-[#E2B887]/35 hover:bg-[#1C2331]"
               >
                 <div className="flex items-start gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-500/15 text-sky-300 transition group-hover:bg-sky-500/25">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/25">
                     <Activity size={22} />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="break-words font-bold leading-6 text-slate-100">
+                    <h3 className="break-words font-bold leading-6 text-white">
                       {record.title}
                     </h3>
-                    <span className="mt-2 inline-flex rounded-lg border border-sky-400/25 bg-sky-500/12 px-2.5 py-1 text-xs font-semibold text-sky-300">
+                    <span className="mt-2 inline-flex rounded-full border border-[#E2B887]/30 bg-[#E2B887]/12 px-2.5 py-0.5 text-xs font-bold text-[#E2B887]">
                       {record.record_type}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0F172A] px-4 py-3">
-                  <CalendarDays size={18} className="shrink-0 text-sky-400" />
+                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/[0.05] bg-[#12161E] px-4 py-3">
+                  <CalendarDays size={18} className="shrink-0 text-[#E2B887]" />
                   <div className="min-w-0">
                     <p className="text-xs text-slate-500">تاریخ سابقه</p>
-                    <p className="mt-1 break-words text-sm font-semibold text-slate-200">
+                    <p className="mt-1 break-words text-sm font-semibold text-[#F4EFE6]">
                       {record.record_date}
                     </p>
                   </div>
                 </div>
 
                 {record.description && (
-                  <div className="mt-4 border-t border-slate-800 pt-4">
+                  <div className="mt-4 border-t border-white/[0.06] pt-4">
                     <p className="mb-2 text-xs font-bold text-slate-500">
                       توضیحات
                     </p>
@@ -653,11 +653,11 @@ function PetProfile() {
       <section className="space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-400/25 bg-blue-500/15 text-sky-300">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/25">
               <Syringe size={26} />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-100 sm:text-2xl">
+              <h2 className="text-xl font-extrabold text-white sm:text-2xl">
                 واکسیناسیون
               </h2>
               <p className="mt-1.5 text-sm leading-6 text-slate-400">
@@ -685,17 +685,15 @@ function PetProfile() {
         {showVaccinationForm && (
           <form
             onSubmit={handleVaccinationSubmit(handleCreateVaccination)}
-            className="overflow-hidden rounded-3xl border border-sky-400/25 bg-[#141F35] shadow-xl shadow-slate-950/50"
+            className="overflow-hidden rounded-[2rem] border border-[#E2B887]/25 bg-[#171D28] shadow-xl shadow-black/40"
           >
-            <div className="border-b border-slate-800 bg-sky-500/10 px-5 py-5 sm:px-7">
+            <div className="border-b border-white/[0.06] bg-[#12161E]/60 px-5 py-5 sm:px-7">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/25 bg-[#0F172A] text-sky-400 shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887]">
                   <Syringe size={20} />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-100">
-                    ثبت واکسن جدید
-                  </h3>
+                  <h3 className="font-extrabold text-white">ثبت واکسن جدید</h3>
                   <p className="mt-1 text-sm text-slate-400">
                     اطلاعات تزریق و تاریخ نوبت بعدی را وارد کنید.
                   </p>
@@ -780,13 +778,16 @@ function PetProfile() {
               </div>
 
               {vaccinationSubmitError && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300">
-                  <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-400" />
+                <div className="flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+                  <AlertCircle
+                    size={18}
+                    className="mt-0.5 shrink-0 text-rose-400"
+                  />
                   <p>{vaccinationSubmitError}</p>
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-3 border-t border-slate-800 pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-white/[0.06] pt-5">
                 <button
                   type="submit"
                   disabled={vaccinationSubmitting}
@@ -823,8 +824,8 @@ function PetProfile() {
         )}
 
         {vaccinationsError && (
-          <div className="flex items-start gap-3 rounded-2xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300">
-            <AlertCircle size={19} className="mt-0.5 shrink-0 text-red-400" />
+          <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+            <AlertCircle size={19} className="mt-0.5 shrink-0 text-rose-400" />
             <p>{vaccinationsError}</p>
           </div>
         )}
@@ -832,11 +833,11 @@ function PetProfile() {
         {!vaccinationsLoading &&
           !vaccinationsError &&
           vaccinations.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-700 bg-[#141F35] px-5 py-12 text-center shadow-lg shadow-slate-950/40">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/20 bg-[#0F172A] text-sky-400">
+            <div className="rounded-[2rem] border border-dashed border-[#2C3545] bg-[#171D28]/60 px-5 py-12 text-center shadow-lg shadow-black/20">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
                 <Syringe size={30} />
               </div>
-              <h3 className="text-lg font-extrabold text-slate-100">
+              <h3 className="text-lg font-extrabold text-white">
                 هنوز واکسنی ثبت نشده است
               </h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-slate-400">
@@ -864,18 +865,18 @@ function PetProfile() {
               {vaccinations.map((vaccination) => (
                 <article
                   key={vaccination.id}
-                  className="group rounded-2xl border border-slate-800 bg-[#141F35] p-5 shadow-lg shadow-slate-950/40 transition duration-200 hover:-translate-y-0.5 hover:border-sky-400/35 hover:bg-[#17243D]"
+                  className="group rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-lg shadow-black/30 transition duration-200 hover:-translate-y-0.5 hover:border-[#E2B887]/35 hover:bg-[#1C2331]"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-500/15 text-sky-300 transition group-hover:bg-sky-500/25">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E2B887]/15 text-[#E2B887] ring-1 ring-[#E2B887]/25">
                       <Syringe size={22} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h3 className="break-words font-bold leading-6 text-slate-100">
+                      <h3 className="break-words font-bold leading-6 text-white">
                         {vaccination.vaccine_name}
                       </h3>
-                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
                         <CheckCircle2 size={13} />
                         ثبت‌شده
                       </span>
@@ -883,29 +884,29 @@ function PetProfile() {
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-4">
+                    <div className="rounded-2xl border border-white/[0.05] bg-[#12161E] p-4">
                       <div className="flex items-center gap-2 text-slate-400">
-                        <CalendarDays size={16} className="text-slate-400" />
+                        <CalendarDays size={16} />
                         <p className="text-xs">تاریخ تزریق</p>
                       </div>
-                      <p className="mt-2 break-words text-sm font-bold text-slate-200">
+                      <p className="mt-2 break-words text-sm font-bold text-[#F4EFE6]">
                         {vaccination.vaccination_date}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-sky-400/25 bg-sky-500/10 p-4">
-                      <div className="flex items-center gap-2 text-sky-300">
+                    <div className="rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4">
+                      <div className="flex items-center gap-2 text-[#E2B887]">
                         <CalendarDays size={16} />
                         <p className="text-xs">نوبت بعدی</p>
                       </div>
-                      <p className="mt-2 break-words text-sm font-bold text-sky-200">
+                      <p className="mt-2 break-words text-sm font-bold text-[#F4EFE6]">
                         {vaccination.next_due_date || "تعیین نشده"}
                       </p>
                     </div>
                   </div>
 
                   {vaccination.description && (
-                    <div className="mt-4 border-t border-slate-800 pt-4">
+                    <div className="mt-4 border-t border-white/[0.06] pt-4">
                       <p className="mb-2 text-xs font-bold text-slate-500">
                         توضیحات
                       </p>

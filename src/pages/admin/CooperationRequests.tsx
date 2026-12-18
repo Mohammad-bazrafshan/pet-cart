@@ -37,7 +37,7 @@ function getStatusStyle(status: RequestStatus) {
     case "approved":
       return "border border-emerald-400/25 bg-emerald-500/12 text-emerald-300";
     case "rejected":
-      return "border border-red-500/35 bg-red-500/12 text-red-300";
+      return "border border-rose-500/30 bg-rose-500/10 text-rose-300";
   }
 }
 
@@ -154,10 +154,10 @@ export default function CooperationRequests() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6 text-slate-200">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-100">
+          <h1 className="text-2xl font-black text-white">
             درخواست‌های همکاری کلینیک
           </h1>
           <p className="mt-2 text-sm text-slate-400">
@@ -169,7 +169,7 @@ export default function CooperationRequests() {
           type="button"
           onClick={() => void fetchRequests()}
           disabled={loading}
-          className="rounded-xl border border-slate-700/80 bg-[#141F35] px-4 py-2.5 text-sm font-semibold text-sky-300 transition hover:border-sky-400/45 hover:bg-[#182540] disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-full border border-[#E2B887]/25 bg-[#171D28] px-5 py-2.5 text-sm font-bold text-[#E2B887] transition hover:border-[#E2B887]/50 hover:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "در حال دریافت..." : "به‌روزرسانی"}
         </button>
@@ -178,7 +178,7 @@ export default function CooperationRequests() {
       {message && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-500/35 bg-emerald-500/12 p-4 text-sm text-emerald-300"
+          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300"
         >
           {message}
         </div>
@@ -187,18 +187,18 @@ export default function CooperationRequests() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
         >
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#141F35] p-8 text-center text-sm text-slate-400 shadow-lg shadow-slate-950/40">
+        <div className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-8 text-center text-sm text-slate-400 shadow-xl shadow-black/25">
           در حال دریافت درخواست‌ها...
         </div>
       ) : requests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-[#141F35] p-8 text-center text-sm text-slate-400 shadow-lg shadow-slate-950/40">
+        <div className="rounded-3xl border border-dashed border-[#2C3545] bg-[#171D28] p-8 text-center text-sm text-slate-400 shadow-xl shadow-black/25">
           هنوز درخواست همکاری ثبت نشده است.
         </div>
       ) : (
@@ -206,11 +206,11 @@ export default function CooperationRequests() {
           {requests.map((request) => (
             <article
               key={request.id}
-              className="rounded-2xl border border-slate-800 bg-[#141F35] p-5 shadow-lg shadow-slate-950/40 transition hover:border-sky-400/35 hover:bg-[#17243D]"
+              className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 transition hover:border-[#E2B887]/35"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-100">
+                  <h2 className="text-lg font-bold text-white">
                     {request.clinic_name}
                   </h2>
 
@@ -220,7 +220,7 @@ export default function CooperationRequests() {
                 </div>
 
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
+                  className={`rounded-full px-3 py-1 text-xs font-bold ${getStatusStyle(
                     request.status,
                   )}`}
                 >
@@ -230,75 +230,73 @@ export default function CooperationRequests() {
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <p className="text-xs text-slate-500">نام مسئول کلینیک</p>
-                  <p className="mt-1 font-semibold text-slate-100">
+                  <p className="text-xs text-slate-400">نام مسئول کلینیک</p>
+                  <p className="mt-1 font-semibold text-white">
                     {request.manager_name}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">
-                    شماره نظام دامپزشکی
-                  </p>
+                  <p className="text-xs text-slate-400">شماره نظام دامپزشکی</p>
                   <p
                     dir="ltr"
-                    className="mt-1 text-right font-semibold text-slate-100"
+                    className="mt-1 text-right font-semibold text-white"
                   >
                     {request.vet_license_number || "ثبت نشده"}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">شماره تماس</p>
+                  <p className="text-xs text-slate-400">شماره تماس</p>
                   <p
                     dir="ltr"
-                    className="mt-1 text-right font-semibold text-slate-100"
+                    className="mt-1 text-right font-semibold text-white"
                   >
                     {request.phone}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">استان</p>
-                  <p className="mt-1 font-semibold text-slate-100">
+                  <p className="text-xs text-slate-400">استان</p>
+                  <p className="mt-1 font-semibold text-white">
                     {request.province || "ثبت نشده"}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">شهر</p>
-                  <p className="mt-1 font-semibold text-slate-100">
+                  <p className="text-xs text-slate-400">شهر</p>
+                  <p className="mt-1 font-semibold text-white">
                     {request.city}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-slate-500">تاریخ ثبت</p>
+                  <p className="text-xs text-slate-400">تاریخ ثبت</p>
                   <p className="mt-1 text-sm font-medium text-slate-300">
                     {new Date(request.created_at).toLocaleDateString("fa-IR")}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xl border border-slate-800 bg-[#0F172A] p-4">
-                <p className="text-xs text-slate-500">آدرس کلینیک</p>
+              <div className="mt-4 rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+                <p className="text-xs text-slate-400">آدرس کلینیک</p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-300">
                   {request.address || "آدرسی ثبت نشده است."}
                 </p>
               </div>
 
               {request.description && (
-                <div className="mt-4 rounded-xl border border-slate-800 bg-[#0F172A] p-4">
-                  <p className="text-xs text-slate-500">توضیحات</p>
+                <div className="mt-4 rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+                  <p className="text-xs text-slate-400">توضیحات</p>
                   <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-300">
                     {request.description}
                   </p>
                 </div>
               )}
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0F172A] p-4">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
                 <div>
-                  <p className="font-semibold text-slate-100">
+                  <p className="font-semibold text-white">
                     پروانه فعالیت کلینیک
                   </p>
                   <p className="mt-1 text-sm text-slate-400">
@@ -313,7 +311,7 @@ export default function CooperationRequests() {
                     type="button"
                     disabled={downloadingId !== null}
                     onClick={() => void handleDownload(request)}
-                    className="rounded-xl border border-sky-400/30 bg-sky-500/12 px-4 py-2.5 text-sm font-semibold text-sky-300 transition hover:border-sky-400/50 hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-full border border-[#E2B887]/30 bg-[#E2B887]/12 px-4 py-2 text-sm font-bold text-[#E2B887] transition hover:bg-[#E2B887]/20 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {downloadingId === request.id
                       ? "در حال دریافت..."
@@ -323,14 +321,12 @@ export default function CooperationRequests() {
               </div>
 
               {request.status === "pending" && (
-                <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-800 pt-4">
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-white/[0.06] pt-4">
                   <button
                     type="button"
                     disabled={processingId !== null}
-                    onClick={() =>
-                      void handleReview(request.id, "approved")
-                    }
-                    className="rounded-xl border border-emerald-400/30 bg-emerald-600/90 px-5 py-2.5 text-sm font-bold text-slate-50 shadow-lg shadow-slate-950/40 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => void handleReview(request.id, "approved")}
+                    className="rounded-full bg-[#E2B887] px-5 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {processingId === request.id
                       ? "در حال پردازش..."
@@ -340,10 +336,8 @@ export default function CooperationRequests() {
                   <button
                     type="button"
                     disabled={processingId !== null}
-                    onClick={() =>
-                      void handleReview(request.id, "rejected")
-                    }
-                    className="rounded-xl border border-red-500/35 bg-red-500/12 px-5 py-2.5 text-sm font-semibold text-red-300 transition hover:border-red-500/50 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => void handleReview(request.id, "rejected")}
+                    className="rounded-full border border-rose-500/30 bg-rose-500/10 px-5 py-2.5 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {processingId === request.id
                       ? "در حال پردازش..."

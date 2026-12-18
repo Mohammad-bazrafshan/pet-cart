@@ -1,46 +1,14 @@
 import { useEffect, useState } from "react";
-import {
-  getAdminUsers,
-  updateAdminUserRole,
-  type AdminUser,
-} from "../../services/AdminService";
-import { useAuth } from "../../context/useAuth";
+import { getAdminUsers, type AdminUser } from "../../services/AdminService";
 
 function AdminUsers() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [changingRoleId, setChangingRoleId] = useState<number | null>(null);
-  const [roleError, setRoleError] = useState("");
 
-  // وضعیت جست‌وجو و فیلتر
   const [search, setSearch] = useState("");
   const [selectedRole, setSelectedRole] = useState("all");
 
-  const { user: currentUser } = useAuth();
-
-  // تغییر نقش کاربر
-  async function handleRoleChange(userId: number, role: string) {
-    try {
-      setChangingRoleId(userId);
-      setRoleError("");
-
-      const updatedUser = await updateAdminUserRole(userId, role);
-
-      setUsers((currentUsers) =>
-        currentUsers.map((user) =>
-          user.id === updatedUser.id ? updatedUser : user,
-        ),
-      );
-    } catch (error) {
-      console.error(error);
-      setRoleError("تغییر نقش کاربر با خطا مواجه شد.");
-    } finally {
-      setChangingRoleId(null);
-    }
-  }
-
-  // دریافت کاربران از بک‌اند
   useEffect(() => {
     async function loadUsers() {
       try {
@@ -57,7 +25,6 @@ function AdminUsers() {
     loadUsers();
   }, []);
 
-  // جست‌وجو و فیلتر کاربران
   const filteredUsers = users.filter((user) => {
     const searchValue = search.trim().toLowerCase();
 
@@ -70,23 +37,22 @@ function AdminUsers() {
     return matchesSearch && matchesRole;
   });
 
-  // نمایش وضعیت بارگذاری
   if (loading) {
     return (
-      <div className="rounded-xl bg-white p-6">
-        <p className="text-gray-500">در حال دریافت کاربران...</p>
+      <div className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6">
+        <p className="text-sm text-slate-400">در حال دریافت کاربران...</p>
       </div>
     );
   }
 
-  // نمایش خطای دریافت اطلاعات
   if (error) {
     return (
-      <div className="rounded-xl bg-red-50 p-6">
-        <p className="text-red-600">{error}</p>
+      <div className="rounded-3xl border border-rose-500/30 bg-rose-500/10 p-6">
+        <p className="text-sm text-rose-300">{error}</p>
       </div>
     );
   }
+
   function getRoleLabel(role: string) {
     const roles: Record<string, string> = {
       owner: "مالک حیوان",
@@ -98,25 +64,23 @@ function AdminUsers() {
 
     return roles[role] ?? role;
   }
-  return (
-    <div>
-      {/* عنوان صفحه */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-800">مدیریت کاربران</h2>
 
-        <p className="mt-1 text-sm text-gray-500">
+  return (
+    <div dir="rtl" className="text-[#F4EFE6]">
+      <div className="mb-6">
+        <h2 className="text-2xl font-black text-white">مدیریت کاربران</h2>
+
+        <p className="mt-1 text-sm text-slate-400">
           لیست کاربران ثبت‌نام‌شده در پت‌کارت
         </p>
       </div>
 
-      {/* بخش جست‌وجو و فیلتر */}
-      <div className="mb-6 rounded-xl bg-white p-5 shadow-sm">
+      <div className="mb-6 rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* جست‌وجو */}
           <div>
             <label
               htmlFor="user-search"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               جست‌وجوی کاربر
             </label>
@@ -127,15 +91,14 @@ function AdminUsers() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="نام یا ایمیل کاربر را وارد کنید..."
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
             />
           </div>
 
-          {/* فیلتر نقش */}
           <div>
             <label
               htmlFor="role-filter"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               فیلتر بر اساس نقش
             </label>
@@ -144,7 +107,7 @@ function AdminUsers() {
               id="role-filter"
               value={selectedRole}
               onChange={(event) => setSelectedRole(event.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15"
             >
               <option value="all">همه کاربران</option>
               <option value="owner">مالک حیوان</option>
@@ -156,14 +119,11 @@ function AdminUsers() {
           </div>
         </div>
 
-        {/* تعداد نتایج و پاک کردن فیلترها */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-          <p className="text-sm text-gray-600">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+          <p className="text-sm text-slate-400">
             نمایش{" "}
-            <span className="font-bold text-gray-800">
-              {filteredUsers.length}
-            </span>{" "}
-            از <span className="font-bold text-gray-800">{users.length}</span>{" "}
+            <span className="font-bold text-white">{filteredUsers.length}</span>{" "}
+            از <span className="font-bold text-white">{users.length}</span>{" "}
             کاربر
           </p>
 
@@ -174,39 +134,31 @@ function AdminUsers() {
               setSelectedRole("all");
             }}
             disabled={search === "" && selectedRole === "all"}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+            className="rounded-xl px-3 py-2 text-sm font-semibold text-[#E2B887] transition hover:bg-[#E2B887]/10 disabled:cursor-not-allowed disabled:text-slate-600 disabled:hover:bg-transparent"
           >
             پاک کردن فیلترها
           </button>
         </div>
       </div>
 
-      {/* پیام خطای تغییر نقش */}
-      {roleError && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
-          {roleError}
-        </div>
-      )}
-
-      {/* جدول کاربران */}
-      <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/25">
         <div className="overflow-x-auto">
           <table className="w-full text-right">
-            <thead className="border-b border-gray-200 bg-gray-50">
+            <thead className="border-b border-white/[0.06] bg-[#12161E]">
               <tr>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   نام
                 </th>
 
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   ایمیل
                 </th>
 
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   نقش
                 </th>
 
-                <th className="px-6 py-4 text-sm font-semibold text-gray-700">
+                <th className="px-6 py-4 text-xs font-bold text-slate-400">
                   تاریخ ثبت‌نام
                 </th>
               </tr>
@@ -217,40 +169,23 @@ function AdminUsers() {
                 filteredUsers.map((user) => (
                   <tr
                     key={user.id}
-                    className="border-b border-gray-100 last:border-0 hover:bg-gray-50"
+                    className="border-b border-white/[0.06] last:border-0 transition hover:bg-white/[0.02]"
                   >
-                    <td className="px-6 py-4 text-sm text-gray-800">
+                    <td className="px-6 py-4 text-sm font-semibold text-white">
                       {user.name}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-slate-300">
                       {user.email}
                     </td>
 
                     <td className="px-6 py-4">
-                      {currentUser?.id === user.id ? (
-                        <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
-                          {getRoleLabel(user.role)}
-                        </span>
-                      ) : (
-                        <select
-                          value={user.role}
-                          disabled={changingRoleId === user.id}
-                          onChange={(event) =>
-                            handleRoleChange(user.id, event.target.value)
-                          }
-                          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 disabled:opacity-50"
-                        >
-                          <option value="owner">مالک حیوان</option>
-                          <option value="veterinarian">دامپزشک</option>
-                          <option value="trainer">ترینر</option>
-                          <option value="walker">واکر</option>
-                          <option value="admin">مدیر</option>
-                        </select>
-                      )}
+                      <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-bold text-[#E2B887]">
+                        {getRoleLabel(user.role)}
+                      </span>
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-slate-400">
                       {new Date(user.created_at).toLocaleDateString("fa-IR")}
                     </td>
                   </tr>
@@ -259,7 +194,7 @@ function AdminUsers() {
                 <tr>
                   <td
                     colSpan={4}
-                    className="px-6 py-12 text-center text-sm text-gray-500"
+                    className="px-6 py-12 text-center text-sm text-slate-400"
                   >
                     کاربری با این مشخصات پیدا نشد.
                   </td>

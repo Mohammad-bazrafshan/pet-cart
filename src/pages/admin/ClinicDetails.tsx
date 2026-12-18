@@ -13,9 +13,9 @@ function ClinicDetails() {
   const navigate = useNavigate();
 
   const [clinic, setClinic] = useState<AdminClinicDetails | null>(null);
-  const [veterinarians, setVeterinarians] = useState<
-    AvailableVeterinarian[]
-  >([]);
+  const [veterinarians, setVeterinarians] = useState<AvailableVeterinarian[]>(
+    [],
+  );
 
   const [selectedVeterinarian, setSelectedVeterinarian] = useState("");
   const [specialty, setSpecialty] = useState("");
@@ -51,7 +51,7 @@ function ClinicDetails() {
       await assignVeterinarianToClinic(
         Number(id),
         Number(selectedVeterinarian),
-        specialty.trim()
+        specialty.trim(),
       );
 
       const [clinicData, veterinariansData] = await Promise.all([
@@ -101,15 +101,16 @@ function ClinicDetails() {
 
   if (loading) {
     return (
-      <div className="py-10 text-center text-gray-500">
-        در حال دریافت اطلاعات کلینیک...
+      <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 text-slate-300">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#E2B887]/20 border-t-[#E2B887]" />
+        <p className="text-sm font-medium">در حال دریافت اطلاعات کلینیک...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="rounded-lg bg-red-50 p-4 text-red-600">
+      <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
         {error}
       </div>
     );
@@ -117,30 +118,31 @@ function ClinicDetails() {
 
   if (!clinic) {
     return (
-      <div className="rounded-lg bg-yellow-50 p-4 text-yellow-700">
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
         کلینیک پیدا نشد.
       </div>
     );
   }
 
+  const inputClass =
+    "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
+
   return (
-    <div className="space-y-6">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       {/* عنوان و دکمه‌های صفحه */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <button
             type="button"
             onClick={() => navigate("/admin/clinics")}
-            className="mb-3 text-sm font-medium text-blue-600 hover:text-blue-800"
+            className="mb-3 text-sm font-semibold text-[#E2B887] transition hover:underline"
           >
             ← بازگشت به کلینیک‌ها
           </button>
 
-          <h2 className="text-2xl font-bold text-gray-800">
-            {clinic.name}
-          </h2>
+          <h2 className="text-2xl font-black text-white">{clinic.name}</h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-slate-400">
             جزئیات کلینیک و مدیریت دامپزشکان
           </p>
         </div>
@@ -151,7 +153,7 @@ function ClinicDetails() {
             onClick={() =>
               navigate(`/admin/veterinarians/new?clinicId=${clinic.id}`)
             }
-            className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700"
+            className="rounded-full bg-[#E2B887] px-5 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E]"
           >
             + ثبت دامپزشک جدید
           </button>
@@ -159,7 +161,7 @@ function ClinicDetails() {
           <button
             type="button"
             onClick={() => navigate(`/admin/clinics/${clinic.id}/edit`)}
-            className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-amber-600"
+            className="rounded-full border border-amber-400/30 bg-amber-500/15 px-5 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/25"
           >
             ویرایش کلینیک
           </button>
@@ -167,36 +169,32 @@ function ClinicDetails() {
       </div>
 
       {/* اطلاعات کلینیک */}
-      <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h3 className="mb-4 text-lg font-bold text-gray-800">
-          اطلاعات کلینیک
-        </h3>
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6 shadow-xl shadow-black/25">
+        <h3 className="mb-4 text-lg font-bold text-white">اطلاعات کلینیک</h3>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <p className="text-sm text-gray-500">نام کلینیک</p>
-            <p className="mt-1 font-medium text-gray-800">
-              {clinic.name}
-            </p>
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">نام کلینیک</p>
+            <p className="mt-1 font-bold text-white">{clinic.name}</p>
           </div>
 
-          <div>
-            <p className="text-sm text-gray-500">شماره تماس</p>
-            <p className="mt-1 font-medium text-gray-800">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">شماره تماس</p>
+            <p className="mt-1 font-bold text-white">
               {clinic.phone || "ثبت نشده"}
             </p>
           </div>
 
-          <div>
-            <p className="text-sm text-gray-500">آدرس</p>
-            <p className="mt-1 font-medium text-gray-800">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">آدرس</p>
+            <p className="mt-1 font-bold text-white">
               {clinic.address || "ثبت نشده"}
             </p>
           </div>
 
-          <div>
-            <p className="text-sm text-gray-500">توضیحات</p>
-            <p className="mt-1 font-medium text-gray-800">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#12161E] p-4">
+            <p className="text-xs text-slate-400">توضیحات</p>
+            <p className="mt-1 font-bold text-white">
               {clinic.description || "توضیحی ثبت نشده"}
             </p>
           </div>
@@ -204,8 +202,8 @@ function ClinicDetails() {
       </section>
 
       {/* اتصال دامپزشک دارای حساب کاربری */}
-      <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h3 className="mb-4 text-lg font-bold text-gray-800">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6 shadow-xl shadow-black/25">
+        <h3 className="mb-4 text-lg font-bold text-white">
           اتصال دامپزشک دارای حساب کاربری
         </h3>
 
@@ -213,7 +211,7 @@ function ClinicDetails() {
           <div>
             <label
               htmlFor="veterinarian"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               دامپزشک
             </label>
@@ -221,11 +219,9 @@ function ClinicDetails() {
             <select
               id="veterinarian"
               value={selectedVeterinarian}
-              onChange={(event) =>
-                setSelectedVeterinarian(event.target.value)
-              }
+              onChange={(event) => setSelectedVeterinarian(event.target.value)}
               disabled={loadingVeterinarians}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className={inputClass}
             >
               <option value="">
                 {loadingVeterinarians
@@ -244,7 +240,7 @@ function ClinicDetails() {
           <div>
             <label
               htmlFor="specialty"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-semibold text-slate-300"
             >
               تخصص
             </label>
@@ -255,7 +251,7 @@ function ClinicDetails() {
               value={specialty}
               onChange={(event) => setSpecialty(event.target.value)}
               placeholder="مثلاً حیوانات خانگی"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className={inputClass}
             />
           </div>
         </div>
@@ -263,7 +259,7 @@ function ClinicDetails() {
         {formError && (
           <p
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600"
+            className="mt-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300"
           >
             {formError}
           </p>
@@ -273,33 +269,31 @@ function ClinicDetails() {
           type="button"
           onClick={handleAssignVeterinarian}
           disabled={submitting || loadingVeterinarians}
-          className="mt-4 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-5 rounded-full bg-[#E2B887] px-6 py-2.5 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? "در حال اتصال..." : "اتصال به کلینیک"}
         </button>
       </section>
 
       {/* دامپزشکان کلینیک */}
-      <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <section className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6 shadow-xl shadow-black/25">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-gray-800">
-            دامپزشکان کلینیک
-          </h3>
+          <h3 className="text-lg font-bold text-white">دامپزشکان کلینیک</h3>
 
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+          <span className="rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3 py-1 text-xs font-bold text-[#E2B887]">
             {clinic.veterinarians.length} دامپزشک
           </span>
         </div>
 
         {clinic.veterinarians.length === 0 ? (
-          <div className="rounded-lg bg-gray-50 p-6 text-center text-gray-500">
+          <div className="rounded-2xl border border-dashed border-[#2C3545] bg-[#12161E] p-6 text-center text-sm text-slate-400">
             هنوز دامپزشکی به این کلینیک اضافه نشده است.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-right">
               <thead>
-                <tr className="border-b border-gray-200 text-sm text-gray-500">
+                <tr className="border-b border-white/[0.06] text-xs font-semibold text-slate-400">
                   <th className="px-4 py-3">نام</th>
                   <th className="px-4 py-3">ایمیل</th>
                   <th className="px-4 py-3">تخصص</th>
@@ -310,17 +304,17 @@ function ClinicDetails() {
                 {clinic.veterinarians.map((vet) => (
                   <tr
                     key={vet.id}
-                    className="border-b border-gray-100 last:border-0"
+                    className="border-b border-white/[0.06] last:border-0"
                   >
-                    <td className="px-4 py-4 font-medium text-gray-800">
+                    <td className="px-4 py-4 font-semibold text-white">
                       {vet.name}
                     </td>
 
-                    <td className="px-4 py-4 text-gray-600">
+                    <td className="px-4 py-4 text-sm text-slate-300">
                       {vet.email || "حساب کاربری ندارد"}
                     </td>
 
-                    <td className="px-4 py-4 text-gray-600">
+                    <td className="px-4 py-4 text-sm text-slate-300">
                       {vet.specialty || "ثبت نشده"}
                     </td>
                   </tr>

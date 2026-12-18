@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   getClinicAppointments,
@@ -8,23 +7,23 @@ import {
 const statusConfig = {
   pending: {
     label: "در انتظار تأیید",
-    className: "bg-amber-50 text-amber-800 ring-amber-200",
-    dot: "bg-amber-500",
+    className: "bg-amber-500/15 text-amber-300 ring-amber-400/25",
+    dot: "bg-amber-400",
   },
   confirmed: {
     label: "تأیید شده",
-    className: "bg-blue-50 text-blue-800 ring-blue-200",
-    dot: "bg-blue-600",
+    className: "bg-[#E2B887]/15 text-[#E2B887] ring-[#E2B887]/30",
+    dot: "bg-[#E2B887]",
   },
   completed: {
     label: "تکمیل شده",
-    className: "bg-indigo-50 text-indigo-800 ring-indigo-200",
-    dot: "bg-indigo-600",
+    className: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/25",
+    dot: "bg-emerald-400",
   },
   cancelled: {
     label: "لغو شده",
-    className: "bg-red-50 text-red-800 ring-red-200",
-    dot: "bg-red-500",
+    className: "bg-rose-500/15 text-rose-300 ring-rose-400/25",
+    dot: "bg-rose-400",
   },
 };
 
@@ -81,21 +80,21 @@ function Dashboard() {
       count: confirmedCount,
       description: "نوبت‌های تأییدشده",
       icon: "✓",
-      color: "blue",
+      color: "gold",
     },
     {
       title: "تکمیل شده",
       count: completedCount,
       description: "ویزیت‌های انجام‌شده",
       icon: "▣",
-      color: "indigo",
+      color: "emerald",
     },
     {
       title: "لغو شده",
       count: cancelledCount,
       description: "نوبت‌های لغوشده",
       icon: "×",
-      color: "red",
+      color: "rose",
     },
   ];
 
@@ -105,8 +104,8 @@ function Dashboard() {
         dir="rtl"
         className="flex min-h-[360px] flex-col items-center justify-center gap-4"
       >
-        <div className="h-11 w-11 animate-spin rounded-full border-4 border-blue-100 border-t-blue-700" />
-        <p className="text-sm font-semibold text-slate-600">
+        <div className="h-11 w-11 animate-spin rounded-full border-4 border-[#E2B887]/20 border-t-[#E2B887]" />
+        <p className="text-sm font-semibold text-slate-300">
           در حال دریافت اطلاعات داشبورد...
         </p>
       </div>
@@ -114,30 +113,30 @@ function Dashboard() {
   }
 
   return (
-    <div dir="rtl" className="space-y-7">
+    <div dir="rtl" className="space-y-7 text-[#F4EFE6]">
       {/* Page heading */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-l from-blue-950 via-blue-800 to-blue-700 px-6 py-7 text-white shadow-lg shadow-blue-950/10 sm:px-8">
+      <section className="relative overflow-hidden rounded-[2rem] bg-[#F7F3EB] px-6 py-7 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:px-8">
         <div className="relative z-10">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-blue-50">
+          <span className="inline-flex items-center rounded-full border border-[#D6CEC0] bg-[#EFE9DD] px-3.5 py-1 text-xs font-extrabold text-[#8B6F4E]">
             نمای کلی کلینیک
           </span>
 
-          <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-black text-[#1F1C18] sm:text-3xl">
             داشبورد کلینیک
           </h1>
 
-          <p className="mt-2 max-w-xl text-sm leading-7 text-blue-100 sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-7 text-[#6B6359] sm:text-base">
             وضعیت نوبت‌ها را بررسی کنید و از آخرین فعالیت‌های کلینیک مطلع شوید.
           </p>
         </div>
 
         <div
           aria-hidden="true"
-          className="absolute -left-8 -top-12 h-44 w-44 rounded-full border-[24px] border-white/5"
+          className="absolute -left-8 -top-12 h-44 w-44 rounded-full border-[24px] border-[#D6CEC0]/40"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-16 left-32 h-40 w-40 rounded-full bg-white/5"
+          className="absolute -bottom-16 left-32 h-40 w-40 rounded-full bg-[#D6CEC0]/25"
         />
       </section>
 
@@ -145,14 +144,14 @@ function Dashboard() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm font-medium text-red-800">{error}</p>
+          <p className="text-sm font-medium text-rose-300">{error}</p>
 
           <button
             type="button"
             onClick={loadData}
-            className="w-fit rounded-lg bg-red-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2"
+            className="w-fit rounded-full bg-rose-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-400/50"
           >
             تلاش مجدد
           </button>
@@ -162,10 +161,10 @@ function Dashboard() {
       {/* Statistics */}
       <section>
         <div className="mb-4">
-          <h2 className="text-lg font-extrabold text-slate-900">
+          <h2 className="text-lg font-extrabold text-white">
             آمار نوبت‌ها
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             خلاصه‌ای از وضعیت نوبت‌های ثبت‌شده
           </p>
         </div>
@@ -174,28 +173,28 @@ function Dashboard() {
           {statistics.map((item) => {
             const colors = {
               amber: {
-                icon: "bg-amber-100 text-amber-800",
-                border: "border-amber-200",
-                number: "text-amber-800",
-                accent: "bg-amber-500",
+                icon: "bg-amber-500/15 text-amber-300",
+                border: "border-amber-400/20",
+                number: "text-amber-300",
+                accent: "bg-amber-400",
               },
-              blue: {
-                icon: "bg-blue-100 text-blue-800",
-                border: "border-blue-200",
-                number: "text-blue-800",
-                accent: "bg-blue-600",
+              gold: {
+                icon: "bg-[#E2B887]/15 text-[#E2B887]",
+                border: "border-[#E2B887]/25",
+                number: "text-[#E2B887]",
+                accent: "bg-[#E2B887]",
               },
-              indigo: {
-                icon: "bg-indigo-100 text-indigo-800",
-                border: "border-indigo-200",
-                number: "text-indigo-800",
-                accent: "bg-indigo-600",
+              emerald: {
+                icon: "bg-emerald-500/15 text-emerald-300",
+                border: "border-emerald-400/20",
+                number: "text-emerald-300",
+                accent: "bg-emerald-400",
               },
-              red: {
-                icon: "bg-red-100 text-red-800",
-                border: "border-red-200",
-                number: "text-red-800",
-                accent: "bg-red-500",
+              rose: {
+                icon: "bg-rose-500/15 text-rose-300",
+                border: "border-rose-400/20",
+                number: "text-rose-300",
+                accent: "bg-rose-400",
               },
             };
 
@@ -204,16 +203,16 @@ function Dashboard() {
             return (
               <article
                 key={item.title}
-                className={`relative overflow-hidden rounded-2xl border ${style.border} bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md`}
+                className={`relative overflow-hidden rounded-3xl border ${style.border} bg-[#171D28] p-5 shadow-xl shadow-black/25 transition duration-200 hover:-translate-y-1`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-slate-700">
+                    <p className="text-sm font-bold text-slate-300">
                       {item.title}
                     </p>
 
                     <p
-                      className={`mt-4 text-4xl font-extrabold tabular-nums ${style.number}`}
+                      className={`mt-4 text-4xl font-black tabular-nums ${style.number}`}
                     >
                       {item.count}
                     </p>
@@ -227,7 +226,7 @@ function Dashboard() {
                   </div>
                 </div>
 
-                <p className="mt-3 text-xs font-medium text-slate-600">
+                <p className="mt-3 text-xs font-medium text-slate-400">
                   {item.description}
                 </p>
 
@@ -241,38 +240,38 @@ function Dashboard() {
       </section>
 
       {/* Recent appointments */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-col gap-2 border-b border-slate-200 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="overflow-hidden rounded-3xl border border-white/[0.06] bg-[#171D28] shadow-xl shadow-black/25">
+        <div className="flex flex-col gap-2 border-b border-white/[0.06] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">
+            <h2 className="text-lg font-extrabold text-white">
               آخرین نوبت‌ها
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-400">
               {appointments.length === 0
                 ? "هنوز نوبتی ثبت نشده است"
                 : `${appointments.length} نوبت در اطلاعات دریافتی`}
             </p>
           </div>
 
-          <span className="w-fit rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-800">
+          <span className="w-fit rounded-full border border-[#E2B887]/25 bg-[#E2B887]/12 px-3.5 py-1.5 text-xs font-bold text-[#E2B887]">
             نمایش ۵ نوبت اخیر
           </span>
         </div>
 
         {appointments.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-3xl text-blue-700">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-3xl text-[#E2B887]">
               ▦
             </div>
-            <h3 className="mt-4 font-bold text-slate-800">
+            <h3 className="mt-4 font-bold text-white">
               نوبتی برای نمایش وجود ندارد
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-400">
               با ثبت نوبت جدید، اطلاعات آن در این قسمت نمایش داده می‌شود.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-white/[0.06]">
             {appointments.slice(0, 5).map((appointment) => {
               const status =
                 statusConfig[
@@ -282,26 +281,26 @@ function Dashboard() {
               return (
                 <article
                   key={appointment.id}
-                  className="flex flex-col gap-4 px-5 py-5 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                  className="flex flex-col gap-4 px-5 py-5 transition hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between sm:px-6"
                 >
                   <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-xl text-blue-800">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#E2B887]/20 bg-[#E2B887]/12 text-xl">
                       🐾
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="truncate font-extrabold text-slate-900">
+                      <h3 className="truncate font-extrabold text-white">
                         {appointment.pet_name || "نامشخص"}
                       </h3>
 
-                      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-slate-600">
+                      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-slate-300">
                         <span>{appointment.appointment_date}</span>
-                        <span className="text-slate-400">|</span>
+                        <span className="text-slate-600">|</span>
                         <span>{appointment.appointment_time}</span>
                       </p>
 
                       {appointment.description && (
-                        <p className="mt-2 break-words text-sm leading-6 text-slate-600">
+                        <p className="mt-2 break-words text-sm leading-6 text-slate-400">
                           {appointment.description}
                         </p>
                       )}
@@ -319,7 +318,7 @@ function Dashboard() {
                         {status.label}
                       </span>
                     ) : (
-                      <span className="inline-flex rounded-full bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 ring-1 ring-inset ring-slate-200">
+                      <span className="inline-flex rounded-full bg-white/[0.06] px-3 py-2 text-xs font-bold text-slate-300 ring-1 ring-inset ring-white/10">
                         وضعیت نامشخص
                       </span>
                     )}

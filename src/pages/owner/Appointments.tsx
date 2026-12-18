@@ -1,8 +1,9 @@
-
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   MapPin,
   PawPrint,
@@ -10,10 +11,11 @@ import {
   RefreshCw,
   Stethoscope,
   X,
+  Ticket,
 } from "lucide-react";
 import { isAxiosError } from "axios";
 import { getCities, getProvincesList } from "@code-plate/iran-cities";
-
+import { useNavigate } from "react-router-dom";
 import {
   createAppointment,
   getAppointments,
@@ -41,40 +43,10 @@ interface Veterinarian {
 
 function getTodayGregorianDate() {
   const today = new Date();
-
   const year = today.getFullYear();
   const month = String(today.getMonth() + 1).padStart(2, "0");
   const day = String(today.getDate()).padStart(2, "0");
-
   return `${year}-${month}-${day}`;
-}
-
-function getAppointmentStatus(status: Appointment["status"]) {
-  switch (status) {
-    case "pending":
-      return {
-        label: "در انتظار تأیید",
-        className: "border-amber-200 bg-amber-50 text-amber-700",
-      };
-
-    case "confirmed":
-      return {
-        label: "تأیید شده",
-        className: "border-emerald-200 bg-emerald-50 text-emerald-700",
-      };
-
-    case "completed":
-      return {
-        label: "انجام شده",
-        className: "border-blue-200 bg-blue-50 text-blue-700",
-      };
-
-    default:
-      return {
-        label: "لغو شده",
-        className: "border-red-200 bg-red-50 text-red-700",
-      };
-  }
 }
 
 function formatAppointmentDate(date: string) {
@@ -88,7 +60,37 @@ function formatAppointmentDate(date: string) {
   );
 }
 
+function getStatusMeta(status: Appointment["status"]) {
+  switch (status) {
+    case "pending":
+      return {
+        label: "در انتظار تأیید",
+        badge: "bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]",
+        strip: "bg-[#F59E0B]",
+      };
+    case "confirmed":
+      return {
+        label: "تأیید شده",
+        badge: "bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]",
+        strip: "bg-[#10B981]",
+      };
+    case "completed":
+      return {
+        label: "انجام شده",
+        badge: "bg-[#E0E7FF] text-[#3730A3] border-[#C7D2FE]",
+        strip: "bg-[#6366F1]",
+      };
+    default:
+      return {
+        label: "لغو شده",
+        badge: "bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3]",
+        strip: "bg-[#F43F5E]",
+      };
+  }
+}
+
 function Appointments() {
+  const navigate = useNavigate();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [pets, setPets] = useState<Pet[]>([]);
   const [clinics, setClinics] = useState<Clinic[]>([]);
@@ -96,6 +98,10 @@ function Appointments() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // حالت ویزارد رزرو در دراور
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
 
   const [form, setForm] = useState<CreateAppointmentData>({
     pet_id: 0,
@@ -123,9 +129,7 @@ function Appointments() {
   const selectedProvinceData = provinces.find(
     (province) => province.en === selectedProvince,
   );
-
   const cities = selectedProvince ? getCities(selectedProvince) : [];
-
   const selectedCityData = cities.find((city) => city.en === selectedCity);
 
   const filteredClinics = clinics.filter(
@@ -142,26 +146,18 @@ function Appointments() {
     const totalMinutes = 9 * 60 + index * 30;
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
-
     return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
       2,
       "0",
     )}`;
   });
 
-  const inputClass =
-    "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
-
-  const labelClass = "mb-2 block text-sm font-semibold text-slate-700";
-
   useEffect(() => {
     let cancelled = false;
-
     const loadData = async () => {
       try {
         setLoading(true);
         setError("");
-
         const [appointmentsData, petsData, clinicsResponse, vetsResponse] =
           await Promise.all([
             getAppointments(),
@@ -171,26 +167,18 @@ function Appointments() {
           ]);
 
         if (cancelled) return;
-
         setAppointments(appointmentsData);
         setPets(petsData);
         setClinics(clinicsResponse.data);
         setVeterinarians(vetsResponse.data);
       } catch (err) {
         console.error(err);
-
-        if (!cancelled) {
-          setError("دریافت اطلاعات با خطا مواجه شد.");
-        }
+        if (!cancelled) setError("دریافت اطلاعات با خطا مواجه شد.");
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled) setLoading(false);
       }
     };
-
     void loadData();
-
     return () => {
       cancelled = true;
     };
@@ -205,133 +193,66 @@ function Appointments() {
     }
 
     let cancelled = false;
-
     const loadAvailability = async () => {
       try {
         setAvailabilityLoading(true);
         setAvailabilityError("");
-
-        const response = await api.get<{
-          occupied_times: string[];
-        }>("/appointments/availability", {
-          params: {
-            veterinarian_id: form.veterinarian_id,
-            date: form.appointment_date,
+        const response = await api.get<{ occupied_times: string[] }>(
+          "/appointments/availability",
+          {
+            params: {
+              veterinarian_id: form.veterinarian_id,
+              date: form.appointment_date,
+            },
           },
-        });
-
-        if (!cancelled) {
-          setOccupiedTimes(response.data.occupied_times);
-        }
+        );
+        if (!cancelled) setOccupiedTimes(response.data.occupied_times);
       } catch (err) {
         console.error(err);
-
         if (!cancelled) {
           setOccupiedTimes([]);
           setAvailabilityError("دریافت ساعت‌های رزرو با خطا مواجه شد.");
         }
       } finally {
-        if (!cancelled) {
-          setAvailabilityLoading(false);
-        }
+        if (!cancelled) setAvailabilityLoading(false);
       }
     };
 
     void loadAvailability();
-
     return () => {
       cancelled = true;
     };
   }, [form.veterinarian_id, form.appointment_date]);
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-
-    setForm((current) => ({
-      ...current,
-      [name]:
-        name === "pet_id" ||
-        name === "clinic_id" ||
-        name === "veterinarian_id"
-          ? Number(value)
-          : value,
-      ...(name === "veterinarian_id" || name === "appointment_date"
-        ? { appointment_time: "" }
-        : {}),
-    }));
-
-    setSubmitError("");
-    setSubmitSuccess("");
-  };
-
-  const handleAppointmentDateChange = (date: string) => {
-    setForm((current) => ({
-      ...current,
-      appointment_date: date,
-      appointment_time: "",
-    }));
-
-    setOccupiedTimes([]);
-    setSubmitError("");
-    setSubmitSuccess("");
-  };
-
   const handleProvinceChange = (value: string) => {
     setSelectedProvince(value);
     setSelectedCity("");
-
     setForm((current) => ({
       ...current,
       clinic_id: 0,
       veterinarian_id: 0,
       appointment_time: "",
     }));
-
     setOccupiedTimes([]);
     setAvailabilityError("");
     setSubmitError("");
-    setSubmitSuccess("");
   };
 
   const handleCityChange = (value: string) => {
     setSelectedCity(value);
-
     setForm((current) => ({
       ...current,
       clinic_id: 0,
       veterinarian_id: 0,
       appointment_time: "",
     }));
-
     setOccupiedTimes([]);
     setAvailabilityError("");
     setSubmitError("");
-    setSubmitSuccess("");
-  };
-
-  const handleClinicChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const clinicId = Number(e.target.value);
-
-    setForm((current) => ({
-      ...current,
-      clinic_id: clinicId,
-      veterinarian_id: 0,
-      appointment_time: "",
-    }));
-
-    setOccupiedTimes([]);
-    setAvailabilityError("");
-    setSubmitError("");
-    setSubmitSuccess("");
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setSubmitError("");
     setSubmitSuccess("");
 
@@ -344,51 +265,43 @@ function Appointments() {
       !form.appointment_date ||
       !form.appointment_time
     ) {
-      setSubmitError("لطفاً تمام فیلدهای الزامی را تکمیل کن.");
+      setSubmitError("لطفاً تمام مراحل رزرو را کامل کن.");
       return;
     }
 
     if (form.appointment_date < today) {
-      setSubmitError("برای نوبت‌گیری باید تاریخ امروز یا روزهای آینده را انتخاب کنی.");
-      return;
-    }
-
-    if (availabilityError) {
-      setSubmitError("ابتدا ساعت‌های رزروشده را دوباره بررسی کن.");
+      setSubmitError("تاریخ انتخابی باید امروز یا روزهای آینده باشد.");
       return;
     }
 
     if (occupiedTimes.includes(form.appointment_time)) {
-      setSubmitError("این ساعت قبلاً رزرو شده است. لطفاً ساعت دیگری انتخاب کن.");
+      setSubmitError("این ساعت قبلاً رزرو شده است.");
       setForm((current) => ({ ...current, appointment_time: "" }));
       return;
     }
-
     try {
       setSubmitLoading(true);
+      const created = await createAppointment(form);
 
-      const newAppointment = await createAppointment(form);
+      const selectedPet = pets.find((p) => p.id === form.pet_id);
+      const selectedClinic = clinics.find((c) => c.id === form.clinic_id);
+      const selectedVet = veterinarians.find(
+        (v) => v.id === form.veterinarian_id,
+      );
 
-      setAppointments((current) => [newAppointment, ...current]);
-
-      setSubmitSuccess("نوبت با موفقیت ثبت شد.");
-
-      setForm({
-        pet_id: 0,
-        clinic_id: 0,
-        veterinarian_id: 0,
-        appointment_date: "",
-        appointment_time: "",
-        description: "",
+      navigate("/dashboard/appointments/pending", {
+        replace: true,
+        state: {
+          appointmentId: created?.id,
+          petName: selectedPet?.name ?? "حیوان خانگی",
+          clinicName: selectedClinic?.name ?? "کلینیک دامپزشکی",
+          veterinarianName: selectedVet?.name ?? "دامپزشک",
+          date: form.appointment_date,
+          time: form.appointment_time,
+        },
       });
-
-      setSelectedProvince("");
-      setSelectedCity("");
-      setOccupiedTimes([]);
-      setAvailabilityError("");
     } catch (err) {
       console.error(err);
-
       if (
         isAxiosError<{ message?: string }>(err) &&
         err.response?.data?.message
@@ -406,12 +319,7 @@ function Appointments() {
     try {
       setSubmitError("");
       setSubmitSuccess("");
-
-      const updatedAppointment = await updateAppointmentStatus(
-        id,
-        "cancelled",
-      );
-
+      const updatedAppointment = await updateAppointmentStatus(id, "cancelled");
       setAppointments((current) =>
         current.map((appointment) =>
           appointment.id === id
@@ -419,11 +327,9 @@ function Appointments() {
             : appointment,
         ),
       );
-
       setSubmitSuccess("نوبت با موفقیت لغو شد.");
     } catch (err) {
       console.error(err);
-
       if (
         isAxiosError<{ message?: string }>(err) &&
         err.response?.data?.message
@@ -435,17 +341,26 @@ function Appointments() {
     }
   };
 
+  const upcomingAppointment = appointments.find(
+    (a) => a.status === "confirmed" || a.status === "pending",
+  );
+
+  const otherAppointments = upcomingAppointment
+    ? appointments.filter((a) => a.id !== upcomingAppointment.id)
+    : appointments;
+
+  const inputClass =
+    "w-full rounded-2xl border border-[#2C3545] bg-[#171D28] px-4 py-3.5 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15 disabled:opacity-40";
+
   if (loading) {
     return (
       <div
         dir="rtl"
-        className="flex min-h-[50vh] items-center justify-center"
+        className="flex min-h-[55vh] items-center justify-center rounded-[2rem] bg-[#12161E] p-8"
       >
-        <div className="flex flex-col items-center gap-4 rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
-          <RefreshCw className="h-8 w-8 animate-spin text-blue-600" />
-          <p className="text-sm text-slate-500">
-            در حال دریافت اطلاعات نوبت‌ها...
-          </p>
+        <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm text-[#E2B887]">
+          <RefreshCw className="h-4 w-4 animate-spin" />
+          در حال باز کردن پاسپورت نوبت‌ها...
         </div>
       </div>
     );
@@ -455,518 +370,580 @@ function Appointments() {
     return (
       <div
         dir="rtl"
-        className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-[2rem] bg-[#12161E] p-8 text-center text-[#F4EFE6]"
       >
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
-            <X size={22} />
-          </div>
-
-          <div>
-            <h2 className="font-bold text-slate-800">
-              دریافت اطلاعات ناموفق بود
-            </h2>
-            <p className="mt-2 text-sm text-red-600">{error}</p>
-
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              <RefreshCw size={16} />
-              تلاش مجدد
-            </button>
-          </div>
-        </div>
+        <p className="text-rose-400">{error}</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-4 rounded-full bg-[#E2B887] px-6 py-2.5 text-sm font-bold text-[#1A1612]"
+        >
+          تلاش مجدد
+        </button>
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="mx-auto w-full max-w-7xl space-y-8">
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-blue-800 via-blue-700 to-sky-500 p-6 text-white shadow-lg shadow-blue-100 sm:p-8">
-        <div className="pointer-events-none absolute -left-12 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/3 h-48 w-48 rounded-full bg-sky-300/20 blur-2xl" />
-
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-50">
-              <Stethoscope size={15} />
-              مدیریت خدمات دامپزشکی
-            </div>
-
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              نوبت‌های من
-            </h1>
-
-            <p className="mt-2 max-w-xl text-sm leading-7 text-blue-50 sm:text-base">
-              نوبت دامپزشکی ثبت کن و زمان مراجعه و وضعیت نوبت‌هایت را مدیریت کن.
-            </p>
-          </div>
-
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-inner backdrop-blur-sm sm:h-20 sm:w-20">
-            <CalendarDays size={34} />
-          </div>
-        </div>
-      </header>
-
-      <section className="overflow-visible rounded-3xl border border-slate-100 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-5 py-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-              <Plus size={24} />
-            </div>
-
-            <div>
-              <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
-                ثبت نوبت جدید
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                اطلاعات لازم را وارد و زمان مراجعه را انتخاب کن.
-              </p>
-            </div>
-          </div>
+    <div
+      dir="rtl"
+      className="relative min-h-[82vh] rounded-[2rem] bg-[#12161E] p-5 text-[#F4EFE6] sm:p-8 lg:p-10"
+    >
+      {/* Top Bar */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold tracking-widest text-[#E2B887]">
+            PETCARE BOARDING PASS
+          </p>
+          <h1 className="mt-1 text-2xl font-black text-white sm:text-3xl">
+            پاسپورت نوبت‌های دامپزشکی
+          </h1>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-7 p-5 sm:p-8">
-          <div>
-            <div className="mb-4 flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">
-                ۱
-              </span>
-              <h3 className="font-bold text-slate-800">
-                انتخاب حیوان خانگی
-              </h3>
+        <button
+          type="button"
+          onClick={() => {
+            setSubmitError("");
+            setStep(1);
+            setIsDrawerOpen(true);
+          }}
+          className="inline-flex items-center gap-2.5 rounded-full bg-[#E2B887] px-6 py-3.5 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E]"
+        >
+          <Plus size={18} strokeWidth={2.8} />
+          صدور نوبت جدید
+        </button>
+      </div>
+
+      {/* Feedback Toast */}
+      {(submitSuccess || submitError) && !isDrawerOpen && (
+        <div
+          className={`mb-6 flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-semibold ${submitError
+            ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+            }`}
+        >
+          <span>{submitError || submitSuccess}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitError("");
+              setSubmitSuccess("");
+            }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {/* Featured Boarding Pass Ticket (Next Upcoming Appointment) */}
+      {upcomingAppointment ? (
+        <section className="mb-10 overflow-hidden rounded-[2rem] bg-[#F7F3EB] text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]">
+          <div className="grid md:grid-cols-12">
+            {/* Main Ticket Body */}
+            <div className="p-6 sm:p-8 md:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#8B6F4E]">
+                  <Ticket size={16} />
+                  بلیت نوبت بعدی
+                </div>
+                <span
+                  className={`rounded-full border px-3 py-1 text-xs font-bold ${getStatusMeta(upcomingAppointment.status).badge}`}
+                >
+                  {getStatusMeta(upcomingAppointment.status).label}
+                </span>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold text-[#8C847A]">بیمار</p>
+                  <h2 className="mt-1 text-3xl font-black tracking-tight text-[#1F1C18] sm:text-4xl">
+                    {upcomingAppointment.pet_name}
+                  </h2>
+                </div>
+
+                <div className="text-left">
+                  <p className="text-xs font-bold text-[#8C847A]">ساعت پذیرش</p>
+                  <p className="mt-1 text-3xl font-black tabular-nums text-[#1F1C18]">
+                    {upcomingAppointment.appointment_time.slice(0, 5)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#E5DDD0] pt-5 text-sm sm:grid-cols-3">
+                <div>
+                  <p className="text-xs text-[#8C847A]">تاریخ</p>
+                  <p className="mt-1 font-bold">
+                    {formatAppointmentDate(
+                      upcomingAppointment.appointment_date,
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-[#8C847A]">کلینیک</p>
+                  <p className="mt-1 font-bold">
+                    {upcomingAppointment.clinic_name}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-[#8C847A]">دامپزشک</p>
+                  <p className="mt-1 font-bold">
+                    دکتر {upcomingAppointment.veterinarian_name}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="max-w-2xl">
-              <label className={labelClass}>حیوان خانگی *</label>
+            {/* Perforated Tear-Off Stub */}
+            <div className="relative flex flex-col items-center justify-between border-t-2 border-dashed border-[#D6CEC0] bg-[#EFE9DD] p-6 md:col-span-4 md:border-r-2 md:border-t-0">
+              <div className="text-center">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#8B6F4E]">
+                  کد پیگیری نوبت
+                </p>
+                <p className="mt-1 font-mono text-xl font-black tracking-widest text-[#1F1C18]">
+                  PT-{String(upcomingAppointment.id).padStart(4, "0")}
+                </p>
+              </div>
 
-              <select
-                name="pet_id"
-                value={form.pet_id}
-                onChange={handleChange}
-                required
-                className={inputClass}
+              {/* Stylized Barcode */}
+              <div className="my-5 flex h-12 w-full max-w-[180px] items-stretch justify-center gap-1 opacity-75">
+                {[3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2].map(
+                  (w, i) => (
+                    <span
+                      key={i}
+                      className="rounded-sm bg-[#1F1C18]"
+                      style={{ width: `${w * 2}px` }}
+                    />
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleCancelAppointment(upcomingAppointment.id)}
+                className="w-full rounded-xl border border-rose-300 bg-rose-50 py-2.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
               >
-                <option value={0}>حیوان موردنظر را انتخاب کن</option>
-                {pets.map((pet) => (
-                  <option key={pet.id} value={pet.id}>
-                    {pet.name}
-                  </option>
-                ))}
-              </select>
-
-              {pets.length === 0 && (
-                <p className="mt-2 text-xs text-amber-600">
-                  ابتدا باید یک حیوان خانگی ثبت کنی.
-                </p>
-              )}
+                لغو این بلیت
+              </button>
             </div>
           </div>
-
-          <div className="border-t border-slate-100 pt-7">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">
-                ۲
-              </span>
-              <h3 className="font-bold text-slate-800">انتخاب محل مراجعه</h3>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              <div>
-                <label className={labelClass}>استان *</label>
-                <select
-                  value={selectedProvince}
-                  onChange={(e) => handleProvinceChange(e.target.value)}
-                  required
-                  className={inputClass}
-                >
-                  <option value="">استان را انتخاب کن</option>
-                  {provinces.map((province) => (
-                    <option key={province.en} value={province.en}>
-                      {province.fa}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className={labelClass}>شهر *</label>
-                <select
-                  value={selectedCity}
-                  onChange={(e) => handleCityChange(e.target.value)}
-                  disabled={!selectedProvince}
-                  required
-                  className={inputClass}
-                >
-                  <option value="">شهر را انتخاب کن</option>
-                  {cities.map((city) => (
-                    <option key={city.en} value={city.en}>
-                      {city.fa}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className={labelClass}>کلینیک *</label>
-                <select
-                  name="clinic_id"
-                  value={form.clinic_id}
-                  onChange={handleClinicChange}
-                  disabled={!selectedCity}
-                  required
-                  className={inputClass}
-                >
-                  <option value={0}>
-                    {!selectedProvince
-                      ? "ابتدا استان را انتخاب کن"
-                      : !selectedCity
-                        ? "ابتدا شهر را انتخاب کن"
-                        : "کلینیک را انتخاب کن"}
-                  </option>
-
-                  {filteredClinics.map((clinic) => (
-                    <option key={clinic.id} value={clinic.id}>
-                      {clinic.name}
-                    </option>
-                  ))}
-                </select>
-
-                {selectedCity && filteredClinics.length === 0 && (
-                  <p className="mt-2 text-xs leading-5 text-amber-600">
-                    کلینیکی برای این شهر پیدا نشد. ممکن است اطلاعات شهر کلینیک
-                    هنوز در سامانه ثبت نشده باشد.
-                  </p>
-                )}
-              </div>
-            </div>
+        </section>
+      ) : (
+        <section className="mb-10 flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-[#2C3545] bg-[#171D28]/60 p-12 text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-[#E2B887]">
+            <Ticket size={30} />
           </div>
+          <h2 className="mt-4 text-lg font-extrabold text-white">
+            فعلاً هیچ نوبت فعالی نداری
+          </h2>
+          <p className="mt-2 max-w-sm text-sm leading-7 text-slate-400">
+            برای معاینه یا واکسیناسیون، اولین بلیت ویزیت پتت رو همین الان صادر کن.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setStep(1);
+              setIsDrawerOpen(true);
+            }}
+            className="mt-6 rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] transition hover:bg-[#ECC99E]"
+          >
+            صدور اولین نوبت
+          </button>
+        </section>
+      )}
 
-          <div className="border-t border-slate-100 pt-7">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">
-                ۳
-              </span>
-              <h3 className="font-bold text-slate-800">
-                انتخاب دامپزشک و زمان
-              </h3>
-            </div>
+      {/* Archive / Other Tickets */}
+      {otherAppointments.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-sm font-bold text-slate-400">
+            سایر نوبت‌ها ({otherAppointments.length})
+          </h2>
 
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              <div>
-                <label className={labelClass}>دامپزشک *</label>
-
-                <select
-                  name="veterinarian_id"
-                  value={form.veterinarian_id}
-                  onChange={handleChange}
-                  disabled={!form.clinic_id}
-                  required
-                  className={inputClass}
-                >
-                  <option value={0}>
-                    {form.clinic_id
-                      ? "دامپزشک را انتخاب کن"
-                      : "ابتدا کلینیک را انتخاب کن"}
-                  </option>
-
-                  {filteredVeterinarians.map((vet) => (
-                    <option key={vet.id} value={vet.id}>
-                      {vet.name}
-                      {vet.specialty ? ` — ${vet.specialty}` : ""}
-                    </option>
-                  ))}
-                </select>
-
-                {form.clinic_id && filteredVeterinarians.length === 0 && (
-                  <p className="mt-2 text-xs text-amber-600">
-                    دامپزشکی برای این کلینیک ثبت نشده است.
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className={labelClass}>تاریخ نوبت *</label>
-
-                <PersianDatePicker
-                  inputId="appointment_date"
-                  value={form.appointment_date}
-                  minDate={today}
-                  required
-                  placeholder="تاریخ مراجعه را انتخاب کن"
-                  onChange={handleAppointmentDateChange}
-                />
-
-                <p className="mt-2 text-xs leading-6 text-slate-400">
-                  تاریخ شمسی انتخاب می‌شود و برای ثبت، به قالب میلادی تبدیل
-                  خواهد شد.
-                </p>
-              </div>
-
-              <div>
-                <label className={labelClass}>ساعت نوبت *</label>
-
-                <select
-                  name="appointment_time"
-                  value={form.appointment_time}
-                  onChange={handleChange}
-                  disabled={
-                    !form.veterinarian_id ||
-                    !form.appointment_date ||
-                    availabilityLoading ||
-                    Boolean(availabilityError)
-                  }
-                  required
-                  className={inputClass}
-                >
-                  <option value="">
-                    {!form.veterinarian_id
-                      ? "ابتدا دامپزشک را انتخاب کن"
-                      : !form.appointment_date
-                        ? "ابتدا تاریخ را انتخاب کن"
-                        : availabilityLoading
-                          ? "در حال دریافت ساعت‌ها..."
-                          : availabilityError
-                            ? "دریافت ساعت‌ها ناموفق بود"
-                            : "ساعت را انتخاب کن"}
-                  </option>
-
-                  {availableTimeSlots.map((time) => {
-                    const occupied = occupiedTimes.includes(time);
-
-                    return (
-                      <option key={time} value={time} disabled={occupied}>
-                        {time}
-                        {occupied ? " — رزرو شده" : ""}
-                      </option>
-                    );
-                  })}
-                </select>
-
-                {availabilityLoading && (
-                  <p className="mt-2 flex items-center gap-2 text-xs text-blue-600">
-                    <RefreshCw size={14} className="animate-spin" />
-                    در حال بررسی زمان‌های رزروشده...
-                  </p>
-                )}
-
-                {availabilityError && (
-                  <p className="mt-2 text-xs leading-5 text-red-600">
-                    {availabilityError}
-                  </p>
-                )}
-
-                {!availabilityLoading &&
-                  !availabilityError &&
-                  form.veterinarian_id > 0 &&
-                  form.appointment_date &&
-                  availableTimeSlots.every((time) =>
-                    occupiedTimes.includes(time),
-                  ) && (
-                    <p className="mt-2 text-xs text-amber-600">
-                      تمام ساعت‌های نمایش‌داده‌شده رزرو شده‌اند.
-                    </p>
-                  )}
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-slate-100 pt-7">
-            <label className={labelClass}>توضیحات (اختیاری)</label>
-            <textarea
-              name="description"
-              value={form.description}
-              onChange={handleChange}
-              rows={4}
-              placeholder="علت مراجعه یا توضیحات لازم را بنویس..."
-              className={`${inputClass} min-h-28 resize-y leading-7`}
-            />
-          </div>
-
-          {(submitError || submitSuccess) && (
-            <div
-              role="status"
-              className={`flex items-start gap-3 rounded-2xl border p-4 ${
-                submitError
-                  ? "border-red-100 bg-red-50 text-red-700"
-                  : "border-emerald-100 bg-emerald-50 text-emerald-700"
-              }`}
-            >
-              {submitError ? <X size={19} /> : <Check size={19} />}
-              <p className="text-sm leading-6">
-                {submitError || submitSuccess}
-              </p>
-            </div>
-          )}
-
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-6 text-slate-400">
-              فیلدهای دارای * الزامی هستند.
-            </p>
-
-            <button
-              type="submit"
-              disabled={submitLoading}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-blue-100 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-blue-200 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-            >
-              {submitLoading ? (
-                <>
-                  <RefreshCw size={17} className="animate-spin" />
-                  در حال ثبت نوبت...
-                </>
-              ) : (
-                <>
-                  <Plus size={18} />
-                  ثبت نوبت
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-xl font-extrabold text-slate-800 sm:text-2xl">
-              نوبت‌های ثبت‌شده
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              سوابق مراجعه و وضعیت نوبت‌های تو
-            </p>
-          </div>
-
-          <span className="w-fit rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700">
-            {appointments.length} نوبت
-          </span>
-        </div>
-
-        {appointments.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-200 bg-white px-5 py-12 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-blue-50 text-blue-600">
-              <CalendarDays size={30} />
-            </div>
-
-            <h3 className="mt-4 font-bold text-slate-800">
-              هنوز نوبتی ثبت نکرده‌ای
-            </h3>
-
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-7 text-slate-500">
-              از فرم بالا برای انتخاب کلینیک، دامپزشک و زمان مراجعه استفاده کن.
-            </p>
-          </div>
-        ) : (
-          <div className="grid gap-4 xl:grid-cols-2">
-            {appointments.map((appointment) => {
-              const status = getAppointmentStatus(appointment.status);
-
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {otherAppointments.map((appointment) => {
+              const meta = getStatusMeta(appointment.status);
               return (
                 <article
                   key={appointment.id}
-                  className="group min-w-0 overflow-hidden rounded-3xl border border-slate-100 bg-white p-5 shadow-sm transition hover:border-blue-100 hover:shadow-lg hover:shadow-blue-50 sm:p-6"
+                  className="relative overflow-hidden rounded-3xl bg-[#1A202C] p-5 transition hover:-translate-y-0.5 hover:bg-[#202736]"
                 >
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
-                        <PawPrint size={24} />
-                      </div>
-
-                      <div className="min-w-0">
-                        <h3 className="break-words text-lg font-bold text-slate-800">
-                          {appointment.pet_name}
-                        </h3>
-
-                        <p className="mt-1 flex items-start gap-1.5 break-words text-sm font-medium text-slate-600">
-                          <MapPin
-                            size={15}
-                            className="mt-0.5 shrink-0 text-slate-400"
-                          />
-                          {appointment.clinic_name}
-                        </p>
-
-                        <p className="mt-1 flex items-start gap-1.5 break-words text-sm text-slate-500">
-                          <Stethoscope
-                            size={15}
-                            className="mt-0.5 shrink-0 text-slate-400"
-                          />
-                          دکتر {appointment.veterinarian_name}
-                        </p>
-
-                        {appointment.specialty && (
-                          <p className="mt-1 text-xs text-slate-400">
-                            تخصص: {appointment.specialty}
-                          </p>
-                        )}
-                      </div>
+                  <span
+                    className={`absolute inset-y-0 right-0 w-1.5 ${meta.strip}`}
+                  />
+                  <div className="flex items-start justify-between gap-2 pr-2">
+                    <div>
+                      <h3 className="font-bold text-white">
+                        {appointment.pet_name}
+                      </h3>
+                      <p className="mt-1 flex items-center gap-1 text-xs text-slate-400">
+                        <MapPin size={12} />
+                        {appointment.clinic_name}
+                      </p>
                     </div>
-
                     <span
-                      className={`w-fit shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold ${status.className}`}
+                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${meta.badge}`}
                     >
-                      {status.label}
+                      {meta.label}
                     </span>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl bg-slate-50 p-3 sm:p-4">
-                      <p className="flex items-center gap-1.5 text-xs text-slate-400">
-                        <CalendarDays size={14} />
-                        تاریخ مراجعه
-                      </p>
-                      <p className="mt-2 break-words text-sm font-bold text-slate-700">
-                        {formatAppointmentDate(appointment.appointment_date)}
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl bg-slate-50 p-3 sm:p-4">
-                      <p className="flex items-center gap-1.5 text-xs text-slate-400">
-                        <Clock3 size={14} />
-                        ساعت مراجعه
-                      </p>
-                      <p className="mt-2 text-sm font-bold text-slate-700">
-                        {appointment.appointment_time.slice(0, 5)}
-                      </p>
-                    </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 pr-2 text-xs text-slate-300">
+                    <span className="flex items-center gap-1.5">
+                      <CalendarDays size={13} className="text-[#E2B887]" />
+                      {formatAppointmentDate(appointment.appointment_date)}
+                    </span>
+                    <span className="flex items-center gap-1 font-bold tabular-nums text-[#E2B887]">
+                      <Clock3 size={13} />
+                      {appointment.appointment_time.slice(0, 5)}
+                    </span>
                   </div>
 
-                  {appointment.description && (
-                    <div className="mt-4 rounded-2xl border border-slate-100 p-4">
-                      <p className="text-xs font-semibold text-slate-400">
-                        توضیحات
-                      </p>
-                      <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">
-                        {appointment.description}
-                      </p>
-                    </div>
-                  )}
+                  <p className="mt-2 flex items-center gap-1.5 pr-2 text-xs text-slate-400">
+                    <Stethoscope size={13} />
+                    دکتر {appointment.veterinarian_name}
+                  </p>
 
                   {(appointment.status === "pending" ||
                     appointment.status === "confirmed") && (
-                    <div className="mt-5 border-t border-slate-100 pt-4">
                       <button
                         type="button"
-                        onClick={() =>
-                          handleCancelAppointment(appointment.id)
-                        }
-                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-red-100 px-4 py-2 text-sm font-semibold text-red-600 transition hover:border-red-200 hover:bg-red-50"
+                        onClick={() => handleCancelAppointment(appointment.id)}
+                        className="mt-4 w-full rounded-xl border border-rose-500/25 bg-rose-500/10 py-2 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20"
                       >
-                        <X size={16} />
                         لغو نوبت
                       </button>
-                    </div>
-                  )}
+                    )}
                 </article>
               );
             })}
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
-      {submitSuccess && (
-        <div className="sr-only" role="status">
-          {submitSuccess}
+      {/* Slide-Over Booking Wizard Drawer */}
+      {isDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+          <div className="flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto bg-[#12161E] p-6 shadow-2xl sm:p-8">
+            <div>
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-5">
+                <div>
+                  <p className="text-xs font-bold text-[#E2B887]">
+                    مرحله {step} از ۳
+                  </p>
+                  <h2 className="mt-1 text-xl font-black text-white">
+                    {step === 1
+                      ? "برای کدام پت؟"
+                      : step === 2
+                        ? "کجا برید؟"
+                        : "چه زمانی؟"}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsDrawerOpen(false)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:bg-white/5 hover:text-white"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Step Progress Bar */}
+              <div className="mt-5 grid grid-cols-3 gap-2">
+                {[1, 2, 3].map((s) => (
+                  <div
+                    key={s}
+                    className={`h-1.5 rounded-full transition-all ${s <= step ? "bg-[#E2B887]" : "bg-white/10"
+                      }`}
+                  />
+                ))}
+              </div>
+
+              <form id="wizard-form" onSubmit={handleSubmit} className="mt-7">
+                {/* Step 1: Visual Pet Cards */}
+                {step === 1 && (
+                  <div className="space-y-3">
+                    {pets.length === 0 ? (
+                      <p className="text-sm text-amber-300">
+                        ابتدا باید یک حیوان خانگی در بخش حیوانات من ثبت کنی.
+                      </p>
+                    ) : (
+                      pets.map((pet) => {
+                        const active = form.pet_id === pet.id;
+                        return (
+                          <button
+                            key={pet.id}
+                            type="button"
+                            onClick={() =>
+                              setForm((current) => ({
+                                ...current,
+                                pet_id: pet.id,
+                              }))
+                            }
+                            className={`flex w-full items-center justify-between rounded-2xl border p-4 text-right transition ${active
+                              ? "border-[#E2B887] bg-[#E2B887]/15 text-white"
+                              : "border-[#2C3545] bg-[#171D28] text-slate-300 hover:border-[#E2B887]/40"
+                              }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div
+                                className={`flex h-12 w-12 items-center justify-center rounded-2xl ${active
+                                  ? "bg-[#E2B887] text-[#1A1612]"
+                                  : "bg-white/5 text-[#E2B887]"
+                                  }`}
+                              >
+                                <PawPrint size={22} />
+                              </div>
+                              <div>
+                                <p className="font-bold">{pet.name}</p>
+                                <p className="text-xs text-slate-400">
+                                  انتخاب برای ویزیت
+                                </p>
+                              </div>
+                            </div>
+                            {active && (
+                              <Check className="text-[#E2B887]" size={20} />
+                            )}
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                )}
+
+                {/* Step 2: Location & Vet */}
+                {step === 2 && (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        استان *
+                      </label>
+                      <select
+                        value={selectedProvince}
+                        onChange={(e) => handleProvinceChange(e.target.value)}
+                        className={inputClass}
+                      >
+                        <option value="">استان را انتخاب کن</option>
+                        {provinces.map((p) => (
+                          <option key={p.en} value={p.en}>
+                            {p.fa}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        شهر *
+                      </label>
+                      <select
+                        value={selectedCity}
+                        onChange={(e) => handleCityChange(e.target.value)}
+                        disabled={!selectedProvince}
+                        className={inputClass}
+                      >
+                        <option value="">شهر را انتخاب کن</option>
+                        {cities.map((c) => (
+                          <option key={c.en} value={c.en}>
+                            {c.fa}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        کلینیک *
+                      </label>
+                      <select
+                        value={form.clinic_id}
+                        onChange={(e) =>
+                          setForm((curr) => ({
+                            ...curr,
+                            clinic_id: Number(e.target.value),
+                            veterinarian_id: 0,
+                            appointment_time: "",
+                          }))
+                        }
+                        disabled={!selectedCity}
+                        className={inputClass}
+                      >
+                        <option value={0}>کلینیک را انتخاب کن</option>
+                        {filteredClinics.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        دامپزشک *
+                      </label>
+                      <select
+                        value={form.veterinarian_id}
+                        onChange={(e) =>
+                          setForm((curr) => ({
+                            ...curr,
+                            veterinarian_id: Number(e.target.value),
+                            appointment_time: "",
+                          }))
+                        }
+                        disabled={!form.clinic_id}
+                        className={inputClass}
+                      >
+                        <option value={0}>دامپزشک را انتخاب کن</option>
+                        {filteredVeterinarians.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.name} {v.specialty ? `— ${v.specialty}` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Date, Time & Note */}
+                {step === 3 && (
+                  <div className="space-y-5">
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        تاریخ مراجعه *
+                      </label>
+                      <PersianDatePicker
+                        inputId="appointment_date"
+                        value={form.appointment_date}
+                        minDate={today}
+                        required
+                        placeholder="تاریخ را انتخاب کن"
+                        onChange={(date) =>
+                          setForm((curr) => ({
+                            ...curr,
+                            appointment_date: date,
+                            appointment_time: "",
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div>
+                      <div className="mb-2 flex items-center justify-between">
+                        <label className="text-xs font-bold text-slate-400">
+                          ساعت مراجعه *
+                        </label>
+                        {availabilityLoading && (
+                          <span className="text-xs text-[#E2B887]">
+                            در حال بررسی...
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {availableTimeSlots.map((time) => {
+                          const occupied = occupiedTimes.includes(time);
+                          const selected = form.appointment_time === time;
+                          return (
+                            <button
+                              key={time}
+                              type="button"
+                              disabled={occupied || !form.appointment_date}
+                              onClick={() =>
+                                setForm((curr) => ({
+                                  ...curr,
+                                  appointment_time: time,
+                                }))
+                              }
+                              className={`rounded-xl border py-2.5 text-xs font-bold tabular-nums transition ${occupied
+                                ? "cursor-not-allowed border-rose-500/20 bg-rose-500/10 text-rose-400/50 line-through"
+                                : selected
+                                  ? "border-[#E2B887] bg-[#E2B887] text-[#1A1612]"
+                                  : "border-[#2C3545] bg-[#171D28] text-slate-300 hover:border-[#E2B887]/50"
+                                }`}
+                            >
+                              {time}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {availabilityError && (
+                        <p className="mt-2 text-xs text-rose-400">
+                          {availabilityError}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-xs font-bold text-slate-400">
+                        توضیحات (اختیاری)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={form.description}
+                        onChange={(e) =>
+                          setForm((curr) => ({
+                            ...curr,
+                            description: e.target.value,
+                          }))
+                        }
+                        placeholder="علت مراجعه..."
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {submitError && (
+                  <p className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+                    {submitError}
+                  </p>
+                )}
+              </form>
+            </div>
+
+            {/* Drawer Navigation Buttons */}
+            <div className="mt-8 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+              {step > 1 ? (
+                <button
+                  type="button"
+                  onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-white/5"
+                >
+                  <ChevronRight size={16} />
+                  قبلی
+                </button>
+              ) : (
+                <span />
+              )}
+
+              {step < 3 ? (
+                <button
+                  type="button"
+                  disabled={
+                    (step === 1 && !form.pet_id) ||
+                    (step === 2 && (!form.clinic_id || !form.veterinarian_id))
+                  }
+                  onClick={() => setStep((s) => (s + 1) as 1 | 2 | 3)}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] transition hover:bg-[#ECC99E] disabled:opacity-40"
+                >
+                  مرحله بعد
+                  <ChevronLeft size={16} />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  form="wizard-form"
+                  disabled={submitLoading || !form.appointment_time}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E2B887] px-7 py-3 text-sm font-black text-[#1A1612] transition hover:bg-[#ECC99E] disabled:opacity-40"
+                >
+                  {submitLoading ? (
+                    <RefreshCw size={16} className="animate-spin" />
+                  ) : (
+                    <Check size={16} />
+                  )}
+                  صدور بلیت نوبت
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

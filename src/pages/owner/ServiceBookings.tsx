@@ -26,9 +26,9 @@ const statusLabels: Record<BookingStatus, string> = {
 
 const statusStyles: Record<BookingStatus, string> = {
   pending: "border border-amber-400/25 bg-amber-500/12 text-amber-300",
-  confirmed: "border border-sky-400/25 bg-sky-500/15 text-sky-300",
-  cancelled: "border border-red-500/35 bg-red-500/12 text-red-300",
-  completed: "border border-emerald-400/25 bg-emerald-500/12 text-emerald-300",
+  confirmed: "border border-emerald-400/25 bg-emerald-500/12 text-emerald-300",
+  cancelled: "border border-rose-500/30 bg-rose-500/10 text-rose-300",
+  completed: "border border-[#E2B887]/30 bg-[#E2B887]/15 text-[#E2B887]",
 };
 
 export default function ServiceBookings() {
@@ -77,10 +77,13 @@ export default function ServiceBookings() {
   }
 
   return (
-    <div dir="rtl" className="space-y-6 text-slate-200">
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-100">
+          <p className="text-xs font-extrabold tracking-widest text-[#E2B887]">
+            رزروهای خدمات
+          </p>
+          <h1 className="mt-1 text-2xl font-black text-white sm:text-3xl">
             نوبت‌های من
           </h1>
           <p className="mt-2 text-sm text-slate-400">
@@ -92,7 +95,7 @@ export default function ServiceBookings() {
           type="button"
           onClick={() => void loadBookings()}
           disabled={loading}
-          className="rounded-xl border border-slate-700/80 bg-[#141F35] px-4 py-2 text-sm font-semibold text-sky-300 transition hover:border-sky-400/45 hover:bg-[#182540] disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-full border border-white/10 bg-[#171D28] px-5 py-2.5 text-sm font-bold text-[#E2B887] transition hover:border-[#E2B887]/40 hover:bg-[#1C2331] disabled:cursor-not-allowed disabled:opacity-50"
         >
           بروزرسانی
         </button>
@@ -101,20 +104,22 @@ export default function ServiceBookings() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm text-red-300"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
         >
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#141F35] p-8 text-center text-sm text-slate-400 shadow-lg shadow-slate-950/40">
+        <div className="rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-8 text-center text-sm text-[#E2B887] shadow-xl shadow-black/40">
           در حال دریافت نوبت‌ها...
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-[#141F35] p-10 text-center shadow-lg shadow-slate-950/40">
-          <div className="mb-3 text-4xl">📅</div>
-          <h2 className="font-bold text-slate-100">
+        <div className="rounded-[2rem] border border-dashed border-[#2C3545] bg-[#171D28]/60 p-12 text-center shadow-lg shadow-black/20">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887]/15 text-3xl text-[#E2B887]">
+            📅
+          </div>
+          <h2 className="text-lg font-extrabold text-white">
             هنوز نوبتی ثبت نکرده‌ای
           </h2>
           <p className="mt-2 text-sm text-slate-400">
@@ -126,35 +131,43 @@ export default function ServiceBookings() {
           {bookings.map((booking) => (
             <article
               key={booking.id}
-              className="rounded-2xl border border-slate-800 bg-[#141F35] p-5 shadow-lg shadow-slate-950/40 transition hover:border-sky-400/35 hover:bg-[#17243D]"
+              className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-lg shadow-black/30 transition hover:border-[#E2B887]/35 hover:bg-[#1C2331]"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="font-bold text-slate-100">
+                  <h2 className="text-lg font-bold text-white">
                     {booking.provider_name || "ارائه‌دهنده خدمات"}
                   </h2>
 
                   <p className="mt-2 text-sm text-slate-300">
                     نوع خدمات:{" "}
-                    {booking.provider_type === "trainer"
-                      ? "مربی حیوانات"
-                      : booking.provider_type === "walker"
-                        ? "پت‌واکر"
-                        : "خدمات حیوانات"}
+                    <span className="font-semibold text-[#E2B887]">
+                      {booking.provider_type === "trainer"
+                        ? "مربی حیوانات"
+                        : booking.provider_type === "walker"
+                          ? "پت‌واکر"
+                          : "خدمات حیوانات"}
+                    </span>
                   </p>
 
                   <p className="mt-1 text-sm text-slate-400">
-                    تاریخ: {booking.booking_date?.split("T")[0]}
+                    تاریخ:{" "}
+                    <span className="font-semibold text-[#F4EFE6]">
+                      {booking.booking_date?.split("T")[0]}
+                    </span>
                   </p>
 
                   <p className="mt-1 text-sm text-slate-400">
-                    ساعت: {booking.start_time?.slice(0, 5)} تا{" "}
-                    {booking.end_time?.slice(0, 5)}
+                    ساعت:{" "}
+                    <span className="font-semibold tabular-nums text-[#F4EFE6]">
+                      {booking.start_time?.slice(0, 5)} تا{" "}
+                      {booking.end_time?.slice(0, 5)}
+                    </span>
                   </p>
                 </div>
 
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[booking.status]}`}
+                  className={`rounded-full px-3 py-1 text-xs font-bold ${statusStyles[booking.status]}`}
                 >
                   {statusLabels[booking.status]}
                 </span>
@@ -162,12 +175,12 @@ export default function ServiceBookings() {
 
               {(booking.status === "pending" ||
                 booking.status === "confirmed") && (
-                <div className="mt-5 border-t border-slate-800 pt-4">
+                <div className="mt-5 border-t border-white/[0.06] pt-4">
                   <button
                     type="button"
                     disabled={cancellingId === booking.id}
                     onClick={() => void cancelBooking(booking.id)}
-                    className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300 transition hover:border-red-500/50 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-full border border-rose-500/30 bg-rose-500/10 px-5 py-2 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {cancellingId === booking.id
                       ? "در حال لغو..."

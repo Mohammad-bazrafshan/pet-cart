@@ -77,34 +77,34 @@ function ResetPassword() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-slate-700/80 bg-[#0F172A] py-3.5 pr-11 pl-12 text-sm text-slate-100 outline-none transition-all duration-200 placeholder:text-slate-500 hover:border-slate-600 focus:border-sky-400 focus:bg-[#111B30] focus:ring-4 focus:ring-sky-500/15";
+    "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] py-3.5 pr-11 pl-12 text-sm text-[#F4EFE6] outline-none transition-all duration-200 placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
   return (
     <main
       dir="rtl"
-      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#0D1525] px-4 py-12 text-slate-200 selection:bg-sky-500/30 selection:text-sky-100"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#12161E] px-4 py-12 text-[#F4EFE6] selection:bg-[#E2B887]/30 selection:text-white"
     >
       {/* Low-glare ambient background decorations */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-blue-600/12 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-[#E2B887]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-96 w-96 rounded-full bg-[#8B6F4E]/12 blur-3xl"
       />
 
       <div className="relative w-full max-w-md">
         <header className="mb-7 flex flex-col items-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/25 bg-gradient-to-br from-blue-600 to-sky-600 text-slate-50 shadow-lg shadow-slate-950/50">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2B887] text-[#1A1612] shadow-lg shadow-[#E2B887]/20">
             <KeyRound size={30} strokeWidth={1.8} />
           </div>
 
-          <p className="text-sm font-bold tracking-wide text-sky-400">
+          <p className="text-sm font-black tracking-wide text-[#E2B887]">
             PetCard
           </p>
 
-          <h1 className="mt-2 text-center text-2xl font-extrabold tracking-tight text-slate-100 sm:text-3xl">
+          <h1 className="mt-2 text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             تعیین رمز عبور جدید
           </h1>
 
@@ -114,19 +114,19 @@ function ResetPassword() {
           </p>
         </header>
 
-        <section className="rounded-3xl border border-slate-800 bg-[#141F35]/95 p-6 shadow-[0_24px_80px_-24px_rgba(2,6,23,0.85)] backdrop-blur-sm sm:p-8">
+        <section className="rounded-3xl border border-white/[0.06] bg-[#171D28]/95 p-6 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-sm sm:p-8">
           {!token ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 rounded-2xl border border-red-500/35 bg-red-500/12 p-4">
+              <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
                 <LockKeyhole
                   size={22}
-                  className="mt-0.5 shrink-0 text-red-400"
+                  className="mt-0.5 shrink-0 text-rose-400"
                 />
                 <div>
-                  <h2 className="font-bold text-red-200">
+                  <h2 className="font-bold text-rose-200">
                     لینک بازیابی معتبر نیست
                   </h2>
-                  <p className="mt-1 text-sm leading-6 text-red-300">
+                  <p className="mt-1 text-sm leading-6 text-rose-300">
                     توکن بازیابی در آدرس صفحه پیدا نشد. لطفاً یک لینک جدید
                     درخواست کن.
                   </p>
@@ -135,7 +135,7 @@ function ResetPassword() {
 
               <Link
                 to="/forgot-password"
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-4 py-3.5 font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30"
+                className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-4 py-3.5 font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECC99E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E2B887]/30"
               >
                 درخواست لینک جدید
                 <ArrowLeft
@@ -146,7 +146,7 @@ function ResetPassword() {
             </div>
           ) : success ? (
             <div className="space-y-5">
-              <div className="flex flex-col items-center rounded-2xl border border-emerald-500/35 bg-emerald-500/12 px-5 py-7 text-center">
+              <div className="flex flex-col items-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-7 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/20 text-emerald-400">
                   <CheckCircle2 size={32} />
                 </div>
@@ -165,7 +165,7 @@ function ResetPassword() {
 
               <Link
                 to="/login"
-                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-4 py-3.5 font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30"
+                className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-4 py-3.5 font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECC99E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E2B887]/30"
               >
                 ورود با رمز جدید
                 <ArrowLeft
@@ -176,12 +176,12 @@ function ResetPassword() {
             </div>
           ) : (
             <>
-              <div className="mb-6 flex items-start gap-3 rounded-2xl border border-sky-400/20 bg-sky-500/10 p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-[#0F172A] text-sky-400 shadow-sm">
+              <div className="mb-6 flex items-start gap-3 rounded-2xl border border-[#E2B887]/25 bg-[#E2B887]/10 p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2B887]/25 bg-[#12161E] text-[#E2B887] shadow-sm">
                   <ShieldCheck size={21} />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-slate-100">
+                  <h2 className="text-sm font-bold text-white">
                     انتخاب رمز امن
                   </h2>
                   <p className="mt-1 text-xs leading-6 text-slate-300">
@@ -202,7 +202,7 @@ function ResetPassword() {
                   <div className="group relative">
                     <LockKeyhole
                       size={19}
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400"
+                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-[#E2B887]"
                     />
 
                     <input
@@ -223,7 +223,7 @@ function ResetPassword() {
                       aria-label={
                         showPassword ? "مخفی کردن رمز عبور" : "نمایش رمز عبور"
                       }
-                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-sky-500/15 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#E2B887]/15 hover:text-[#E2B887] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887]"
                     >
                       {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                     </button>
@@ -245,7 +245,7 @@ function ResetPassword() {
                   <div className="group relative">
                     <LockKeyhole
                       size={19}
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-sky-400"
+                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-[#E2B887]"
                     />
 
                     <input
@@ -270,7 +270,7 @@ function ResetPassword() {
                           ? "مخفی کردن تکرار رمز عبور"
                           : "نمایش تکرار رمز عبور"
                       }
-                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-sky-500/15 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#E2B887]/15 hover:text-[#E2B887] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B887]"
                     >
                       {showConfirmPassword ? (
                         <EyeOff size={19} />
@@ -284,7 +284,7 @@ function ResetPassword() {
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-red-500/35 bg-red-500/12 p-4 text-sm leading-7 text-red-300"
+                    className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm leading-7 text-rose-300"
                   >
                     {error}
                   </div>
@@ -293,11 +293,11 @@ function ResetPassword() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-4 py-3.5 font-bold text-slate-50 shadow-lg shadow-slate-950/60 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-sky-500 hover:shadow-xl hover:shadow-slate-950/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#E2B887] px-4 py-3.5 font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECC99E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E2B887]/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
                     <>
-                      <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-200/30 border-t-slate-100" />
+                      <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#1A1612]/30 border-t-[#1A1612]" />
                       در حال تغییر رمز...
                     </>
                   ) : (
@@ -315,15 +315,15 @@ function ResetPassword() {
           )}
 
           {!success && (
-            <div className="mt-6 border-t border-slate-800 pt-5">
+            <div className="mt-6 border-t border-white/[0.06] pt-5">
               <Link
                 to="/login"
-                className="group flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-[#0F172A] px-4 py-3.5 text-sm font-extrabold text-sky-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/45 hover:bg-[#182540] hover:text-sky-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-500/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141F35] active:translate-y-0"
+                className="group flex w-full items-center justify-center gap-2 rounded-full border border-[#2C3545] bg-[#12161E] px-4 py-3.5 text-sm font-extrabold text-[#E2B887] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E2B887]/45 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E2B887]/25 active:translate-y-0"
               >
                 <ArrowRight
                   size={19}
                   strokeWidth={2.5}
-                  className="text-sky-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-sky-300"
+                  className="text-[#E2B887] transition-transform duration-200 group-hover:translate-x-1"
                 />
                 <span>بازگشت به صفحه ورود</span>
               </Link>

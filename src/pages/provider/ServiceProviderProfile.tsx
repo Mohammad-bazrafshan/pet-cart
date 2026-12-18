@@ -1,4 +1,3 @@
-
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../../api/client";
 import { useAuth } from "../../context/useAuth";
@@ -65,9 +64,7 @@ function ServiceProviderProfile() {
         setLoading(true);
         setError("");
 
-        const response = await api.get<ProviderProfile>(
-          "/providers/me",
-        );
+        const response = await api.get<ProviderProfile>("/providers/me");
 
         if (!active) return;
 
@@ -140,8 +137,7 @@ function ServiceProviderProfile() {
 
     if (
       form.price.trim() !== "" &&
-      (!Number.isFinite(Number(form.price)) ||
-        Number(form.price) < 0)
+      (!Number.isFinite(Number(form.price)) || Number(form.price) < 0)
     ) {
       setError("قیمت واردشده معتبر نیست.");
       return;
@@ -166,9 +162,7 @@ function ServiceProviderProfile() {
         priceUnit: form.priceUnit,
       });
 
-      setSuccess(
-        response.data?.message ?? "پروفایل با موفقیت ذخیره شد.",
-      );
+      setSuccess(response.data?.message ?? "پروفایل با موفقیت ذخیره شد.");
     } catch (err) {
       console.error(err);
       setError("ذخیره اطلاعات ناموفق بود. لطفاً دوباره تلاش کن.");
@@ -178,26 +172,31 @@ function ServiceProviderProfile() {
   }
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100";
+    "mt-2 w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
   if (loading) {
     return (
-      <div dir="rtl" className="rounded-2xl bg-white p-8 text-slate-600">
+      <div
+        dir="rtl"
+        className="rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-8 text-sm text-[#E2B887] shadow-xl shadow-black/40"
+      >
         در حال دریافت اطلاعات پروفایل...
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-l from-blue-700 to-sky-500 p-7 text-white">
-        <p className="text-sm text-blue-100">حساب کاربری من</p>
+    <div dir="rtl" className="space-y-6 text-[#F4EFE6]">
+      <section className="rounded-[2rem] bg-[#F7F3EB] p-7 text-[#1F1C18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]">
+        <p className="text-xs font-extrabold tracking-widest text-[#8B6F4E]">
+          حساب کاربری من
+        </p>
 
-        <h1 className="mt-2 text-2xl font-black">
+        <h1 className="mt-2 text-2xl font-black text-[#1F1C18] sm:text-3xl">
           {isTrainer ? "پروفایل ترینر" : "پروفایل واکر"}
         </h1>
 
-        <p className="mt-3 text-sm leading-7 text-blue-50">
+        <p className="mt-3 text-sm leading-7 text-[#6B6359]">
           اطلاعات تماس، سوابق کاری و مشخصات خدماتت رو مدیریت کن.
         </p>
       </section>
@@ -205,7 +204,7 @@ function ServiceProviderProfile() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
         >
           {error}
         </div>
@@ -214,7 +213,7 @@ function ServiceProviderProfile() {
       {success && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
+          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300"
         >
           {success}
         </div>
@@ -222,19 +221,15 @@ function ServiceProviderProfile() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"
+        className="space-y-6 rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-5 shadow-2xl shadow-black/40 sm:p-8"
       >
         <div>
-          <h2 className="text-lg font-black text-slate-900">
-            اطلاعات شخصی
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            نام و راه‌های ارتباطی
-          </p>
+          <h2 className="text-lg font-extrabold text-white">اطلاعات شخصی</h2>
+          <p className="mt-1 text-sm text-slate-400">نام و راه‌های ارتباطی</p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             نام و نام خانوادگی
             <input
               className={inputClass}
@@ -244,17 +239,17 @@ function ServiceProviderProfile() {
             />
           </label>
 
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             ایمیل
             <input
-              className={`${inputClass} bg-slate-50 text-slate-500`}
+              className={`${inputClass} cursor-not-allowed opacity-60`}
               value={email}
               readOnly
               type="email"
             />
           </label>
 
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             شماره تماس
             <input
               className={inputClass}
@@ -264,7 +259,7 @@ function ServiceProviderProfile() {
             />
           </label>
 
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             استان
             <input
               className={inputClass}
@@ -273,7 +268,7 @@ function ServiceProviderProfile() {
             />
           </label>
 
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             شهر
             <input
               className={inputClass}
@@ -282,7 +277,7 @@ function ServiceProviderProfile() {
             />
           </label>
 
-          <label className="text-sm font-bold text-slate-700">
+          <label className="text-xs font-bold text-slate-300">
             سابقه کاری (سال)
             <input
               className={inputClass}
@@ -291,17 +286,14 @@ function ServiceProviderProfile() {
               step="1"
               value={form.experienceYears}
               onChange={(e) =>
-                updateField(
-                  "experienceYears",
-                  Number(e.target.value),
-                )
+                updateField("experienceYears", Number(e.target.value))
               }
               required
             />
           </label>
         </div>
 
-        <label className="block text-sm font-bold text-slate-700">
+        <label className="block text-xs font-bold text-slate-300">
           آدرس
           <textarea
             className={inputClass}
@@ -311,7 +303,7 @@ function ServiceProviderProfile() {
           />
         </label>
 
-        <label className="block text-sm font-bold text-slate-700">
+        <label className="block text-xs font-bold text-slate-300">
           درباره من و تجربه کاری
           <textarea
             className={inputClass}
@@ -322,19 +314,17 @@ function ServiceProviderProfile() {
           />
         </label>
 
-        <div className="border-t border-slate-100 pt-6">
-          <h2 className="text-lg font-black text-slate-900">
+        <div className="border-t border-white/[0.06] pt-6">
+          <h2 className="text-lg font-extrabold text-white">
             اطلاعات خدمات و قیمت‌گذاری
           </h2>
 
-          <label className="mt-5 block text-sm font-bold text-slate-700">
+          <label className="mt-5 block text-xs font-bold text-slate-300">
             تخصص‌ها
             <input
               className={inputClass}
               value={form.specialties}
-              onChange={(e) =>
-                updateField("specialties", e.target.value)
-              }
+              onChange={(e) => updateField("specialties", e.target.value)}
               placeholder="مثلاً آموزش پایه، اصلاح رفتار"
             />
             <span className="mt-2 block text-xs font-normal text-slate-500">
@@ -343,7 +333,7 @@ function ServiceProviderProfile() {
           </label>
 
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <label className="text-sm font-bold text-slate-700">
+            <label className="text-xs font-bold text-slate-300">
               قیمت پایه (تومان)
               <input
                 className={inputClass}
@@ -356,14 +346,12 @@ function ServiceProviderProfile() {
               />
             </label>
 
-            <label className="text-sm font-bold text-slate-700">
+            <label className="text-xs font-bold text-slate-300">
               واحد قیمت
               <select
                 className={inputClass}
                 value={form.priceUnit}
-                onChange={(e) =>
-                  updateField("priceUnit", e.target.value)
-                }
+                onChange={(e) => updateField("priceUnit", e.target.value)}
               >
                 <option value="هر جلسه">هر جلسه</option>
                 <option value="هر ساعت">هر ساعت</option>
@@ -377,7 +365,7 @@ function ServiceProviderProfile() {
         <button
           type="submit"
           disabled={saving}
-          className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="w-full rounded-full bg-[#E2B887] px-7 py-3.5 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {saving ? "در حال ذخیره..." : "ذخیره تغییرات"}
         </button>

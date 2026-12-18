@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  getCities,
-  getProvincesList,
-} from "@code-plate/iran-cities";
+import { getCities, getProvincesList } from "@code-plate/iran-cities";
 import {
   getAdminClinicDetails,
   updateAdminClinic,
@@ -27,9 +24,7 @@ function EditClinic() {
     city: "",
   });
 
-  const cities = selectedProvince
-    ? getCities(selectedProvince)
-    : [];
+  const cities = selectedProvince ? getCities(selectedProvince) : [];
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -46,9 +41,7 @@ function EditClinic() {
       try {
         const clinic = await getAdminClinicDetails(Number(id));
 
-        const province = provinces.find(
-          (item) => item.fa === clinic.province
-        );
+        const province = provinces.find((item) => item.fa === clinic.province);
 
         setSelectedProvince(province?.en ?? "");
 
@@ -72,9 +65,7 @@ function EditClinic() {
   }, [id]);
 
   function handleChange(
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
-    >
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const { name, value } = event.target;
 
@@ -84,14 +75,10 @@ function EditClinic() {
     }));
   }
 
-  function handleProvinceChange(
-    event: React.ChangeEvent<HTMLSelectElement>
-  ) {
+  function handleProvinceChange(event: React.ChangeEvent<HTMLSelectElement>) {
     const provinceCode = event.target.value;
 
-    const province = provinces.find(
-      (item) => item.en === provinceCode
-    );
+    const province = provinces.find((item) => item.en === provinceCode);
 
     setSelectedProvince(provinceCode);
 
@@ -102,14 +89,10 @@ function EditClinic() {
     }));
   }
 
-  function handleCityChange(
-    event: React.ChangeEvent<HTMLSelectElement>
-  ) {
+  function handleCityChange(event: React.ChangeEvent<HTMLSelectElement>) {
     const cityCode = event.target.value;
 
-    const city = cities.find(
-      (item) => item.en === cityCode
-    );
+    const city = cities.find((item) => item.en === cityCode);
 
     setForm((previous) => ({
       ...previous,
@@ -117,9 +100,7 @@ function EditClinic() {
     }));
   }
 
-  async function handleSubmit(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -155,18 +136,17 @@ function EditClinic() {
   }
 
   const inputClass =
-    "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+    "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3 text-sm text-[#F4EFE6] outline-none transition placeholder:text-slate-500 hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
 
-  const labelClass =
-    "mb-2 block text-sm font-semibold text-slate-700";
+  const labelClass = "mb-2 block text-sm font-semibold text-slate-300";
 
   if (loading) {
     return (
       <div
         dir="rtl"
-        className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm"
+        className="rounded-3xl border border-white/[0.06] bg-[#171D28] p-6 shadow-xl shadow-black/25"
       >
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           در حال دریافت اطلاعات کلینیک...
         </p>
       </div>
@@ -174,24 +154,19 @@ function EditClinic() {
   }
 
   return (
-    <div
-      dir="rtl"
-      className="mx-auto max-w-3xl space-y-6 text-slate-800"
-    >
+    <div dir="rtl" className="mx-auto max-w-3xl space-y-6 text-[#F4EFE6]">
       <div>
         <button
           type="button"
           onClick={() => navigate(`/admin/clinics/${id}`)}
-          className="mb-4 text-sm font-medium text-blue-600 transition hover:text-blue-800"
+          className="mb-4 text-sm font-semibold text-[#E2B887] transition hover:underline"
         >
           ← بازگشت به جزئیات کلینیک
         </button>
 
-        <h2 className="text-2xl font-bold">
-          ویرایش کلینیک
-        </h2>
+        <h2 className="text-2xl font-black text-white">ویرایش کلینیک</h2>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-400">
           اطلاعات و موقعیت مکانی کلینیک را ویرایش کن.
         </p>
       </div>
@@ -199,7 +174,7 @@ function EditClinic() {
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-600"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
         >
           {error}
         </div>
@@ -207,7 +182,7 @@ function EditClinic() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-8"
+        className="space-y-6 rounded-3xl border border-white/[0.06] bg-[#171D28] p-5 shadow-xl shadow-black/25 sm:p-8"
       >
         <div>
           <label htmlFor="name" className={labelClass}>
@@ -256,10 +231,7 @@ function EditClinic() {
               <option value="">استان را انتخاب کن</option>
 
               {provinces.map((province) => (
-                <option
-                  key={province.id}
-                  value={province.en}
-                >
+                <option key={province.id} value={province.en}>
                   {province.fa}
                 </option>
               ))}
@@ -273,14 +245,11 @@ function EditClinic() {
 
             <select
               id="city"
-              value={
-                cities.find((city) => city.fa === form.city)
-                  ?.en ?? ""
-              }
+              value={cities.find((city) => city.fa === form.city)?.en ?? ""}
               onChange={handleCityChange}
               disabled={!selectedProvince}
               required
-              className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400`}
+              className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-50`}
             >
               <option value="">
                 {selectedProvince
@@ -327,11 +296,11 @@ function EditClinic() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+        <div className="flex flex-wrap gap-3 border-t border-white/[0.06] pt-5">
           <button
             type="submit"
             disabled={saving}
-            className="rounded-2xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-full bg-[#E2B887] px-6 py-3 text-sm font-black text-[#1A1612] shadow-lg shadow-[#E2B887]/20 transition hover:bg-[#ECC99E] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? "در حال ذخیره..." : "ذخیره تغییرات"}
           </button>
@@ -339,7 +308,7 @@ function EditClinic() {
           <button
             type="button"
             onClick={() => navigate(`/admin/clinics/${id}`)}
-            className="rounded-2xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            className="rounded-full border border-[#2C3545] bg-[#12161E] px-6 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.04]"
           >
             انصراف
           </button>

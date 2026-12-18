@@ -55,24 +55,17 @@ function EditPet() {
   }, [id]);
 
   const handleChange = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement
-    >
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = event.target;
 
     setFormData((current) => ({
       ...current,
-      [name]:
-        name === "age" || name === "weight"
-          ? Number(value)
-          : value,
+      [name]: name === "age" || name === "weight" ? Number(value) : value,
     }));
   };
 
-  const handleSubmit = async (
-    event: React.FormEvent
-  ) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
     try {
@@ -91,31 +84,49 @@ function EditPet() {
     }
   };
 
+  const inputClass =
+    "w-full rounded-2xl border border-[#2C3545] bg-[#12161E] px-4 py-3.5 text-sm text-[#F4EFE6] outline-none transition hover:border-[#E2B887]/40 focus:border-[#E2B887] focus:ring-4 focus:ring-[#E2B887]/15";
+
   if (loading) {
-    return <p>در حال دریافت اطلاعات...</p>;
+    return (
+      <div
+        dir="rtl"
+        className="mx-auto max-w-2xl rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-8 text-sm text-[#E2B887]"
+      >
+        در حال دریافت اطلاعات...
+      </div>
+    );
   }
 
   if (error) {
     return (
-      <p className="text-red-500">
+      <div
+        dir="rtl"
+        className="mx-auto max-w-2xl rounded-[2rem] border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-300"
+      >
         {error}
-      </p>
+      </div>
     );
   }
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="mb-6 text-2xl font-bold text-[#1d473a]">
-        ویرایش حیوان
-      </h1>
+    <div dir="rtl" className="mx-auto max-w-2xl space-y-6 pb-8 text-[#F4EFE6]">
+      <div>
+        <p className="text-xs font-extrabold tracking-widest text-[#E2B887]">
+          ویرایش پرونده
+        </p>
+        <h1 className="mt-1 text-2xl font-black text-white sm:text-3xl">
+          ویرایش حیوان
+        </h1>
+      </div>
 
       <form
         onSubmit={handleSubmit}
-        className="pet-profile-form space-y-5 rounded-[20px] border border-[#d9e3d6] bg-[linear-gradient(145deg,#f1f6ef,#e9f0e8)] p-6 shadow-[0_12px_24px_rgba(54,82,63,0.07)]"
+        className="space-y-5 rounded-[2rem] border border-white/[0.06] bg-[#171D28] p-6 shadow-2xl shadow-black/40 sm:p-8"
       >
         {/* نام */}
         <div>
-          <label className="block mb-2 font-medium">
+          <label className="mb-2 block text-xs font-bold text-slate-300">
             نام حیوان
           </label>
 
@@ -124,13 +135,13 @@ function EditPet() {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
+            className={inputClass}
           />
         </div>
 
         {/* نوع */}
         <div>
-          <label className="block mb-2 font-medium">
+          <label className="mb-2 block text-xs font-bold text-slate-300">
             نوع حیوان
           </label>
 
@@ -138,7 +149,7 @@ function EditPet() {
             name="type"
             value={formData.type}
             onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
+            className={inputClass}
           >
             <option value="">انتخاب کنید</option>
             <option value="سگ">سگ</option>
@@ -151,7 +162,7 @@ function EditPet() {
 
         {/* نژاد */}
         <div>
-          <label className="block mb-2 font-medium">
+          <label className="mb-2 block text-xs font-bold text-slate-300">
             نژاد
           </label>
 
@@ -160,43 +171,45 @@ function EditPet() {
             name="breed"
             value={formData.breed}
             onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
+            className={inputClass}
           />
         </div>
 
-        {/* سن */}
-        <div>
-          <label className="block mb-2 font-medium">
-            سن
-          </label>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {/* سن */}
+          <div>
+            <label className="mb-2 block text-xs font-bold text-slate-300">
+              سن
+            </label>
 
-          <input
-            type="number"
-            name="age"
-            value={formData.age}
-            onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
-          />
-        </div>
+            <input
+              type="number"
+              name="age"
+              value={formData.age}
+              onChange={handleChange}
+              className={inputClass}
+            />
+          </div>
 
-        {/* وزن */}
-        <div>
-          <label className="block mb-2 font-medium">
-            وزن
-          </label>
+          {/* وزن */}
+          <div>
+            <label className="mb-2 block text-xs font-bold text-slate-300">
+              وزن
+            </label>
 
-          <input
-            type="number"
-            name="weight"
-            value={formData.weight}
-            onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
-          />
+            <input
+              type="number"
+              name="weight"
+              value={formData.weight}
+              onChange={handleChange}
+              className={inputClass}
+            />
+          </div>
         </div>
 
         {/* جنسیت */}
         <div>
-          <label className="block mb-2 font-medium">
+          <label className="mb-2 block text-xs font-bold text-slate-300">
             جنسیت
           </label>
 
@@ -204,7 +217,7 @@ function EditPet() {
             name="gender"
             value={formData.gender}
             onChange={handleChange}
-            className="pet-profile-field w-full rounded-lg border px-4 py-2.5 outline-none focus:ring-2"
+            className={inputClass}
           >
             <option value="">انتخاب کنید</option>
             <option value="نر">نر</option>
@@ -213,21 +226,19 @@ function EditPet() {
         </div>
 
         {/* دکمه‌ها */}
-        <div className="flex gap-3 pt-3">
+        <div className="flex flex-wrap gap-3 border-t border-white/[0.06] pt-5">
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-[#285b48] px-5 py-2.5 text-white transition hover:bg-[#1d473a] disabled:opacity-50"
+            className="rounded-full bg-[#E2B887] px-7 py-3 text-sm font-black text-[#1A1612] shadow-[0_12px_30px_-8px_rgba(226,184,135,0.45)] transition hover:-translate-y-0.5 hover:bg-[#ECC99E] disabled:opacity-50"
           >
             {saving ? "در حال ذخیره..." : "ذخیره تغییرات"}
           </button>
 
           <button
             type="button"
-            onClick={() =>
-              navigate(`/dashboard/pets/${id}`)
-            }
-            className="rounded-lg border border-[#d8e1d4] bg-[#e5ebe1] px-5 py-2.5 text-[#40594a] transition hover:bg-[#dce5d9]"
+            onClick={() => navigate(`/dashboard/pets/${id}`)}
+            className="rounded-full border border-white/10 bg-[#12161E] px-6 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/5 hover:text-white"
           >
             انصراف
           </button>

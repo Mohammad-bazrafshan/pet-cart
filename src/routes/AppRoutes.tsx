@@ -43,6 +43,7 @@ import ServiceProviderDetails from "../pages/owner/ServiceProviderDetails";
 import OwnerProfile from "../pages/owner/OwnerProfile";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
+import AppointmentPending from "../pages/owner/AppointmentPending";
 const router = createBrowserRouter([
   {
     element: <RoleProtectedRoute allowedRoles={["veterinarian"]} />,
@@ -231,6 +232,7 @@ const router = createBrowserRouter([
             element: <ServiceProviderDetails />,
           },
           { path: "profile", element: <OwnerProfile /> },
+          { path: "appointments/pending", element: <AppointmentPending /> },
         ],
       },
     ],
